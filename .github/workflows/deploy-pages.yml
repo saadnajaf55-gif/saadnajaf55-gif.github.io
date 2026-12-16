@@ -13,8 +13,10 @@ concurrency:
 
 jobs:
   build:
-    # The browser suite exercises MP4 playback in WebKit.
-    runs-on: macos-15
+    # Keep WebKit on macOS for MP4 playback and use the Intel runner pool.
+    runs-on: macos-15-intel
+    env:
+      SITE_URL: https://skvisualstudio.com
     permissions:
       contents: read
       pages: read
