@@ -1,0 +1,36 @@
+@import 'tailwindcss' source('../');
+
+@theme {
+  --color-midnight: #17273d;
+  --color-coral: #cb543e;
+  --color-paper: #f4f3f0;
+  --font-sans: 'Manrope', Arial, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+}
+
+/* A manual selection takes precedence over the operating system. */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    background-color: var(--color-white);
+    color: var(--color-midnight);
+
+    @variant dark {
+      color-scheme: dark;
+      background-color: var(--color-midnight);
+      color: var(--color-white);
+    }
+  }
+}

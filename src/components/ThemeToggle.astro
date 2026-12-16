@@ -1,0 +1,53 @@
+<button
+  id="theme-toggle"
+  type="button"
+  aria-label="Dark mode"
+  hidden
+  class="fixed top-4 right-4 grid size-12 cursor-pointer place-items-center rounded-full bg-paper hover:bg-midnight/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral sm:top-6 sm:right-6 dark:bg-white/10 dark:hover:bg-white/20 motion-safe:transition-colors"
+>
+  <svg
+    aria-hidden="true"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+  >
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+    ></path>
+  </svg>
+</button>
+
+<script>
+  import { resolveTheme, themeKey } from '../lib/theme.js';
+
+  const button = document.querySelector('button#theme-toggle');
+  const root = document.documentElement;
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+
+  if (button instanceof HTMLButtonElement) {
+    const currentTheme = () => resolveTheme(root.dataset.theme, system.matches);
+    const syncButton = () => {
+      const dark = currentTheme() === 'dark';
+      button.setAttribute('aria-pressed', String(dark));
+      button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    };
+
+    syncButton();
+    button.hidden = false;
+    system.addEventListener('change', syncButton);
+    button.addEventListener('click', () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      syncButton();
+      try {
+        localStorage.setItem(themeKey, next);
+      } catch {
+        // Keep the selection for this page even if it cannot be saved.
+      }
+    });
+  }
+</script>

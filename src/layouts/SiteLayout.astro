@@ -1,0 +1,31 @@
+---
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { themeKey } from '../lib/theme.js';
+import '../styles/site.css';
+
+const { title = 'SK Visual Studio' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <script is:inline data-key={themeKey}>
+      // Restore the override before paint. Without one, CSS follows the system.
+      try {
+        const key = document.currentScript?.getAttribute('data-key');
+        const saved = key && localStorage.getItem(key);
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch {
+        // Storage can be disabled by browser settings.
+      }
+    </script>
+  </head>
+  <body class="min-h-dvh">
+    <ThemeToggle />
+    <main><slot /></main>
+  </body>
+</html>
