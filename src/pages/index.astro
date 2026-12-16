@@ -1,5 +1,16 @@
 ---
+import HomeHero from '../components/HomeHero.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
+
+const description =
+  'We’re a digital agency that helps you attract the right customers and turn their interest into enquiries and sales.';
+const page = {
+  indexable: true,
+  title: 'Graphic, video and website design | SK Visual Studio',
+  description,
+};
 ---
 
-<SiteLayout />
+<SiteLayout page={page}>
+  <HomeHero answer={description} />
+</SiteLayout>

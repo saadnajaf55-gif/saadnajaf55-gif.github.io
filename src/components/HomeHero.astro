@@ -1,0 +1,103 @@
+---
+import '@fontsource/source-serif-4/latin-600.css';
+import '@fontsource/manrope/latin-400.css';
+import CampaignPreview from './CampaignPreview.astro';
+import { navigation } from '../data/navigation.js';
+
+const { answer } = Astro.props;
+const packages = navigation.find(({ label }) => label === 'Packages');
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="intro">
+    <h1 id="hero-title">Your partner in business growth</h1>
+    <p class="answer" data-answer>{answer}</p>
+    <p class="price">Packages from <strong>$249.99</strong> a month.</p>
+    <div class="actions">
+      <button
+        class="primary bg-midnight text-white dark:bg-white dark:text-midnight"
+        type="button"
+        disabled
+        aria-describedby="booking-status"
+      >
+        Book a meeting
+      </button>
+      {
+        packages && (
+          <a href={packages.href}>
+            Explore our packages <span aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+    </div>
+    <p class="booking-status" id="booking-status">Online booking is unavailable.</p>
+  </div>
+  <CampaignPreview />
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    max-width: 90rem;
+    margin: auto;
+    padding: clamp(2.75rem, 6vw, 6rem) clamp(1rem, 4vw, 3.5rem);
+  }
+  @media (min-width: 60rem) {
+    .hero {
+      grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.12fr);
+    }
+  }
+  .intro {
+    min-width: 0;
+  }
+  h1 {
+    max-width: 13ch;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: clamp(2.5rem, 5.5vw, 5.5rem);
+    line-height: 1.03;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+  .answer {
+    max-width: 38ch;
+    margin-top: 1.5rem;
+    font-size: clamp(1rem, 1.7vw, 1.25rem);
+    line-height: 1.65;
+  }
+  .price {
+    margin-top: 1.75rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    margin-top: 0.75rem;
+    font-weight: 700;
+  }
+  .actions > * {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    gap: 0.45em;
+  }
+  .primary {
+    padding: 0.65rem 1rem;
+    border-radius: 0.4rem;
+    cursor: not-allowed;
+  }
+  .actions a {
+    text-decoration: underline;
+    text-underline-offset: 0.28em;
+  }
+  .actions a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .booking-status {
+    margin-top: 0.45rem;
+    font-size: 0.875rem;
+  }
+</style>

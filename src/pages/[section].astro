@@ -1,0 +1,19 @@
+---
+import { navigation } from '../data/navigation.js';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { siteName } from '../lib/search.js';
+
+// A dedicated Astro page takes precedence when the section's content is ready.
+export function getStaticPaths() {
+  return navigation.map(({ label, href }) => ({
+    params: { section: href.slice(1, -1) },
+    props: { label },
+  }));
+}
+
+const { label } = Astro.props;
+---
+
+<SiteLayout page={{ title: `${label} | ${siteName}`, indexable: false }}>
+  <h1 class="mx-auto max-w-6xl px-6 py-12 text-3xl font-bold sm:py-20 sm:text-5xl">{label}</h1>
+</SiteLayout>

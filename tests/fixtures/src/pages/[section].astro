@@ -1,0 +1,16 @@
+---
+import { navigation } from '../../../../src/data/navigation.js';
+import SiteLayout from '../../../../src/layouts/SiteLayout.astro';
+
+export function getStaticPaths() {
+  return navigation
+    .filter(({ href }) => href !== '/services/')
+    .map(({ href, label }) => ({
+      params: { section: href.slice(1, -1) },
+      props: { label },
+    }));
+}
+const { label } = Astro.props;
+---
+
+<SiteLayout page={{ title: label, indexable: false }}><h1>{label}</h1></SiteLayout>

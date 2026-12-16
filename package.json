@@ -13,21 +13,28 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
-    "test:browser": "playwright test",
+    "test:browser": "pnpm build && playwright test",
+    "test:quality": "pnpm test:browser --project=quality",
+    "test:fixtures": "astro build --root tests/fixtures && cd tests/fixtures && playwright test",
     "verify": "pnpm check && pnpm test && pnpm test:browser",
-    "format": "prettier --write src tests *.md *.mjs"
+    "format": "prettier --write src scripts tests *.md *.mjs"
   },
   "dependencies": {
+    "@fontsource/manrope": "^5.3.2",
+    "@fontsource/source-serif-4": "^5.3.2",
     "astro": "7.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.10",
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "1.63.0",
     "@tailwindcss/vite": "^4.1.0",
+    "cheerio": "1.1.2",
     "prettier": "3.9.6",
     "prettier-plugin-astro": "0.14.1",
     "tailwindcss": "^4.1.0",
     "typescript": "5.9.3",
-    "vitest": "3.2.7"
+    "vitest": "3.2.7",
+    "web-vitals": "^6.2.3"
   }
 }

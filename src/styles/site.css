@@ -34,3 +34,53 @@
     }
   }
 }
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-coral);
+    outline-offset: 4px;
+  }
+
+  :focus {
+    scroll-margin-block: 1rem;
+  }
+
+  main {
+    overflow-wrap: anywhere;
+  }
+
+  main:focus-visible {
+    outline-offset: -2px;
+  }
+
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline-color: Highlight;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    z-index: 1;
+    inset: 1rem auto auto 1rem;
+    padding: 0.75rem;
+    color: var(--color-white);
+    background: var(--color-midnight);
+    text-decoration: underline;
+  }
+
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    padding: 0;
+  }
+}

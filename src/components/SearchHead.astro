@@ -1,0 +1,23 @@
+---
+import { metadata } from '../lib/search.js';
+
+if (!Astro.site) throw new Error('Set the public site in astro.config.mjs');
+const { title, canonical, meta, jsonLd } = metadata(
+  Astro.site.origin,
+  Astro.url.pathname,
+  Astro.props.page,
+);
+---
+
+<title>{title}</title>
+<link rel="canonical" href={canonical} />
+{
+  Object.entries(meta).map(([key, value]) =>
+    key.startsWith('og:') ? (
+      <meta property={key} content={value} />
+    ) : (
+      <meta name={key} content={value} />
+    ),
+  )
+}
+{jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}

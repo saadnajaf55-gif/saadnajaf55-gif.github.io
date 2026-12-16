@@ -1,9 +1,12 @@
 ---
-import ThemeToggle from '../components/ThemeToggle.astro';
+import SearchHead from '../components/SearchHead.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import favicon from '../assets/brand/sk-visual-studio-favicon.svg?url';
+import fallbackIcon from '../assets/brand/sk-visual-studio-favicon.ico?no-inline';
 import { themeKey } from '../lib/theme.js';
 import '../styles/site.css';
 
-const { title = 'SK Visual Studio' } = Astro.props;
+const { page } = Astro.props;
 ---
 
 <!doctype html>
@@ -12,7 +15,9 @@ const { title = 'SK Visual Studio' } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>{title}</title>
+    <link rel="icon" href={fallbackIcon} sizes="16x16 32x32 48x48" />
+    <link rel="icon" href={favicon} type="image/svg+xml" sizes="any" />
+    <SearchHead page={page} />
     <script is:inline data-key={themeKey}>
       // Restore the override before paint. Without one, CSS follows the system.
       try {
@@ -25,7 +30,14 @@ const { title = 'SK Visual Studio' } = Astro.props;
     </script>
   </head>
   <body class="min-h-dvh">
-    <ThemeToggle />
-    <main><slot /></main>
+    {
+      Astro.slots.has('default') && (
+        <a class="skip-link" href="#main-content">
+          Skip to content
+        </a>
+      )
+    }
+    <SiteHeader />
+    <main id="main-content" tabindex="-1"><slot /></main>
   </body>
 </html>

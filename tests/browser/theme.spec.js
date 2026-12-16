@@ -12,13 +12,8 @@ async function expectTheme(page, dark) {
   );
 }
 
-test('the blank home page has one top-right sun button at desktop and mobile sizes', async ({
-  page,
-}) => {
+test('the home page keeps a top-right sun button', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('SK Visual Studio');
-  await expect(page.locator('body')).toHaveText('', { useInnerText: true });
-  await expect(page.getByRole('button')).toHaveCount(1);
   const button = themeButton(page);
   await expect(button.locator('svg')).toBeVisible();
 
@@ -31,7 +26,7 @@ test('the blank home page has one top-right sun button at desktop and mobile siz
     expect(box.y).toBeGreaterThanOrEqual(0);
     expect(box.y).toBeLessThanOrEqual(32);
     expect(right).toBeGreaterThanOrEqual(0);
-    expect(right).toBeLessThanOrEqual(32);
+    expect(right).toBeLessThanOrEqual(64);
   }
 });
 
@@ -66,7 +61,9 @@ test('works with the keyboard when storage is blocked', async ({ page, browserNa
   await expectTheme(page, true);
   // macOS WebKit uses Option-Tab to include buttons in keyboard navigation.
   const useOption = browserName === 'webkit' && process.platform === 'darwin';
-  await page.keyboard.press(useOption ? 'Alt+Tab' : 'Tab');
+  const tab = useOption ? 'Alt+Tab' : 'Tab';
+  await page.getByRole('link', { name: 'Contact' }).focus();
+  await page.keyboard.press(tab);
   await expect(themeButton(page)).toBeFocused();
   await page.keyboard.press('Enter');
   await expectTheme(page, false);
@@ -79,4 +76,16 @@ test('ignores an invalid saved theme', async ({ page }) => {
   await expectTheme(page, true);
   await page.emulateMedia({ colorScheme: 'light' });
   await expectTheme(page, false);
+});
+
+test('revealing the theme control keeps the main content in place', async ({ page }) => {
+  await page.goto('/');
+  const control = themeButton(page);
+  await expect(control).toBeVisible();
+  const main = page.getByRole('main');
+  const top = await main.evaluate((element) => element.getBoundingClientRect().top);
+  await control.evaluate((button) => {
+    button.hidden = true;
+  });
+  expect(await main.evaluate((element) => element.getBoundingClientRect().top)).toBe(top);
 });

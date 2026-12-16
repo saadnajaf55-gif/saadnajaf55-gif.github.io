@@ -1,0 +1,132 @@
+---
+import '@fontsource/manrope/latin-700.css';
+import lightMark from '../assets/brand/sk-visual-studio-symbol-for-light.svg?url';
+import darkMark from '../assets/brand/sk-visual-studio-symbol-for-dark.svg?url';
+import { navigation } from '../data/navigation.js';
+import { siteName } from '../lib/search.js';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header class="border-b border-midnight/10 dark:border-white/15">
+  <div class="header-row">
+    <a href="/" aria-label={siteName} class="size-14 rounded-sm sm:size-18">
+      <img class="dark:hidden" src={lightMark} width="72" height="72" alt="" />
+      <img class="hidden dark:block" src={darkMark} width="72" height="72" alt="" />
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-label="Menu"
+      aria-controls="main-navigation"
+    >
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path class="bars" d="M3 6h18M3 12h18M3 18h18"></path>
+        <path class="close" d="M5 5l14 14M5 19L19 5"></path>
+      </svg>
+    </button>
+    <nav id="main-navigation" aria-label="Main">
+      {
+        navigation.map(({ label, href }) => (
+          <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="size-12 justify-self-end">
+      <ThemeToggle />
+    </div>
+  </div>
+</header>
+
+<style>
+  .header-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem clamp(1rem, 4vw, 3.5rem);
+  }
+  nav {
+    display: flex;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    font-weight: 700;
+  }
+  nav a {
+    display: flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+  }
+  nav a:is(:hover, :focus-visible, [aria-current]) {
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-coral);
+  }
+  .menu-toggle,
+  .menu-toggle[aria-expanded='false'] .close,
+  .menu-toggle[aria-expanded='true'] .bars {
+    display: none;
+  }
+  @media (width < 44rem) {
+    .header-row {
+      grid-template-columns: 1fr auto auto;
+    }
+    nav {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      flex-direction: column;
+      gap: 0;
+    }
+    nav a {
+      justify-content: start;
+      padding-inline: 0.5rem;
+    }
+    /* Without scripting the links remain in the normal page flow. */
+    @media (scripting: enabled) {
+      .menu-toggle {
+        display: grid;
+        place-items: center;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+      .menu-toggle[aria-expanded='false'] + nav {
+        display: none;
+      }
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  if (toggle instanceof HTMLButtonElement) {
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const close = () => toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(!isOpen())));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isOpen()) {
+        close();
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Element && !event.target.closest('header')) close();
+    });
+    window.matchMedia('(min-width: 44rem)').addEventListener('change', close);
+  }
+</script>
