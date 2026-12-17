@@ -9,10 +9,52 @@ import ThemeToggle from './ThemeToggle.astro';
 
 <header class="border-b border-midnight/10 dark:border-white/15">
   <div class="header-row">
-    <a href="/" aria-label={siteName} class="size-14 rounded-sm sm:size-18">
-      <img class="dark:hidden" src={lightMark} width="72" height="72" alt="" />
-      <img class="hidden dark:block" src={darkMark} width="72" height="72" alt="" />
-    </a>
+    <div class="brand">
+      <div class="brand-identity">
+        <a href="/" aria-label={siteName} class="brand-link rounded-sm">
+          <img
+            class="size-14 shrink-0 dark:hidden sm:size-18"
+            src={lightMark}
+            width="72"
+            height="72"
+            alt=""
+          />
+          <img
+            class="hidden size-14 shrink-0 dark:block sm:size-18"
+            src={darkMark}
+            width="72"
+            height="72"
+            alt=""
+          />
+        </a>
+        <span class="brand-name" data-brand-name={siteName} aria-hidden="true">
+          <span class="brand-letters">
+            <span>SK</span><span data-fold>&nbsp;</span><span>V</span><span data-fold
+              >isual&nbsp;</span
+            ><span>S</span><span data-fold>tudio</span>
+          </span>
+        </span>
+      </div>
+      <button
+        type="button"
+        class="brand-motion"
+        aria-label="Pause logo animation"
+        aria-pressed="false"
+        hidden
+      >
+        <svg class="pause-mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+          <path
+            d="M4 2v8M8 2v8"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"></path>
+        </svg>
+        <svg class="play-mark" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+          <path d="m4 2 6 4-6 4Z" fill="currentColor"></path>
+        </svg>
+      </button>
+    </div>
 
     <button
       type="button"
@@ -58,6 +100,85 @@ import ThemeToggle from './ThemeToggle.astro';
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem clamp(1rem, 4vw, 3.5rem);
+  }
+  .brand,
+  .brand-identity,
+  .brand-link {
+    display: flex;
+    align-items: center;
+    width: max-content;
+  }
+  .brand-identity {
+    position: relative;
+  }
+  .brand-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .brand-name {
+    display: grid;
+    align-items: center;
+    font-size: clamp(0.75rem, 1.65vw, 1.45rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+  }
+  .brand-name::before {
+    content: attr(data-brand-name);
+    visibility: hidden;
+    grid-area: 1 / 1;
+  }
+  .brand-letters {
+    grid-area: 1 / 1;
+    justify-self: start;
+    display: flex;
+  }
+  [data-fold] {
+    overflow: hidden;
+    max-inline-size: 3.5em;
+  }
+  .brand-motion {
+    display: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-left: 0.2rem;
+    place-items: center;
+    cursor: pointer;
+    border-radius: 50%;
+  }
+  .brand-motion:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .brand-motion:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+  .brand-motion[aria-pressed='false'] .play-mark,
+  .brand-motion[aria-pressed='true'] .pause-mark {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .brand-motion:not([hidden]) {
+      display: grid;
+    }
+    .brand[data-animate]:has(.brand-motion[aria-pressed='false']) [data-fold] {
+      animation: fold-brand 8s ease-in-out infinite;
+    }
+    @keyframes fold-brand {
+      0%,
+      26%,
+      75%,
+      100% {
+        max-inline-size: 3.5em;
+        opacity: 1;
+      }
+      42%,
+      61% {
+        max-inline-size: 0;
+        opacity: 0;
+      }
+    }
   }
   nav {
     display: flex;
@@ -113,6 +234,16 @@ import ThemeToggle from './ThemeToggle.astro';
 </style>
 
 <script>
+  for (const brand of document.querySelectorAll('.brand')) {
+    const button = brand.querySelector('.brand-motion');
+    if (!(brand instanceof HTMLElement) || !(button instanceof HTMLButtonElement)) continue;
+    brand.dataset.animate = '';
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') === 'false'));
+    });
+  }
+
   const toggle = document.querySelector('.menu-toggle');
   if (toggle instanceof HTMLButtonElement) {
     const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';

@@ -14,14 +14,12 @@ const packages = navigation.find(({ label }) => label === 'Packages');
     <p class="answer" data-answer>{answer}</p>
     <p class="price">Packages from <strong>$249.99</strong> a month.</p>
     <div class="actions">
-      <button
+      <a
         class="primary bg-midnight text-white dark:bg-white dark:text-midnight"
-        type="button"
-        disabled
-        aria-describedby="booking-status"
+        href="https://wa.me/message/7Y66ROVV2FLCC1"
       >
-        Book a meeting
-      </button>
+        Book a meeting on WhatsApp
+      </a>
       {
         packages && (
           <a href={packages.href}>
@@ -30,7 +28,6 @@ const packages = navigation.find(({ label }) => label === 'Packages');
         )
       }
     </div>
-    <p class="booking-status" id="booking-status">Online booking is unavailable.</p>
   </div>
   <CampaignPreview />
 </section>
@@ -87,17 +84,13 @@ const packages = navigation.find(({ label }) => label === 'Packages');
   .primary {
     padding: 0.65rem 1rem;
     border-radius: 0.4rem;
-    cursor: not-allowed;
+    max-inline-size: 100%;
   }
-  .actions a {
+  .actions a:not(.primary) {
     text-decoration: underline;
     text-underline-offset: 0.28em;
   }
-  .actions a:hover {
+  .actions a:not(.primary):hover {
     text-decoration-thickness: 2px;
-  }
-  .booking-status {
-    margin-top: 0.45rem;
-    font-size: 0.875rem;
   }
 </style>

@@ -87,3 +87,53 @@ test.describe('without scripting', () => {
     await expect(home(page).locator('img:visible')).toHaveAttribute('src', /symbol-for-dark/);
   });
 });
+
+test('the studio name folds into SKVS and the loop can be paused', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const link = home(page);
+  const name = page.locator('[data-brand-name]');
+  await expect(name).toBeVisible();
+  const pause = page.getByRole('button', { name: 'Pause logo animation' });
+  await expect(pause).toHaveAttribute('aria-pressed', 'false');
+  await expect(pause).toHaveCSS('opacity', '0');
+
+  const sizes = await name.evaluate((element) => {
+    const animations = element.getAnimations({ subtree: true });
+    const parts = [...element.querySelectorAll('[data-fold]')];
+    if (
+      !animations.length ||
+      animations.some(({ effect }) => effect.getTiming().iterations !== Infinity)
+    )
+      throw new Error('Expected an infinite wordmark loop');
+    const width = () => parts.reduce((sum, part) => sum + part.getBoundingClientRect().width, 0);
+    const nav = document.querySelector('#theme-toggle');
+    const start = nav.getBoundingClientRect().x;
+    for (const animation of animations) {
+      animation.pause();
+      animation.currentTime = 0;
+    }
+    const expanded = width();
+    for (const animation of animations)
+      animation.currentTime = animation.effect.getTiming().duration * 0.55;
+    return { expanded, collapsed: width(), start, end: nav.getBoundingClientRect().x };
+  });
+  expect(sizes.expanded).toBeGreaterThan(0);
+  expect(sizes.collapsed).toBe(0);
+  expect(sizes.start).toBe(sizes.end);
+  await pause.press('Space');
+  await expect(pause).toHaveCSS('opacity', '1');
+  await expect(pause).toHaveAttribute('aria-pressed', 'true');
+  await expect
+    .poll(() => name.evaluate((node) => node.getAnimations({ subtree: true }).length))
+    .toBe(0);
+  await expect(link).toHaveAccessibleName('SK Visual Studio');
+  await pause.press('Space');
+  await expect(pause).toHaveAttribute('aria-pressed', 'false');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(pause).toBeHidden();
+  await expect(name).toBeVisible();
+  await expect
+    .poll(() => name.evaluate((node) => node.getAnimations({ subtree: true }).length))
+    .toBe(0);
+});

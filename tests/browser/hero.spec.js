@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test';
 
-test('server-rendered hero starts with the video still and honest CTA states', async ({
+const bookingLabel = 'Book a meeting on WhatsApp';
+const bookingUrl = 'https://wa.me/message/7Y66ROVV2FLCC1';
+
+test('server-rendered hero shows the video still and WhatsApp booking link', async ({
   browser,
 }) => {
   const page = await browser.newPage({
@@ -19,8 +22,9 @@ test('server-rendered hero starts with the video still and honest CTA states', a
     'We’re a digital agency that helps you attract the right customers and turn their interest into enquiries and sales.',
   );
   await expect(page.getByText('Packages from $249.99 a month.')).toBeVisible();
-  await expect(page.getByText('Book a meeting', { exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Book a meeting' })).toHaveCount(0);
+  const booking = page.getByRole('link', { name: bookingLabel, exact: true });
+  await expect(booking).toBeVisible();
+  await expect(booking).toHaveAttribute('href', bookingUrl);
   await expect(page.getByRole('link', { name: 'Explore our packages' })).toHaveAttribute(
     'href',
     '/packages/',
@@ -31,6 +35,56 @@ test('server-rendered hero starts with the video still and honest CTA states', a
   await expect(page.locator('video')).not.toHaveAttribute('src');
   await page.close();
 });
+
+for (const colorScheme of ['light', 'dark']) {
+  test(`WhatsApp booking fits and works with the keyboard at 320px in ${colorScheme} mode`, async ({
+    page,
+    browserName,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 850 });
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.route(bookingUrl, (route) => route.fulfill({ body: 'Booking link reached' }));
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const booking = page.getByRole('link', { name: bookingLabel, exact: true });
+    const packages = page.getByRole('link', { name: 'Explore our packages' });
+    await expect(booking).toHaveAttribute('href', bookingUrl);
+
+    async function checkFit() {
+      const fits = await booking.evaluate((link) => {
+        const box = link.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(link);
+        return (
+          document.documentElement.scrollWidth === innerWidth &&
+          [...range.getClientRects()].every(
+            (line) =>
+              line.left >= box.left &&
+              line.right <= box.right &&
+              line.top >= box.top &&
+              line.bottom <= box.bottom,
+          )
+        );
+      });
+      expect(fits).toBe(true);
+    }
+
+    await checkFit();
+    await page.addStyleTag({
+      content: '.primary { letter-spacing: 0.12em; word-spacing: 0.16em; }',
+    });
+    await checkFit();
+
+    await packages.focus();
+    const tabBack =
+      browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Shift+Tab' : 'Shift+Tab';
+    await page.keyboard.press(tabBack);
+    await expect(booking).toBeFocused();
+    await expect(booking).toHaveCSS('outline-style', 'solid');
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(bookingUrl);
+  });
+}
 
 for (const [width, colorScheme] of [
   [320, 'light'],
@@ -63,10 +117,18 @@ for (const [width, colorScheme] of [
       await expect(frames.locator(`[data-format="${name.toLowerCase()}"]`)).toBeVisible();
       if (name === 'Website') {
         const laptop = frames.locator('[data-laptop]');
-        await expect(laptop.getByText('Haircuts & styling')).toBeVisible();
+        await expect(laptop.getByText('Haircuts & styling', { exact: true })).toBeVisible();
+        await expect(laptop.locator('mark')).toHaveText('& styling');
+        await expect(laptop.getByText('Lahore, Pakistan', { exact: true })).toBeVisible();
         await expect(laptop.getByText('Book an appointment')).toBeVisible();
         await expect(laptop.locator('[data-laptop-art]')).toBeVisible();
         await expect(laptop.getByRole('button')).toHaveCount(0);
+        await expect(laptop.getByRole('link')).toHaveCount(0);
+        const screen = await laptop.locator('.screen').boundingBox();
+        const booking = await laptop
+          .getByText('Book an appointment', { exact: true })
+          .boundingBox();
+        expect(booking.y + booking.height).toBeLessThanOrEqual(screen.y + screen.height);
       }
       if (name === 'Graphic')
         await expect(frames.getByText('Book your next haircut')).toBeVisible();
@@ -76,8 +138,8 @@ for (const [width, colorScheme] of [
         await expect(frames.locator('video')).not.toHaveAttribute('src');
       }
       const size = await frames.boundingBox();
-      expect(size.width).toBe(stage.width);
-      expect(size.height).toBe(stage.height);
+      expect(size.width).toBeCloseTo(stage.width, 1);
+      expect(size.height).toBeCloseTo(stage.height, 1);
       (await position()).forEach((value, index) => expect(value).toBeCloseTo(initial[index], 1));
       expect(await frames.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);

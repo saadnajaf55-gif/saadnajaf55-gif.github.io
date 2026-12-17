@@ -21,22 +21,28 @@ const initialFormat = 'video';
       <img src={laptop} width="960" height="640" loading="lazy" data-laptop-art alt="" />
       <div class="screen">
         <div class="salon-nav">
-          <span class="salon-name">Gul Studio</span>
-          <span>Services&nbsp; · &nbsp;Visit</span>
+          <span class="salon-wordmark">
+            <span class="salon-monogram" aria-hidden="true">G</span>
+            <span class="salon-name">Gul Studio</span>
+          </span>
+          <span class="sample-nav"><span>Services</span><span>Visit</span></span>
         </div>
         <div class="salon-home">
           <div class="salon-copy">
-            <p class="location">Hair &amp; beauty · Lahore</p>
-            <p class="salon-title">Haircuts &amp; styling</p>
+            <p class="location">Hair &amp; beauty</p>
+            <p class="salon-title">Haircuts <mark>&amp; styling</mark></p>
             <span class="mock-booking">Book an appointment</span>
           </div>
-          <img
-            src={interior}
-            width="480"
-            height="540"
-            loading="lazy"
-            alt="Warm salon interior with rose chairs and brass mirrors."
-          />
+          <div class="salon-visual">
+            <img
+              src={interior}
+              width="480"
+              height="540"
+              loading="lazy"
+              alt="Warm salon interior with rose chairs and brass mirrors."
+            />
+            <p class="studio-location">Lahore, Pakistan</p>
+          </div>
         </div>
       </div>
     </div>
@@ -218,84 +224,151 @@ const initialFormat = 'video';
     height: auto;
   }
   .screen {
+    --salon-rose: #ebc4bc;
     display: flex;
     flex-direction: column;
     position: absolute;
     inset: 2.9% 8.9% 28.9%;
+    container-type: inline-size;
     border-radius: 0.35rem 0.35rem 0 0;
     overflow: hidden;
     background: var(--salon-cream);
     color: var(--salon-plum);
   }
-  .salon-nav {
+  .salon-nav,
+  .salon-wordmark,
+  .sample-nav {
     display: flex;
     align-items: center;
+  }
+  .salon-nav {
+    flex: none;
     justify-content: space-between;
     gap: 0.2rem;
-    border-bottom: 1px solid #42273730;
-    padding: 2.5% 5%;
-    font-size: clamp(0.63rem, 2.1cqw, 0.83rem);
+    padding: 2.15cqw 5cqw;
+    border-bottom: 1px solid #42273726;
+  }
+  .salon-wordmark {
+    gap: 1.75cqw;
+    white-space: nowrap;
+  }
+  .salon-monogram {
+    display: grid;
+    place-items: center;
+    width: clamp(0.8rem, 5.8cqw, 1.7rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--salon-plum);
+    color: var(--salon-cream);
+    font: 600 clamp(0.55rem, 3.5cqw, 1rem)/1 var(--font-serif);
+  }
+  .sample-nav {
+    gap: 4cqw;
+    font-size: clamp(0.53rem, 2.55cqw, 0.78rem);
+    font-weight: 700;
   }
   .salon-name {
     font-family: var(--font-serif);
     font-weight: 600;
   }
   .salon-nav .salon-name {
-    font-size: clamp(0.76rem, 3.2cqw, 1.25rem);
+    font-size: clamp(0.62rem, 3.55cqw, 1.2rem);
   }
   .salon-home {
     flex: 1;
     min-height: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 47%;
-  }
-  .salon-home img {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    object-fit: cover;
+    grid-template-columns: minmax(0, 1fr) 44%;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 3cqw;
+    padding: 3cqw 5cqw 4cqw;
   }
   .salon-copy {
     align-self: center;
-    padding: 2% 8%;
+    min-width: 0;
   }
   .location,
   .mock-booking {
-    font-size: clamp(0.63rem, 2.15cqw, 0.85rem);
+    font-size: clamp(0.53rem, 2.65cqw, 0.85rem);
   }
   .salon-title {
     font: 600 clamp(1rem, 5.5cqw, 2.5rem)/1.04 var(--font-serif);
     text-wrap: balance;
   }
+  .salon-copy .location {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
   .salon-copy .salon-title {
-    margin: 0.18em 0 0.25em;
+    margin: 0.22em 0 0.36em;
+    font-size: clamp(0.9rem, 9cqw, 2.95rem);
+    letter-spacing: -0.055em;
+    line-height: 1;
+    text-wrap: initial;
+  }
+  .salon-title mark {
+    display: table;
+    padding: 0.03em 0.14em 0.09em;
+    margin: 0.08em 0 0 -0.06em;
+    background: var(--salon-rose);
+    color: inherit;
   }
   .mock-booking {
     display: inline-block;
-    padding: 0.24em 0.45em;
-    border-radius: 0.2rem;
+    padding: 0.42em 0.75em;
+    border-radius: 2em;
     color: var(--salon-cream);
     background: var(--salon-plum);
     font-weight: 700;
+    line-height: 1.2;
   }
-  @media (max-width: 28rem) {
+  .salon-visual {
+    position: relative;
+    min-height: 0;
+    margin: 0 0 1.4cqw 2cqw;
+    padding: 0 0 1.5cqw 1.5cqw;
+    background: var(--salon-rose);
+    border-radius: 50% 50% 1cqw 1cqw / 37% 37% 1cqw 1cqw;
+  }
+  .salon-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 59%;
+    border-radius: inherit;
+  }
+  .studio-location {
+    position: absolute;
+    inset: auto auto -1cqw -3cqw;
+    padding: 0.3em 0.58em;
+    border-radius: 0.36em;
+    background: var(--salon-cream);
+    border: 1px solid #42273726;
+    box-shadow: 0 0.25em 0.55em #42273725;
+    font-size: clamp(0.47rem, 2.55cqw, 0.76rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  @container (max-width: 16rem) {
+    .salon-nav {
+      padding-block: 1.6cqw;
+    }
     .salon-home {
       grid-template-columns: minmax(0, 1fr) 40%;
-    }
-    .salon-nav {
-      padding-block: 0.15rem;
-    }
-    .salon-copy {
-      padding-inline: 5%;
+      padding-block: 2.3cqw 3cqw;
     }
     .salon-copy .location {
-      font-size: 0.57rem;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
     }
     .salon-copy .salon-title {
-      font-size: clamp(0.9rem, 4.9cqw, 1.25rem);
+      font-size: clamp(0.8rem, 8.3cqw, 1.3rem);
+      margin-block: 0.15em 0.27em;
     }
     .mock-booking {
-      font-size: 0.57rem;
+      padding: 0.34em 0.54em;
     }
   }
   .graphic,
