@@ -12,9 +12,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  unit-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run unit tests
+        run: pnpm test
+
   build:
-    # Keep WebKit on macOS for MP4 playback and use the Intel runner pool.
-    runs-on: macos-15-intel
+    runs-on: ubuntu-24.04
+    needs: unit-tests
     env:
       SITE_URL: https://skvisualstudio.com
     permissions:
@@ -37,11 +59,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Install Playwright browsers
-        run: pnpm exec playwright install chromium firefox webkit
-
-      - name: Verify and build the site
-        run: pnpm verify
+      - name: Build the static site
+        run: pnpm build
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

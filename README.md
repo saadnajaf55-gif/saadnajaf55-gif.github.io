@@ -14,22 +14,24 @@ git config --local core.hooksPath .githooks
 
 Run `pnpm dev` and open the local URL shown in the terminal. The build needs no environment variables or external brand directories.
 
-| Command                    | Purpose                                                           |
-| -------------------------- | ----------------------------------------------------------------- |
-| `pnpm dev`                 | Start Astro with live updates                                     |
-| `pnpm check`               | Check Astro templates and JavaScript                              |
-| `pnpm test`                | Run Vitest unit and fixture build tests                           |
-| `pnpm build`               | Build, audit HTML and generate discovery files in `dist/`         |
-| `pnpm preview`             | Serve the last build locally                                      |
-| `pnpm test:browser`        | Build and test in Chromium, WebKit and Firefox on local port 4323 |
-| `pnpm test:quality`        | Build and run accessibility and performance checks                |
-| `pnpm test:fixtures`       | Test the shared layout against isolated content pages             |
-| `pnpm design-check`        | Run responsive checks and applicable Chromium journeys            |
-| `pnpm accessibility-check` | Run axe, reflow and keyboard checks for selected pages            |
-| `pnpm performance-check`   | Run lab performance checks for selected pages                     |
-| `pnpm deployment-check`    | Check the local production build and search discovery             |
-| `pnpm verify`              | Run the full suite before push and on GitHub Pages                |
-| `pnpm format`              | Format source, tests, documentation and scripts                   |
+| Command                    | Purpose                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------ |
+| `pnpm dev`                 | Start Astro with live updates                                                        |
+| `pnpm check`               | Check Astro templates and JavaScript                                                 |
+| `pnpm test`                | Run unit tests during implementation, before push and in CI                          |
+| `pnpm test:integration`    | Run the Astro build and Playwright configuration integration tests                   |
+| `pnpm build`               | Build, audit HTML and generate discovery files in `dist/`                            |
+| `pnpm preview`             | Serve the last build locally                                                         |
+| `pnpm test:browser`        | Build and test in Chromium, WebKit and Firefox on local port 4323                    |
+| `pnpm test:quality`        | Build and run accessibility and performance checks                                   |
+| `pnpm test:fixtures`       | Test the shared layout against isolated content pages                                |
+| `pnpm design-check`        | Run responsive checks and applicable Chromium journeys                               |
+| `pnpm accessibility-check` | Run axe, reflow and keyboard checks for selected pages                               |
+| `pnpm performance-check`   | Run lab performance checks for selected pages                                        |
+| `pnpm fixture-check`       | Run quality checks against the isolated fixture site                                 |
+| `pnpm deployment-check`    | Check the local production build and search discovery                                |
+| `pnpm verify`              | Run type checks, unit and integration tests and the full site browser suites locally |
+| `pnpm format`              | Format source, tests, documentation and scripts                                      |
 
 ### Choose a local verification command
 
@@ -37,14 +39,15 @@ Run `pnpm dev` and open the local URL shown in the terminal. The build needs no 
 pnpm design-check /services/
 pnpm accessibility-check /services/ /services/london/
 pnpm performance-check /
+pnpm fixture-check
 pnpm deployment-check
 ```
 
 Design, accessibility and performance checks accept one or more site paths. They default to `/` and `/services/`. The design check also runs relevant homepage or Services browser journeys in Chromium. For a shared change, include representative pages for every template it affects. Run the relevant unit or browser tests for new behaviour that the selected profile does not exercise.
 
-The deployment check runs Astro diagnostics, unit tests, the static build audit and Chromium search checks using `https://skvisualstudio.com` by default. Set `SITE_URL` to check a different HTTPS origin. This command runs locally and leaves the production build in `dist/`.
+The deployment check runs Astro diagnostics, unit and integration tests, the static build audit and Chromium search checks using `https://skvisualstudio.com` by default. Set `SITE_URL` to check a different HTTPS origin. This command runs locally and leaves the production build in `dist/`.
 
-Use `pnpm verify` to run the entire suite in one command. The pre-push hook and GitHub Pages workflow run it before changes can go live. Run browser checks sequentially within a checkout so each check has exclusive use of the build directory and preview port. For routine local handoffs, report the selected checks and results. Include full logs only when they help diagnose a failure.
+The pre-push hook and GitHub Actions test job run `pnpm test`. After CI unit tests pass, separate jobs build the production artifact and publish it to GitHub Pages. Run the other commands locally on demand. Run browser checks sequentially within a checkout so each check has exclusive use of the build directory and preview port. For routine local handoffs, report the selected checks and results. Include full logs only when they help diagnose a failure.
 
 ## Project structure
 
@@ -84,7 +87,7 @@ Every feature targets [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/) and goo
 
 - `pnpm build` checks rendered HTML for a zoomable viewport, a main landmark, unique IDs, tab order, media dimensions, parser-blocking scripts, priority conflicts and HTML size.
 - `pnpm test:quality` builds the site and tests every generated HTML route in Chromium at 320, 768 and 1280 CSS pixels. It scans both themes with axe, checks reflow with increased text spacing and tests keyboard navigation, focus in forced colours and reduced motion. It also measures loading, layout shifts and an actual theme toggle and mobile menu interaction.
-- `pnpm verify` runs the unit and cross-browser suites, then runs the quality suite on a single worker to reduce CPU contention during performance measurements. The pre-push hook uses this command. Run `pnpm test:fixtures` to exercise the shared layout on isolated content and section pages, including skip navigation and LCP.
+- `pnpm verify` runs the local type, unit, integration and cross-browser checks, then runs the quality suite on a single worker to reduce CPU contention during performance measurements. Use `pnpm fixture-check` to exercise the shared layout on isolated content and section pages, including skip navigation and LCP.
 - Open the invocation’s `playwright-report/run-*/index.html` to review performance measurements and any `axe-review` attachments that need human judgement. Traces and the failed-test list live in the matching `test-results/run-*/` directory. To rerun failed quality cases, pass that run’s `.last-run.json` to `pnpm exec playwright test --project=quality --workers=1 --last-failed --last-failed-file <path>`. Fixture runs use the same layout under `tests/fixtures/`.
 
 ### Performance budgets
@@ -162,4 +165,4 @@ Crawlers can fetch pages to read [noindex directives](https://developers.google.
 
 Read [AGENTS.md](AGENTS.md) before editing. Share it with ChatGPT when working outside the repository. Codex uses it directly and the Claude and Gemini entry files reference it.
 
-Write the failing test first, implement the change, then refactor. Run `pnpm verify` on the latest changes before every push. The local pre-push hook runs this command and blocks a push on failure. Only a human may push. Use the configured human Git author and committer, with no co-authors.
+Write the failing test first, implement the change, then refactor. Run `pnpm test` during implementation. The local pre-push hook runs the same unit suite and blocks a push on failure. Use the command router for extra local checks when needed. Only a human may push. Use the configured human Git author and committer, with no co-authors.

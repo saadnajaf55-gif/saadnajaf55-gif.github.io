@@ -53,12 +53,18 @@ describe('focused verification', () => {
     expect(plan.commands).toEqual([
       ['check'],
       ['test'],
+      ['test:integration'],
       ['build'],
       ['exec', 'playwright', 'test', '--project=chromium', 'tests/browser/search.spec.js'],
     ]);
     expect(checkPlan('deployment-check', [], 'https://studio.example').env.SITE_URL).toBe(
       'https://studio.example',
     );
+  });
+
+  it('routes the isolated browser fixtures to a local command', () => {
+    expect(checkPlan('fixture-check').commands).toEqual([['test:fixtures', '--workers=1']]);
+    expect(() => checkPlan('fixture-check', ['/services/'])).toThrow(/takes no routes/);
   });
 
   it('rejects unsupported checks and invalid route inputs before building', () => {

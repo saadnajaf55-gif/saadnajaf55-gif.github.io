@@ -27,6 +27,11 @@ function qualityGrep(routes, { tags, homeTag }) {
 }
 
 export function checkPlan(command, args = [], siteURL = process.env.SITE_URL) {
+  if (command === 'fixture-check') {
+    if (args.length)
+      throw new Error('fixture-check checks the isolated fixtures and takes no routes.');
+    return { routes: [], env: {}, commands: [['test:fixtures', '--workers=1']] };
+  }
   if (command === 'deployment-check') {
     if (args.length)
       throw new Error('deployment-check checks the whole build and takes no routes.');
@@ -36,6 +41,7 @@ export function checkPlan(command, args = [], siteURL = process.env.SITE_URL) {
       commands: [
         ['check'],
         ['test'],
+        ['test:integration'],
         ['build'],
         [...playwright, '--project=chromium', 'tests/browser/search.spec.js'],
       ],
@@ -71,7 +77,8 @@ export function checkPlan(command, args = [], siteURL = process.env.SITE_URL) {
 
 function run(command, args) {
   const { routes, env, commands } = checkPlan(command, args);
-  console.log(`${command} — ${routes.length ? routes.join(', ') : env.SITE_URL}`);
+  const scope = routes.length ? routes.join(', ') : env.SITE_URL;
+  console.log(scope ? `${command} — ${scope}` : command);
   for (const step of commands) {
     const result = spawnSync('pnpm', step, { stdio: 'inherit', env: { ...process.env, ...env } });
     if (result.error) throw result.error;
@@ -91,8 +98,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(`pnpm design-check [path ...]        Responsive checks and relevant Chromium journeys
 pnpm accessibility-check [path ...] Axe, reflow and keyboard checks
 pnpm performance-check [path ...]   Lab performance budgets
+pnpm fixture-check                  Browser checks on the isolated fixture site
 pnpm deployment-check               Local production build and discovery checks
-pnpm verify                         Full verification suite
+pnpm verify                         Full local verification suite
 
 Page checks default to / and /services/. Example: pnpm design-check /services/london/`);
   } else {
