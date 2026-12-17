@@ -1,5 +1,8 @@
 ---
 import HomeHero from '../components/HomeHero.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import { servicesHref } from '../data/navigation.js';
+import { services } from '../data/services.js';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
 const description =
@@ -9,8 +12,27 @@ const page = {
   title: 'Graphic, video and website design | SK Visual Studio',
   description,
 };
+const highlights = services.filter(({ featured }) => featured);
 ---
 
 <SiteLayout page={page}>
   <HomeHero answer={description} />
+  <section
+    aria-labelledby="home-services-title"
+    class="mx-auto max-w-360 px-[clamp(1rem,4vw,3.5rem)] pb-[clamp(2.75rem,6vw,6rem)] font-sans"
+  >
+    <h2
+      id="home-services-title"
+      class="mb-6 border-t border-current/20 pt-7 text-3xl leading-tight font-bold tracking-tight text-balance sm:mb-8 sm:pt-10 sm:text-4xl"
+    >
+      How we help your business grow
+    </h2>
+    <ServiceCards services={highlights} heading="h3" />
+    <a
+      href={servicesHref}
+      class="mt-4 inline-flex min-h-12 items-center gap-2 rounded-sm font-bold underline underline-offset-4 hover:decoration-2"
+    >
+      View all services <span aria-hidden="true">→</span>
+    </a>
+  </section>
 </SiteLayout>

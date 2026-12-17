@@ -1,0 +1,30 @@
+---
+import type { GetStaticPaths } from 'astro';
+import MarketServices from '../../components/MarketServices.astro';
+import { defaultMarket, locations, type LocalArea, type Market } from '../../data/location';
+
+interface Props {
+  market: Market;
+  area?: LocalArea;
+}
+
+export const getStaticPaths = (() => {
+  const countries = locations
+    .filter(({ slug }) => slug !== defaultMarket.slug)
+    .map((market) => ({
+      params: { location: market.slug },
+      props: { market },
+    }));
+  const areas = locations.flatMap((market) =>
+    [...market.cities, ...(market.regions ?? [])].map((area) => ({
+      params: { location: area.slug },
+      props: { market, area },
+    })),
+  );
+  return [...countries, ...areas];
+}) satisfies GetStaticPaths;
+
+const { market, area } = Astro.props;
+---
+
+<MarketServices market={market} area={area} />

@@ -64,10 +64,15 @@ test('mobile menu supports keyboard dismissal, outside click and resize', async 
 
 test('every menu link opens its section and the symbol returns home', async ({ page }) => {
   await page.goto('/');
-  for (const label of labels) {
+  for (const [label, heading] of [
+    ['Services', 'Digital marketing services for businesses in USA'],
+    ['Packages', 'Packages'],
+    ['Blog', 'Blog'],
+    ['Contact', 'Contact'],
+  ]) {
     await nav(page).getByText(label).click();
     await expect(page).toHaveURL('/' + label.toLowerCase() + '/');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(label);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
     await expect(nav(page).locator('[aria-current="page"]')).toHaveText(label);
   }
   await home(page).click();

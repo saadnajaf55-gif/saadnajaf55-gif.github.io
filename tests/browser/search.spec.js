@@ -7,6 +7,7 @@ test('search engines can read indexing decisions and public answers without Java
   page,
   request,
 }) => {
+  test.setTimeout(120_000);
   const origin = new URL(process.env.SITE_URL ?? 'https://saadnajaf55-gif.github.io').origin;
   const response = await request.get('/robots.txt');
   expect(response.ok()).toBe(true);
@@ -21,6 +22,26 @@ test('search engines can read indexing decisions and public answers without Java
     .toArray()
     .map((node) => $(node).text());
   expect(urls).toContain(origin + '/');
+  expect(urls).toContain(origin + '/services/');
+  for (const location of [
+    'uk',
+    'canada',
+    'australia',
+    'pakistan',
+    'new-york',
+    'london',
+    'toronto',
+    'sydney',
+    'karachi',
+    'glasgow',
+    'california',
+    'florida',
+    'alaska',
+    'new-york-state',
+    'wyoming',
+  ]) {
+    expect(urls).toContain(`${origin}/services/${location}/`);
+  }
   for (const url of urls) {
     expect(new URL(url).origin).toBe(origin);
     await page.goto(new URL(url).pathname + '?ref=test');
@@ -29,4 +50,29 @@ test('search engines can read indexing decisions and public answers without Java
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('main p[data-answer]')).toBeVisible();
   }
+});
+
+test('country pages declare reciprocal English alternates and USA is the fallback', async ({
+  page,
+}) => {
+  const origin = new URL(process.env.SITE_URL ?? 'https://saadnajaf55-gif.github.io').origin;
+  const markets = {
+    'en-US': '/services/',
+    'en-GB': '/services/uk/',
+    'en-CA': '/services/canada/',
+    'en-AU': '/services/australia/',
+    'en-PK': '/services/pakistan/',
+    'x-default': '/services/',
+  };
+  for (const path of new Set(Object.values(markets))) {
+    await page.goto(path);
+    await expect(page.locator('head link[rel="alternate"][hreflang]')).toHaveCount(6);
+    for (const [language, href] of Object.entries(markets)) {
+      await expect(
+        page.locator(`head link[rel="alternate"][hreflang="${language}"]`),
+      ).toHaveAttribute('href', origin + href);
+    }
+  }
+  await page.goto('/services/london/');
+  await expect(page.locator('head link[rel="alternate"][hreflang]')).toHaveCount(0);
 });

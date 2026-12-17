@@ -2,6 +2,7 @@
 import '@fontsource/source-serif-4/latin-600.css';
 import '@fontsource/manrope/latin-400.css';
 import CampaignPreview from './CampaignPreview.astro';
+import { bookingHref } from '../data/booking.js';
 import { navigation } from '../data/navigation.js';
 
 const { answer } = Astro.props;
@@ -16,7 +17,7 @@ const packages = navigation.find(({ label }) => label === 'Packages');
     <div class="actions">
       <a
         class="primary bg-midnight text-white dark:bg-white dark:text-midnight"
-        href="https://wa.me/message/7Y66ROVV2FLCC1"
+        href={bookingHref}
         target="_blank"
         rel="noopener"
         aria-describedby="hero-booking-target"

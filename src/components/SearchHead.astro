@@ -1,16 +1,29 @@
 ---
 import { metadata } from '../lib/search.js';
 
-if (!Astro.site) throw new Error('Set the public site in astro.config.mjs');
-const { title, canonical, meta, jsonLd } = metadata(
-  Astro.site.origin,
-  Astro.url.pathname,
-  Astro.props.page,
-);
+interface Props {
+  page: Parameters<typeof metadata>[2] & {
+    alternates?: readonly { locale: string; href: string }[];
+  };
+}
+
+const {
+  site,
+  url,
+  props: { page },
+} = Astro;
+if (!site) throw new Error('Set the public site in astro.config.mjs');
+const { title, canonical, meta, jsonLd } = metadata(site.origin, url.pathname, page);
 ---
 
 <title>{title}</title>
 <link rel="canonical" href={canonical} />
+{
+  page.indexable &&
+    page.alternates?.map(({ locale, href }) => (
+      <link rel="alternate" hreflang={locale} href={new URL(href, site).href} />
+    ))
+}
 {
   Object.entries(meta).map(([key, value]) =>
     key.startsWith('og:') ? (

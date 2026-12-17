@@ -1,14 +1,15 @@
 ---
-import { navigation } from '../data/navigation.js';
+import { navigation, servicesHref } from '../data/navigation.js';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { siteName } from '../lib/search.js';
 
-// A dedicated Astro page takes precedence when the section's content is ready.
 export function getStaticPaths() {
-  return navigation.map(({ label, href }) => ({
-    params: { section: href.slice(1, -1) },
-    props: { label },
-  }));
+  return navigation
+    .filter(({ href }) => href !== servicesHref)
+    .map(({ label, href }) => ({
+      params: { section: href.slice(1, -1) },
+      props: { label },
+    }));
 }
 
 const { label } = Astro.props;

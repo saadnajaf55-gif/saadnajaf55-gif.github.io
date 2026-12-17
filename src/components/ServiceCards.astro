@@ -1,0 +1,36 @@
+---
+import '@fontsource/manrope/latin-400.css';
+
+interface Props {
+  services: ReadonlyArray<{ name: string; description: string; expandedName?: string }>;
+  heading: 'h2' | 'h3';
+  equalHeight?: boolean;
+}
+
+const { services, heading: Heading, equalHeight } = Astro.props;
+---
+
+<ul
+  role="list"
+  class:list={[
+    'grid gap-4 font-sans sm:grid-cols-2 lg:grid-cols-3',
+    { 'auto-rows-fr': equalHeight },
+  ]}
+>
+  {
+    services.map(({ name, expandedName, description }) => (
+      <li class="min-w-0 rounded-2xl border border-midnight/15 bg-paper p-5 sm:p-7 dark:border-white/20 dark:bg-white/5">
+        <Heading class="text-xl leading-tight font-bold text-balance">
+          {expandedName ? (
+            <abbr title={expandedName} class="no-underline">
+              {name}
+            </abbr>
+          ) : (
+            name
+          )}
+        </Heading>
+        <p class="mt-3 max-w-[42ch] leading-relaxed">{description}</p>
+      </li>
+    ))
+  }
+</ul>
