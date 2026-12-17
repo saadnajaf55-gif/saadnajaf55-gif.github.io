@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const bookingLabel = 'Book a meeting on WhatsApp';
+const bookingLabel = 'Book a meeting';
 const bookingUrl = 'https://wa.me/message/7Y66ROVV2FLCC1';
 
 test('server-rendered hero shows the video still and WhatsApp booking link', async ({
@@ -25,6 +25,7 @@ test('server-rendered hero shows the video still and WhatsApp booking link', asy
   const booking = page.getByRole('link', { name: bookingLabel, exact: true });
   await expect(booking).toBeVisible();
   await expect(booking).toHaveAttribute('href', bookingUrl);
+  await expect(booking).toHaveAttribute('target', '_blank');
   await expect(page.getByRole('link', { name: 'Explore our packages' })).toHaveAttribute(
     'href',
     '/packages/',
@@ -43,12 +44,17 @@ for (const colorScheme of ['light', 'dark']) {
   }) => {
     await page.setViewportSize({ width: 320, height: 850 });
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
-    await page.route(bookingUrl, (route) => route.fulfill({ body: 'Booking link reached' }));
+    await page
+      .context()
+      .route(bookingUrl, (route) => route.fulfill({ body: 'Booking link reached' }));
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
     const booking = page.getByRole('link', { name: bookingLabel, exact: true });
     const packages = page.getByRole('link', { name: 'Explore our packages' });
     await expect(booking).toHaveAttribute('href', bookingUrl);
+    await booking.hover();
+    await expect(booking).toHaveCSS('cursor', 'pointer');
+    await expect(booking).toHaveCSS('text-decoration-line', 'none');
 
     async function checkFit() {
       const fits = await booking.evaluate((link) => {
@@ -81,8 +87,14 @@ for (const colorScheme of ['light', 'dark']) {
     await page.keyboard.press(tabBack);
     await expect(booking).toBeFocused();
     await expect(booking).toHaveCSS('outline-style', 'solid');
-    await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(bookingUrl);
+    const homepage = page.url();
+    const [whatsAppTab] = await Promise.all([
+      page.context().waitForEvent('page'),
+      colorScheme === 'light' ? booking.click() : page.keyboard.press('Enter'),
+    ]);
+    await expect(whatsAppTab).toHaveURL(bookingUrl);
+    await expect(page).toHaveURL(homepage);
+    await whatsAppTab.close();
   });
 }
 

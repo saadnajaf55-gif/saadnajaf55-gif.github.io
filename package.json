@@ -14,9 +14,9 @@
     "check": "astro check",
     "test": "vitest run",
     "test:browser": "pnpm build && playwright test",
-    "test:quality": "pnpm test:browser --project=quality",
+    "test:quality": "pnpm test:browser --project=quality --workers=1",
     "test:fixtures": "astro build --root tests/fixtures && cd tests/fixtures && playwright test",
-    "verify": "pnpm check && pnpm test && pnpm test:browser",
+    "verify": "pnpm check && pnpm test && pnpm test:browser --project=chromium --project=webkit --project=firefox && playwright test --project=quality --workers=1",
     "format": "prettier --write src scripts tests *.md *.mjs"
   },
   "dependencies": {

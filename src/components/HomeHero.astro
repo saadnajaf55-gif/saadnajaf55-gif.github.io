@@ -17,8 +17,11 @@ const packages = navigation.find(({ label }) => label === 'Packages');
       <a
         class="primary bg-midnight text-white dark:bg-white dark:text-midnight"
         href="https://wa.me/message/7Y66ROVV2FLCC1"
+        target="_blank"
+        rel="noopener"
+        aria-describedby="hero-booking-target"
       >
-        Book a meeting on WhatsApp
+        Book a meeting
       </a>
       {
         packages && (
@@ -28,6 +31,7 @@ const packages = navigation.find(({ label }) => label === 'Packages');
         )
       }
     </div>
+    <span id="hero-booking-target" class="sr-only">Opens WhatsApp in a new tab.</span>
   </div>
   <CampaignPreview />
 </section>
@@ -85,6 +89,8 @@ const packages = navigation.find(({ label }) => label === 'Packages');
     padding: 0.65rem 1rem;
     border-radius: 0.4rem;
     max-inline-size: 100%;
+    cursor: pointer;
+    text-decoration: none;
   }
   .actions a:not(.primary) {
     text-decoration: underline;

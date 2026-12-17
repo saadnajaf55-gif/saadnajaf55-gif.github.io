@@ -65,7 +65,7 @@ Every feature targets [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/) and goo
 
 - `pnpm build` checks rendered HTML for a zoomable viewport, a main landmark, unique IDs, tab order, media dimensions, parser-blocking scripts, priority conflicts and HTML size.
 - `pnpm test:quality` builds the site and tests every generated HTML route in Chromium at 320, 768 and 1280 CSS pixels. It scans both themes with axe, checks reflow with increased text spacing and tests keyboard navigation, focus in forced colours and reduced motion. It also measures loading, layout shifts and an actual theme toggle and mobile menu interaction.
-- `pnpm verify` includes these checks alongside the unit and cross-browser suites. The pre-push hook uses this command. Run `pnpm test:fixtures` to exercise the shared layout on isolated content and section pages, including skip navigation and LCP.
+- `pnpm verify` runs the unit and cross-browser suites, then runs the quality suite on a single worker to reduce CPU contention during performance measurements. The pre-push hook uses this command. Run `pnpm test:fixtures` to exercise the shared layout on isolated content and section pages, including skip navigation and LCP.
 - Open `playwright-report/index.html` after testing. Read the performance measurements and inspect any `axe-review` attachments for inconclusive results requiring human judgement. The fixture suite writes its own report under `tests/fixtures/`.
 
 ### Performance budgets
