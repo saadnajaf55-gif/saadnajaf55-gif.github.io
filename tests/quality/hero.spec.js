@@ -13,31 +13,37 @@ for (const [width, colorScheme] of [
   [900, 'light'],
   [1280, 'dark'],
 ]) {
-  test(`alternate creatives pass axe at ${width}px in ${colorScheme}`, async ({ page }, info) => {
-    await page.setViewportSize({ width, height: 850 });
-    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
-    await page.goto('/');
-    for (const format of ['Graphic', 'Website', 'Video']) {
-      await page.getByRole('button', { name: format, exact: true }).click();
-      await checkAccessibility(page, info);
-    }
-  });
+  test(
+    `alternate creatives pass axe at ${width}px in ${colorScheme}`,
+    { tag: '@home-accessibility' },
+    async ({ page }, info) => {
+      await page.setViewportSize({ width, height: 850 });
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await page.goto('/');
+      for (const format of ['Graphic', 'Website', 'Video']) {
+        await page.getByRole('button', { name: format, exact: true }).click();
+        await checkAccessibility(page, info);
+      }
+    },
+  );
 }
 
-test('selecting the video meets the mobile interaction and payload budgets', async ({
-  page,
-}, info) => {
-  await page.setViewportSize({ width: 390, height: 850 });
-  const metrics = await measurePage(page, '/', async (page) => {
-    await page.getByRole('button', { name: 'Video', exact: true }).click();
-    await expect(page.locator('[data-format="video"]')).toBeVisible();
-    await expect
-      .poll(() => page.locator('video').evaluate((video) => video.currentTime))
-      .toBeGreaterThan(0);
-  });
-  await info.attach('hero-performance', {
-    body: JSON.stringify(metrics),
-    contentType: 'application/json',
-  });
-  checkPerformance(metrics);
-});
+test(
+  'selecting the video meets the mobile interaction and payload budgets',
+  { tag: '@home-performance' },
+  async ({ page }, info) => {
+    await page.setViewportSize({ width: 390, height: 850 });
+    const metrics = await measurePage(page, '/', async (page) => {
+      await page.getByRole('button', { name: 'Video', exact: true }).click();
+      await expect(page.locator('[data-format="video"]')).toBeVisible();
+      await expect
+        .poll(() => page.locator('video').evaluate((video) => video.currentTime))
+        .toBeGreaterThan(0);
+    });
+    await info.attach('hero-performance', {
+      body: JSON.stringify(metrics),
+      contentType: 'application/json',
+    });
+    checkPerformance(metrics);
+  },
+);

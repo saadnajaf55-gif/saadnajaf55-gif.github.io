@@ -14,18 +14,37 @@ git config --local core.hooksPath .githooks
 
 Run `pnpm dev` and open the local URL shown in the terminal. The build needs no environment variables or external brand directories.
 
-| Command              | Purpose                                                           |
-| -------------------- | ----------------------------------------------------------------- |
-| `pnpm dev`           | Start Astro with live updates                                     |
-| `pnpm check`         | Check Astro templates and JavaScript                              |
-| `pnpm test`          | Run Vitest unit and fixture build tests                           |
-| `pnpm build`         | Build, audit HTML and generate discovery files in `dist/`         |
-| `pnpm preview`       | Serve the last build locally                                      |
-| `pnpm test:browser`  | Build and test in Chromium, WebKit and Firefox on local port 4323 |
-| `pnpm test:quality`  | Build and run accessibility and performance checks                |
-| `pnpm test:fixtures` | Test the shared layout against isolated content pages             |
-| `pnpm verify`        | Run checks, unit tests, the production build and browser tests    |
-| `pnpm format`        | Format source, tests, documentation and scripts                   |
+| Command                    | Purpose                                                           |
+| -------------------------- | ----------------------------------------------------------------- |
+| `pnpm dev`                 | Start Astro with live updates                                     |
+| `pnpm check`               | Check Astro templates and JavaScript                              |
+| `pnpm test`                | Run Vitest unit and fixture build tests                           |
+| `pnpm build`               | Build, audit HTML and generate discovery files in `dist/`         |
+| `pnpm preview`             | Serve the last build locally                                      |
+| `pnpm test:browser`        | Build and test in Chromium, WebKit and Firefox on local port 4323 |
+| `pnpm test:quality`        | Build and run accessibility and performance checks                |
+| `pnpm test:fixtures`       | Test the shared layout against isolated content pages             |
+| `pnpm design-check`        | Run responsive checks and applicable Chromium journeys            |
+| `pnpm accessibility-check` | Run axe, reflow and keyboard checks for selected pages            |
+| `pnpm performance-check`   | Run lab performance checks for selected pages                     |
+| `pnpm deployment-check`    | Check the local production build and search discovery             |
+| `pnpm verify`              | Run the full suite before push and on GitHub Pages                |
+| `pnpm format`              | Format source, tests, documentation and scripts                   |
+
+### Choose a local verification command
+
+```sh
+pnpm design-check /services/
+pnpm accessibility-check /services/ /services/london/
+pnpm performance-check /
+pnpm deployment-check
+```
+
+Design, accessibility and performance checks accept one or more site paths. They default to `/` and `/services/`. The design check also runs relevant homepage or Services browser journeys in Chromium. For a shared change, include representative pages for every template it affects. Run the relevant unit or browser tests for new behaviour that the selected profile does not exercise.
+
+The deployment check runs Astro diagnostics, unit tests, the static build audit and Chromium search checks using `https://skvisualstudio.com` by default. Set `SITE_URL` to check a different HTTPS origin. This command runs locally and leaves the production build in `dist/`.
+
+Use `pnpm verify` to run the entire suite in one command. The pre-push hook and GitHub Pages workflow run it before changes can go live. Run browser checks sequentially within a checkout so each check has exclusive use of the build directory and preview port. For routine local handoffs, report the selected checks and results. Include full logs only when they help diagnose a failure.
 
 ## Project structure
 
@@ -66,7 +85,7 @@ Every feature targets [WCAG 2.2 Level AA](https://www.w3.org/TR/WCAG22/) and goo
 - `pnpm build` checks rendered HTML for a zoomable viewport, a main landmark, unique IDs, tab order, media dimensions, parser-blocking scripts, priority conflicts and HTML size.
 - `pnpm test:quality` builds the site and tests every generated HTML route in Chromium at 320, 768 and 1280 CSS pixels. It scans both themes with axe, checks reflow with increased text spacing and tests keyboard navigation, focus in forced colours and reduced motion. It also measures loading, layout shifts and an actual theme toggle and mobile menu interaction.
 - `pnpm verify` runs the unit and cross-browser suites, then runs the quality suite on a single worker to reduce CPU contention during performance measurements. The pre-push hook uses this command. Run `pnpm test:fixtures` to exercise the shared layout on isolated content and section pages, including skip navigation and LCP.
-- Open `playwright-report/index.html` after testing. Read the performance measurements and inspect any `axe-review` attachments for inconclusive results requiring human judgement. The fixture suite writes its own report under `tests/fixtures/`.
+- Open the invocation’s `playwright-report/run-*/index.html` to review performance measurements and any `axe-review` attachments that need human judgement. Traces and the failed-test list live in the matching `test-results/run-*/` directory. To rerun failed quality cases, pass that run’s `.last-run.json` to `pnpm exec playwright test --project=quality --workers=1 --last-failed --last-failed-file <path>`. Fixture runs use the same layout under `tests/fixtures/`.
 
 ### Performance budgets
 
@@ -105,7 +124,7 @@ Every feature goes through an automated build check and a human review of the co
 2. **Write the answer.** Use a descriptive H1 and a short, self-contained opening paragraph marked `data-answer`. Identify the subject explicitly. Follow it with useful detail, original examples, limitations and a logical heading hierarchy. Use lists and tables when they help readers.
 3. **Check the evidence.** Cite primary sources near consequential claims. Verify names, prices, service areas, metrics and permissions. For editorial content, show the real author and meaningful publication or revision dates. Keep related schema consistent with visible facts. Only add specialised types when supported by real content.
 4. **Make it discoverable.** Supply a distinct, accurate title and description. Link from relevant public pages with descriptive anchor text and real `href` values. Use trailing slashes for page URLs. Keep important content available without scripts, with useful image alternatives, explicit media dimensions and transcripts for essential audio or video.
-5. **Verify the feature.** Run `pnpm verify`. Check the built page on narrow screens, in both themes and with keyboard input. Review layout shifts, responsiveness and media weight. Check schema extensions with the [Schema.org validator](https://validator.schema.org/) and applicable [Google rich results tests](https://search.google.com/test/rich-results). Automated checks cannot judge whether an answer is useful or true.
+5. **Verify the feature.** Run `pnpm deployment-check` for publication and discovery changes, and run the focused checks that cover the page’s layout and behaviour. Check the built page on narrow screens, in both themes and with keyboard input. Review layout shifts, responsiveness and media weight. Check schema extensions with the [Schema.org validator](https://validator.schema.org/) and applicable [Google rich results tests](https://search.google.com/test/rich-results). Automated checks cannot judge whether an answer is useful or true.
 
 ### Adding a public page
 

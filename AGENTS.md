@@ -7,7 +7,7 @@ These rules apply to ChatGPT, Codex, Claude, Gemini and any other assistant work
 - Work locally. Never push, publish or deploy.
 - Commit only when asked. Check both `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT` first. Use the configured real human identity for both. If it is missing, automated or ambiguous, stop before committing and ask the owner. Never invent or override an identity.
 - Use a single human author. Omit all co-author trailers, AI attribution and generated-by lines.
-- Run `pnpm verify` before handing off changes. Every future human push must pass a fresh verification. Keep the pre-push hook enabled and never bypass checks.
+- Every human push must pass a fresh `pnpm verify`. Keep the pre-push hook and GitHub Pages verification enabled. Use focused checks during local work.
 - Preserve existing work. Keep credentials, local environment files and build output out of Git.
 
 ## Test-driven development
@@ -15,7 +15,7 @@ These rules apply to ChatGPT, Codex, Claude, Gemini and any other assistant work
 1. Write a failing test for each new behaviour or bug. Run it and check that it fails for the intended reason.
 2. Implement the smallest change that passes. Refactor while keeping tests green.
 3. Cover pure logic with Vitest in `tests/unit`. Cover interactions and rendered output with Playwright in `tests/browser`. Check both themes, keyboard access and narrow viewports for UI changes.
-4. Run `pnpm verify` and report any failures or checks you could not run.
+4. Run the checks that cover the change. Use `pnpm design-check <path>` for layout and rendered UI, `pnpm accessibility-check <path>` for accessibility, `pnpm performance-check <path>` for performance, and `pnpm deployment-check` for production build, discovery or deployment changes. Supply all affected routes or representative routes for each affected template. Run the full `pnpm verify` when requested or when focused checks cannot cover the change. Report what ran and any failures or gaps.
 
 ## Architecture
 
@@ -36,7 +36,7 @@ These rules apply to ChatGPT, Codex, Claude, Gemini and any other assistant work
 - Use `SiteLayout` and make an explicit indexing decision. Public pages need unique metadata, one visible H1, a concise visible `<p data-answer>` and crawlable links from the public site. Keep key information in static HTML. Exclude placeholders and utility pages deliberately. Never use exclusion to silence a failed public page check.
 - Write for the visitor's question. Identify the entity, explain the answer in context and support material claims with evidence. Keep sources, dates, authorship and schema accurate. Never invent business details, testimonials or results.
 - For interactive features, preserve meaningful HTML without JavaScript, descriptive links, accessible media and mobile performance. Avoid hidden search content and thin duplicate pages.
-- Extend shared metadata and discovery code with tests. Never hand-edit generated files. Check the rendered HTML, verify factual accuracy and run `pnpm verify` before handoff. Report any remaining editorial or technical limitations.
+- Extend shared metadata and discovery code with tests. Never hand-edit generated files. Check the rendered HTML, verify factual accuracy and run `pnpm deployment-check` for changes to indexing, metadata, discovery or the production build. Report any remaining editorial or technical limitations.
 
 ## Accessibility and performance for every feature
 
@@ -44,4 +44,4 @@ These rules apply to ChatGPT, Codex, Claude, Gemini and any other assistant work
 - Start with native semantic HTML. Preserve skip navigation, logical keyboard order, visible and unobscured focus, labels, contrast in both themes, zoom, reflow and reduced motion. Include keyboard and screen reader review of new workflows.
 - Add Playwright tests for each new state or interaction. Use `checkAccessibility` on opened controls and feedback states. Add representative performance tests with `measurePage` and `checkPerformance` for new interactions. The shared suite covers theme changes and opening the mobile menu.
 - Keep the primary content in the initial HTML. Reserve layout space, optimise responsive media, keep the LCP resource eager and minimise client JavaScript. Stay within the shared budgets in `scripts/quality.mjs`.
-- Run `pnpm verify` for every change. Run `pnpm test:fixtures` for shared layout or audit changes. Fix regressions at their source. Document any budget changes and their evidence. Report manual checks, outstanding axe review items and lab results separately from observed field data. Never infer conformance from a passing automated scan.
+- Use the focused checks that cover the affected layouts, interactions and performance. Run `pnpm test:fixtures` for shared layout or audit changes. Fix regressions at their source. Document any budget changes and their evidence. Report manual checks, outstanding axe review items and lab results separately from observed field data. Never infer conformance from a passing automated scan.

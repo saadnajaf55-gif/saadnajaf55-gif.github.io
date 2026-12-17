@@ -1,0 +1,106 @@
+import { spawnSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+import { builtRoutes } from './quality-routes.mjs';
+
+const playwright = ['exec', 'playwright', 'test'];
+const defaultRoutes = ['/', '/services/'];
+const qualityProfiles = new Map([
+  ['design-check', { tags: ['reflow'] }],
+  ['accessibility-check', { tags: ['reflow', 'keyboard'], homeTag: 'home-accessibility' }],
+  ['performance-check', { tags: ['performance'], homeTag: 'home-performance' }],
+]);
+
+function normalizeRoute(route) {
+  if (route !== '/' && !/^\/[a-z\d_-]+(?:\/[a-z\d_-]+)*\/?$/i.test(route)) {
+    throw new Error(`Invalid route ${JSON.stringify(route)}. Use a pathname such as /services/.`);
+  }
+  return route.endsWith('/') ? route : `${route}/`;
+}
+
+function qualityGrep(routes, { tags, homeTag }) {
+  const selectedRoutes = `(?:^|\\s)(?:${routes.join('|')}) at \\d+px\\s`;
+  const patterns = [`${selectedRoutes}.*\\s@(?:${tags.join('|')})(?:\\s|$)`];
+  if (homeTag && routes.includes('/')) {
+    patterns.push(`(?:^|\\s)@${homeTag}(?:\\s|$)`);
+  }
+  return patterns.join('|');
+}
+
+export function checkPlan(command, args = [], siteURL = process.env.SITE_URL) {
+  if (command === 'deployment-check') {
+    if (args.length)
+      throw new Error('deployment-check checks the whole build and takes no routes.');
+    return {
+      routes: [],
+      env: { SITE_URL: siteURL || 'https://skvisualstudio.com' },
+      commands: [
+        ['check'],
+        ['test'],
+        ['build'],
+        [...playwright, '--project=chromium', 'tests/browser/search.spec.js'],
+      ],
+    };
+  }
+
+  const profile = qualityProfiles.get(command);
+  if (!profile) throw new Error(`Unknown check ${JSON.stringify(command)}. Use --help.`);
+
+  const routes = args.length ? [...new Set(args.map(normalizeRoute))] : defaultRoutes;
+  const commands = [['build']];
+  if (command === 'design-check') {
+    const journeys = [];
+    if (routes.includes('/')) journeys.push('header', 'hero', 'theme');
+    if (routes.some((route) => route.startsWith('/services/'))) journeys.push('services');
+    if (journeys.length) {
+      commands.push([
+        ...playwright,
+        '--project=chromium',
+        ...journeys.map((name) => `tests/browser/${name}.spec.js`),
+      ]);
+    }
+  }
+  commands.push([
+    ...playwright,
+    '--project=quality',
+    '--workers=1',
+    '--grep',
+    qualityGrep(routes, profile),
+  ]);
+  return { routes, env: {}, commands };
+}
+
+function run(command, args) {
+  const { routes, env, commands } = checkPlan(command, args);
+  console.log(`${command} — ${routes.length ? routes.join(', ') : env.SITE_URL}`);
+  for (const step of commands) {
+    const result = spawnSync('pnpm', step, { stdio: 'inherit', env: { ...process.env, ...env } });
+    if (result.error) throw result.error;
+    if (result.status !== 0) return result.status ?? 1;
+    if (step[0] === 'build' && routes.length) {
+      const available = new Set(builtRoutes());
+      const missing = routes.filter((route) => !available.has(route));
+      if (missing.length) throw new Error(`Routes missing from the build: ${missing.join(', ')}`);
+    }
+  }
+  return 0;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [command, ...args] = process.argv.slice(2);
+  if (!command || command === '--help' || args.includes('--help')) {
+    console.log(`pnpm design-check [path ...]        Responsive checks and relevant Chromium journeys
+pnpm accessibility-check [path ...] Axe, reflow and keyboard checks
+pnpm performance-check [path ...]   Lab performance budgets
+pnpm deployment-check               Local production build and discovery checks
+pnpm verify                         Full verification suite
+
+Page checks default to / and /services/. Example: pnpm design-check /services/london/`);
+  } else {
+    try {
+      process.exitCode = run(command, args[0] === '--' ? args.slice(1) : args);
+    } catch (error) {
+      console.error(error.message);
+      process.exitCode = 1;
+    }
+  }
+}

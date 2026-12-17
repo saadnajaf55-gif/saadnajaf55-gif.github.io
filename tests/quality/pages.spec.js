@@ -1,21 +1,8 @@
-import { readdirSync } from 'node:fs';
-import { sep } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { checkAccessibility } from './accessibility.js';
 import { checkPerformance } from '../../scripts/quality.mjs';
+import { builtRoutes } from '../../scripts/quality-routes.mjs';
 import { measurePage } from './measure.js';
-
-const routes = readdirSync('dist', { recursive: true })
-  .filter((file) => file.endsWith('.html'))
-  .map(
-    (file) =>
-      '/' +
-      file
-        .split(sep)
-        .join('/')
-        .replace(/(^|\/)index\.html$/, '$1'),
-  );
-if (!routes.includes('/')) throw new Error('Build the site before testing quality');
 
 const sizes = [
   { width: 320, height: 720 },
@@ -23,42 +10,46 @@ const sizes = [
   { width: 1280, height: 800 },
 ];
 
-for (const route of routes) {
+for (const route of builtRoutes()) {
   for (const viewport of sizes) {
     test.describe(`${route} at ${viewport.width}px`, () => {
       test.use({ viewport });
 
       for (const colorScheme of ['light', 'dark']) {
-        test(`accessibility and reflow in ${colorScheme} mode`, async ({ page }, info) => {
-          await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
-          await page.goto(route);
-          await page.evaluate(() => document.fonts.ready);
-          await checkAccessibility(page, info);
-          const toggle = page.getByRole('button', { name: 'Menu', exact: true });
-          if (await toggle.isVisible()) {
-            await toggle.click();
-            await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
+        test(
+          `accessibility and reflow in ${colorScheme} mode`,
+          { tag: '@reflow' },
+          async ({ page }, info) => {
+            await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+            await page.goto(route);
+            await page.evaluate(() => document.fonts.ready);
             await checkAccessibility(page, info);
-          }
-          const overflow = () =>
-            page.evaluate(
-              () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-            );
-          expect(await overflow()).toBeLessThanOrEqual(0);
-          await page.addStyleTag({
-            content: `
+            const toggle = page.getByRole('button', { name: 'Menu', exact: true });
+            if (await toggle.isVisible()) {
+              await toggle.click();
+              await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
+              await checkAccessibility(page, info);
+            }
+            const overflow = () =>
+              page.evaluate(
+                () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+              );
+            expect(await overflow()).toBeLessThanOrEqual(0);
+            await page.addStyleTag({
+              content: `
             * { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; }
             p { margin-bottom: 2em !important; }
           `,
-          });
-          expect(
-            await overflow(),
-            'Text spacing must not cause horizontal scrolling',
-          ).toBeLessThanOrEqual(0);
-        });
+            });
+            expect(
+              await overflow(),
+              'Text spacing must not cause horizontal scrolling',
+            ).toBeLessThanOrEqual(0);
+          },
+        );
       }
 
-      test('keyboard navigation and reduced motion', async ({ page }) => {
+      test('keyboard navigation and reduced motion', { tag: '@keyboard' }, async ({ page }) => {
         await page.emulateMedia({ reducedMotion: 'reduce', forcedColors: 'active' });
         await page.goto(route);
         const button = page.getByRole('button', { name: 'Dark mode', exact: true });
@@ -92,24 +83,32 @@ for (const route of routes) {
         await expect(button).toHaveCSS('transition-duration', '0s');
       });
 
-      test('loading, layout stability and responsiveness', async ({ page }, info) => {
-        const measurements = await measurePage(page, route);
-        console.log(route, viewport.width, JSON.stringify(measurements));
-        await info.attach('performance', {
-          body: JSON.stringify(measurements, null, 2),
-          contentType: 'application/json',
-        });
-        checkPerformance(measurements);
-      });
+      test(
+        'loading, layout stability and responsiveness',
+        { tag: '@performance' },
+        async ({ page }, info) => {
+          const measurements = await measurePage(page, route);
+          console.log(route, viewport.width, JSON.stringify(measurements));
+          await info.attach('performance', {
+            body: JSON.stringify(measurements, null, 2),
+            contentType: 'application/json',
+          });
+          checkPerformance(measurements);
+        },
+      );
     });
   }
 }
 
-test('opening mobile navigation stays within the interaction budget', async ({ page }) => {
-  await page.setViewportSize(sizes[0]);
-  const metrics = await measurePage(page, '/', async (page) => {
-    await page.getByRole('button', { name: 'Menu', exact: true }).click();
-    await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
-  });
-  checkPerformance(metrics);
-});
+test(
+  'opening mobile navigation stays within the interaction budget',
+  { tag: '@home-performance' },
+  async ({ page }) => {
+    await page.setViewportSize(sizes[0]);
+    const metrics = await measurePage(page, '/', async (page) => {
+      await page.getByRole('button', { name: 'Menu', exact: true }).click();
+      await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
+    });
+    checkPerformance(metrics);
+  },
+);
