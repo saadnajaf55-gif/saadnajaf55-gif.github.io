@@ -1,0 +1,239 @@
+import { expect, test } from '@playwright/test';
+
+const heading = 'Simple pricing for growing businesses';
+const booking = 'https://wa.me/message/7Y66ROVV2FLCC1';
+const categoryNav = (page) => page.getByRole('navigation', { name: 'Package categories' });
+
+test('homepage and Services feature three Starter packages with direct, accessible links', async ({
+  page,
+  browser,
+}) => {
+  const names = ['Web Development', 'Digital Marketing & Social Media', 'All-in-One'];
+  const ids = ['web-development', 'digital-marketing', 'all-in-one'];
+  for (const [selected, route] of ['/', '/services/', '/services/london/'].entries()) {
+    await page.goto(route);
+    const preview = page.getByRole('region', { name: 'Get started with our packages' });
+    const cards = preview.locator('[data-starter-preview]');
+    await expect(cards).toHaveCount(3);
+    for (const [index, card] of (await cards.all()).entries()) {
+      await expect(card).toContainText(names[index]);
+      await expect(card).toContainText('$99');
+      await expect(card).toContainText('$249 + VAT');
+      await expect(card.getByRole('link')).toHaveAttribute(
+        'href',
+        `/packages/#${ids[index]}-starter`,
+      );
+    }
+    await expect(preview.getByRole('link', { name: 'View all packages' })).toHaveAttribute(
+      'href',
+      '/packages/',
+    );
+    const card = cards.nth(selected).getByRole('link');
+    await card.focus();
+    await expect(card).toHaveCSS('outline-style', 'solid');
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(`/packages/#${ids[selected]}-starter`);
+    await expect(categoryNav(page).getByRole('link', { name: names[selected] })).toHaveAttribute(
+      'aria-current',
+      'location',
+    );
+    await expect(page.locator(`#${ids[selected]}-starter`)).toBeInViewport();
+  }
+  const noJS = await browser.newPage({ javaScriptEnabled: false });
+  await noJS.goto('/');
+  await noJS.locator('[data-starter-preview]').nth(1).click();
+  await expect(noJS.locator('#digital-marketing-starter')).toBeInViewport();
+  await noJS.close();
+});
+
+test('linked package and service cards use the coral hover cue and respect reduced motion', async ({
+  page,
+}) => {
+  for (const colorScheme of ['light', 'dark']) {
+    await page.setViewportSize({ width: 1280, height: 850 });
+    await page.emulateMedia({ colorScheme, reducedMotion: 'no-preference' });
+    await page.goto('/');
+    for (const card of [
+      page.locator('[data-starter-preview]').first(),
+      page.locator('.linked-card').first(),
+    ]) {
+      await card.hover();
+      await expect(card).toHaveCSS('border-top-color', 'rgb(203, 84, 62)');
+      await expect(card).not.toHaveCSS('transform', 'none');
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await expect(card).toHaveCSS('transform', 'none');
+      await expect(card).toHaveCSS('transition-duration', '0s');
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+    }
+  }
+});
+
+test('homepage service cards link to their matching service sections', async ({ page }) => {
+  await page.goto('/');
+  const services = page.getByRole('region', { name: 'How we help your business grow' });
+  const card = services.getByRole('link', { name: /Social Media & Video/ });
+  await expect(card).toHaveAttribute('href', '/services/#social-media-video');
+  await card.click();
+  await expect(page.locator('#social-media-video')).toBeInViewport();
+});
+
+test('all ten plans and their comparison are available with JavaScript disabled', async ({
+  browser,
+}) => {
+  const page = await browser.newPage({
+    javaScriptEnabled: false,
+    viewport: { width: 390, height: 850 },
+  });
+  await page.goto('/packages/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
+  await expect(page.locator('main p[data-answer]')).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
+  await expect(categoryNav(page).getByRole('link')).toHaveText([
+    'Web Development',
+    'Digital Marketing & Social Media',
+    'All-in-One',
+  ]);
+  for (const [id, prices, setup, first] of [
+    ['web-development', [99, 179, 299], [249, 499, 999], [348, 678, 1298]],
+    ['digital-marketing', [99, 179, 299], [249, 499, 999], [348, 678, 1298]],
+    ['all-in-one', [99, 169, 299, 499], [249, 499, 999, 1499], [348, 668, 1298, 1998]],
+  ]) {
+    const section = page.locator(`#${id}`);
+    const cards = section.locator('[data-package-card]');
+    await expect(cards).toHaveCount(prices.length);
+    for (const [index, card] of (await cards.all()).entries()) {
+      await expect(card).toBeVisible();
+      await expect(card.locator('[data-monthly]')).toHaveText(`$${prices[index]}`);
+      await expect(card.locator('[data-setup]')).toHaveText(
+        `$${setup[index].toLocaleString('en-US')} + VAT`,
+      );
+      await expect(card.getByText('Cancel anytime', { exact: true })).toBeVisible();
+      await expect(card.getByRole('link', { name: /Get started on WhatsApp/ })).toHaveAttribute(
+        'href',
+        booking,
+      );
+      await expect(card.getByRole('link', { name: /Compare/ })).toHaveAttribute(
+        'href',
+        `#${id}-comparison`,
+      );
+    }
+    await expect(cards.getByText('Recommended', { exact: true })).toHaveCount(1);
+    const table = section.getByRole('table');
+    const initial = table.getByRole('row', { name: /First payment/ });
+    for (const value of first)
+      await expect(
+        initial.getByText(`$${value.toLocaleString('en-US')} + VAT`, { exact: true }),
+      ).toBeVisible();
+    for (const feature of [
+      'Search Engine Optimisation (SEO)',
+      'Answer Engine Optimisation (AEO)',
+      'Generative Engine Optimisation (GEO)',
+    ]) {
+      const row = table.getByRole('row', {
+        name: new RegExp(feature.replace(/[()]/g, '\\$&'), 'i'),
+      });
+      await expect(row.getByRole('cell').first().locator('.sr-only')).toHaveText('Not included');
+    }
+  }
+  await page.close();
+});
+
+test('categories switch with keyboard, support deep links and browser history', async ({
+  page,
+}) => {
+  await page.goto('/packages/');
+  const nav = categoryNav(page);
+  const all = nav.getByRole('link', { name: 'All-in-One' });
+  const web = nav.getByRole('link', { name: 'Web Development' });
+  await expect(all).toHaveAttribute('aria-current', 'location');
+  await expect(page.locator('#web-development')).toBeHidden();
+  await web.focus();
+  await expect(web).toHaveCSS('outline-style', 'solid');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#web-development$/);
+  await expect(web).toHaveAttribute('aria-current', 'location');
+  await expect(page.locator('#web-development')).toBeVisible();
+  await expect(page.locator('#all-in-one')).toBeHidden();
+  await page.goBack();
+  await expect(all).toHaveAttribute('aria-current', 'location');
+  await page.goForward();
+  await expect(web).toHaveAttribute('aria-current', 'location');
+  await page.goto('/packages/#digital-marketing-comparison');
+  await expect(nav.getByRole('link', { name: 'Digital Marketing & Social Media' })).toHaveAttribute(
+    'aria-current',
+    'location',
+  );
+  const faq = page.getByText('Can I cancel anytime?', { exact: true });
+  await faq.focus();
+  await page.keyboard.press('Enter');
+  await expect(
+    page.getByText('Yes. There is no minimum commitment or cancellation charge.', { exact: false }),
+  ).toBeVisible();
+});
+
+test('the mobile feature comparison scrolls by keyboard while row labels stay visible', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 850 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/packages/');
+  await page
+    .locator('#all-in-one [data-package-card]')
+    .first()
+    .getByRole('link', { name: /Compare/ })
+    .click();
+  await expect(page).toHaveURL(/#all-in-one-comparison$/);
+  const region = page.getByRole('region', { name: /Compare our packages — All-in-One/ });
+  await page.keyboard.press('Tab');
+  await expect(region).toBeFocused();
+  await expect(region).toHaveCSS('outline-style', 'solid');
+  const column = region.getByRole('columnheader', { name: 'Feature', exact: true });
+  const before = await column.evaluate((el) => el.getBoundingClientRect().left);
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => region.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+  const after = await column.evaluate((el) => el.getBoundingClientRect().left);
+  expect(Math.abs(before - after)).toBeLessThan(1);
+  await region.evaluate((el) => {
+    el.scrollTop = 250;
+    el.scrollLeft = 100;
+  });
+  await expect
+    .poll(() =>
+      column.evaluate((el) => {
+        const rect = el.getBoundingClientRect();
+        return el.contains(
+          document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2),
+        );
+      }),
+    )
+    .toBe(true);
+});
+
+for (const width of [320, 700, 960, 1280]) {
+  test(`pricing cards and comparison reflow at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const colorScheme of ['light', 'dark']) {
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await page.goto('/packages/');
+      for (const link of await categoryNav(page).getByRole('link').all()) {
+        await link.click();
+        const fits = await page.evaluate(
+          () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+        );
+        expect(fits).toBe(true);
+        const cards = await page.locator('[data-package-card]:visible').evaluateAll((items) =>
+          items.map((item) => ({
+            top: item.getBoundingClientRect().top,
+            height: item.getBoundingClientRect().height,
+            button: item.querySelector('[data-package-cta]')?.getBoundingClientRect().bottom,
+          })),
+        );
+        for (const card of cards)
+          for (const other of cards.filter((other) => Math.abs(other.top - card.top) < 1)) {
+            expect(Math.abs(card.height - other.height)).toBeLessThan(1);
+            expect(Math.abs(card.button - other.button)).toBeLessThan(1);
+          }
+      }
+    }
+  });
+}

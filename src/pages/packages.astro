@@ -1,0 +1,253 @@
+---
+import '@fontsource/source-serif-4/latin-600.css';
+import '@fontsource/manrope/latin-400.css';
+import PackageCard from '../components/PackageCard.astro';
+import PackageComparison from '../components/PackageComparison.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { categories, defaultCategory, money, startingPrice } from '../data/packages.js';
+import { packageFaq } from '../data/package-faq.js';
+import { bookingHref } from '../data/booking.js';
+import { servicesHref } from '../data/navigation.js';
+
+const title = `Digital Marketing & Website Packages from ${money(startingPrice.monthly)} | SK Visual Studio`;
+const description = `Compare website development, social media and digital marketing packages for businesses in Pakistan. From ${money(startingPrice.monthly)}/month plus VAT, with a one-time setup fee from ${money(startingPrice.setup)}.`;
+const panels = [
+  categories.find((category) => category.id === defaultCategory)!,
+  ...categories.filter((category) => category.id !== defaultCategory),
+];
+---
+
+<SiteLayout page={{ title, description, indexable: true }}>
+  <div
+    class="packages-page mx-auto max-w-360 px-[clamp(1rem,4vw,3.5rem)] pt-[clamp(2rem,4vw,4rem)] pb-[clamp(2.75rem,6vw,6rem)] font-sans"
+    data-packages
+    data-default={defaultCategory}
+  >
+    <header class="text-center">
+      <h1
+        class="mx-auto max-w-[21ch] font-serif text-[clamp(2.5rem,5vw,4.75rem)] leading-[1.06] font-semibold tracking-tight text-balance"
+      >
+        Simple pricing for growing businesses
+      </h1>
+      <p data-answer class="mx-auto mt-5 max-w-[58ch] text-base leading-relaxed sm:text-xl">
+        Choose the right support for your business, from a professional website to complete digital
+        marketing. Start small and upgrade as you grow.
+      </p>
+      <ul
+        role="list"
+        class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-bold sm:text-base"
+      >
+        <li>Packages from {money(startingPrice.monthly)}/month + VAT</li>
+        <li>Cancel anytime</li>
+        <li>No minimum commitment</li>
+      </ul>
+      <p class="mt-3 text-sm leading-relaxed">
+        A one-time setup fee applies to every package, from {money(startingPrice.setup)} + VAT.
+      </p>
+    </header>
+
+    <nav
+      aria-label="Package categories"
+      class="category-nav mx-auto mt-7 grid max-w-4xl gap-1 rounded-xl border border-current/15 bg-paper p-1.5 sm:grid-cols-3 dark:bg-white/5"
+    >
+      {
+        categories.map((category) => (
+          <a
+            href={`#${category.id}`}
+            data-category={category.id}
+            aria-current={category.id === defaultCategory ? 'location' : undefined}
+            class="flex min-h-12 items-center justify-center rounded-lg px-3 py-2 text-center text-sm font-bold sm:text-base"
+          >
+            {category.name}
+          </a>
+        ))
+      }
+    </nav>
+    <p id="package-new-tab" class="sr-only">Opens WhatsApp in a new tab.</p>
+
+    {
+      panels.map((category) => (
+        <section
+          id={category.id}
+          data-package-panel
+          aria-labelledby={`${category.id}-heading`}
+          class="category-panel mt-7 scroll-mt-8"
+        >
+          <h2
+            id={`${category.id}-heading`}
+            class="text-3xl font-bold tracking-tight text-balance sm:text-4xl"
+          >
+            {category.name}
+          </h2>
+          <p class="mt-3 max-w-[72ch] leading-relaxed">{category.description}</p>
+          <div
+            class:list={[
+              'pricing-grid mt-6 grid gap-4 sm:grid-cols-2',
+              category.plans.length === 4 ? 'combined' : 'standalone',
+            ]}
+          >
+            {category.plans.map((plan) => (
+              <PackageCard {plan} {category} />
+            ))}
+          </div>
+          {category.advertising && (
+            <p class="mt-5 rounded-lg bg-paper p-4 text-sm leading-relaxed dark:bg-white/5">
+              <strong>Advertising spend is paid separately</strong> by the client directly to the
+              advertising platform.
+            </p>
+          )}
+          <PackageComparison {category} />
+        </section>
+      ))
+    }
+
+    <section class="mt-14 border-t border-current/20 pt-9" aria-labelledby="setup-heading">
+      <h2 id="setup-heading" class="text-3xl font-bold tracking-tight sm:text-4xl">
+        What does the setup fee cover?
+      </h2>
+      <p class="mt-4 max-w-[70ch] leading-relaxed">
+        The one-time fee covers the initial work needed to prepare your selected services. The exact
+        scope depends on the package you choose.
+      </p>
+      <div class="mt-6 grid gap-4 lg:grid-cols-3">
+        {
+          categories.map((category) => (
+            <div class="rounded-xl border border-current/15 bg-paper p-5 dark:bg-white/5">
+              <>
+                <h3 class="text-lg font-bold">{category.name}</h3>
+                <ul class="mt-3 list-disc space-y-2 ps-5 text-sm leading-relaxed sm:text-base">
+                  {category.setupTasks.map((task) => (
+                    <li>{task}</li>
+                  ))}
+                </ul>
+              </>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="faq" class="mt-14" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="text-3xl font-bold tracking-tight sm:text-4xl">
+        Frequently asked questions
+      </h2>
+      <div class="mt-6 divide-y divide-current/15 border-y border-current/15">
+        {
+          packageFaq.map(([question, answer]) => (
+            <details class="px-1">
+              <>
+                <summary class="cursor-pointer py-4 font-bold">{question}</summary>
+                <p class="max-w-[75ch] pb-5 leading-relaxed">{answer}</p>
+              </>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section
+      class="mt-14 rounded-2xl bg-paper p-[clamp(1.25rem,4vw,3rem)] dark:bg-white/5"
+      aria-labelledby="package-contact"
+    >
+      <h2 id="package-contact" class="text-3xl font-bold tracking-tight text-balance">
+        Not sure which package is right for you?
+      </h2>
+      <p class="mt-3 max-w-[65ch] leading-relaxed">
+        Tell us about your business and what you want to achieve. We'll help you choose a package
+        that fits your goals and budget.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a
+          href={bookingHref}
+          target="_blank"
+          rel="noopener"
+          aria-describedby="package-new-tab"
+          class="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-md bg-midnight px-4 py-3 text-center font-bold text-white dark:bg-white dark:text-midnight"
+          ><WhatsAppIcon /> Book a meeting on WhatsApp</a
+        >
+        <a
+          href={servicesHref}
+          class="inline-flex min-h-12 items-center font-bold underline underline-offset-4"
+          >Explore our services</a
+        >
+      </div>
+    </section>
+  </div>
+</SiteLayout>
+
+<script>
+  import { categoryForHash } from '../lib/package-navigation.js';
+  const root = document.querySelector('[data-packages]');
+  if (root instanceof HTMLElement) {
+    const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-category]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-package-panel]')];
+    const destinations = panels.map((panel) => ({
+      id: panel.id,
+      packageIds: [...panel.querySelectorAll<HTMLElement>('[data-package-card] h3[id]')].map(
+        (heading) => heading.id,
+      ),
+    }));
+    const defaultId = root.dataset.default ?? '';
+    const select = (id: string) => {
+      for (const panel of panels) panel.hidden = panel.id !== id;
+      for (const link of links) {
+        if (link.dataset.category === id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    };
+    const syncLocation = () => {
+      const category = categoryForHash(window.location.hash, destinations);
+      if (category) {
+        select(category);
+        const target = document.getElementById(window.location.hash.slice(1));
+        if (target?.closest('[data-package-card]')) target.scrollIntoView();
+      } else if (!window.location.hash) select(defaultId);
+    };
+    for (const link of links) {
+      link.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+          return;
+        const id = link.dataset.category;
+        if (!id) return;
+        event.preventDefault();
+        if (window.location.hash !== link.hash) history.pushState(null, '', link.hash);
+        select(id);
+      });
+    }
+    select(categoryForHash(window.location.hash, destinations) ?? defaultId);
+    syncLocation();
+    window.addEventListener('popstate', syncLocation);
+    window.addEventListener('hashchange', syncLocation);
+  }
+</script>
+
+<style is:global>
+  .packages-page .category-nav a[aria-current='location'] {
+    background: var(--color-midnight);
+    color: white;
+    box-shadow: inset 0 -3px var(--color-coral);
+  }
+  .packages-page .category-nav a:not([aria-current]):hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .packages-page .category-panel[hidden] {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .packages-page .standalone {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 74rem) {
+    .packages-page .combined {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (forced-colors: active) {
+    .packages-page .category-nav a[aria-current='location'] {
+      border: 2px solid Highlight;
+    }
+  }
+</style>

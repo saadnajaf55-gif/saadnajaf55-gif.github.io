@@ -66,6 +66,30 @@
   }
 }
 
+.linked-card:focus-within {
+  border-color: var(--color-coral);
+}
+
+@media (hover: hover) {
+  .linked-card:hover {
+    border-color: var(--color-coral);
+    box-shadow: 0 4px 12px color-mix(in srgb, currentColor 9%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .linked-card {
+      transition:
+        border-color 150ms ease,
+        box-shadow 150ms ease,
+        transform 150ms ease;
+    }
+
+    .linked-card:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
 @layer components {
   .skip-link {
     position: absolute;

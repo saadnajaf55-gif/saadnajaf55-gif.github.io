@@ -67,6 +67,24 @@ describe('focused verification', () => {
     expect(() => checkPlan('fixture-check', ['/services/'])).toThrow(/takes no routes/);
   });
 
+  it('includes package interactions when the Packages page is selected', () => {
+    const design = checkPlan('design-check', ['/packages/']);
+    expect(design.commands.some((args) => args.includes('tests/browser/packages.spec.js'))).toBe(
+      true,
+    );
+    expect(
+      qualityPattern(checkPlan('accessibility-check', ['/packages/'])).test(
+        '@packages-accessibility',
+      ),
+    ).toBe(true);
+    expect(
+      qualityPattern(checkPlan('performance-check', ['/packages/'])).test('@packages-performance'),
+    ).toBe(true);
+    expect(
+      qualityPattern(checkPlan('performance-check', ['/services/'])).test('@packages-performance'),
+    ).toBe(false);
+  });
+
   it('rejects unsupported checks and invalid route inputs before building', () => {
     expect(() => checkPlan('invalid')).toThrow(/Unknown check/);
     expect(() => checkPlan('design-check', ['/services/../'])).toThrow(/Invalid route/);

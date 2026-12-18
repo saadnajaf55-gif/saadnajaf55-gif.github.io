@@ -1,11 +1,11 @@
 ---
-import { navigation, servicesHref } from '../data/navigation.js';
+import { navigation, packagesHref, servicesHref } from '../data/navigation.js';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { siteName } from '../lib/search.js';
 
 export function getStaticPaths() {
   return navigation
-    .filter(({ href }) => href !== servicesHref)
+    .filter(({ href }) => href !== servicesHref && href !== packagesHref)
     .map(({ label, href }) => ({
       params: { section: href.slice(1, -1) },
       props: { label },

@@ -1,4 +1,5 @@
 export const searchService = {
+  id: 'seo-ai-search',
   name: 'SEO & AI Search',
   expandedName: 'Search Engine Optimisation & Artificial Intelligence Search',
   description:
@@ -25,29 +26,34 @@ export const searchService = {
 
 export const services = [
   {
+    id: 'branding-design',
     name: 'Branding & Design',
     description:
       'Build a brand customers recognise, from your shop signage and packaging to your social posts.',
   },
   {
+    id: 'social-media-video',
     name: 'Social Media & Video',
     description:
       'Show what makes your business worth visiting with posts and short videos that give people a reason to get in touch.',
     featured: true,
   },
   {
+    id: 'websites-online-shops',
     name: 'Websites & Online Shops',
     description:
       'Make it easy for customers to browse your services, book an appointment or place an order from their phone.',
     featured: true,
   },
   {
+    id: 'paid-advertising',
     name: 'Paid Advertising',
     description:
       'Reach people in the areas you serve with campaigns designed to bring in enquiries, bookings or orders.',
     featured: true,
   },
   {
+    id: 'local-marketing',
     name: 'Local Marketing',
     description:
       'Help nearby customers find you in search and on maps, check your opening hours and contact you on WhatsApp.',

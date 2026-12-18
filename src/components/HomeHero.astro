@@ -3,17 +3,18 @@ import '@fontsource/source-serif-4/latin-600.css';
 import '@fontsource/manrope/latin-400.css';
 import CampaignPreview from './CampaignPreview.astro';
 import { bookingHref } from '../data/booking.js';
-import { navigation } from '../data/navigation.js';
+import { packagesHref } from '../data/navigation.js';
+import { money, startingPrice } from '../data/packages.js';
 
 const { answer } = Astro.props;
-const packages = navigation.find(({ label }) => label === 'Packages');
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="intro">
     <h1 id="hero-title">Your partner in business growth</h1>
     <p class="answer" data-answer>{answer}</p>
-    <p class="price">Packages from <strong>$249.99</strong> a month.</p>
+    <p class="price">Packages from <strong>{money(startingPrice.monthly)}/month + VAT</strong></p>
+    <p class="setup-price">One-time setup fee from {money(startingPrice.setup)} + VAT.</p>
     <div class="actions">
       <a
         class="primary bg-midnight text-white dark:bg-white dark:text-midnight"
@@ -24,13 +25,7 @@ const packages = navigation.find(({ label }) => label === 'Packages');
       >
         Book a meeting
       </a>
-      {
-        packages && (
-          <a href={packages.href}>
-            Explore our packages <span aria-hidden="true">↗</span>
-          </a>
-        )
-      }
+      <a href={packagesHref}>Explore our packages <span aria-hidden="true">↗</span></a>
     </div>
     <span id="hero-booking-target" class="sr-only">Opens WhatsApp in a new tab.</span>
   </div>
@@ -71,6 +66,10 @@ const packages = navigation.find(({ label }) => label === 'Packages');
   }
   .price {
     margin-top: 1.75rem;
+  }
+  .setup-price {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
   }
   .actions {
     display: flex;

@@ -21,7 +21,8 @@ test('server-rendered hero shows the video still and WhatsApp booking link', asy
   await expect(page.locator('[data-answer]')).toHaveText(
     'We’re a digital agency that helps you attract the right customers and turn their interest into enquiries and sales.',
   );
-  await expect(page.getByText('Packages from $249.99 a month.')).toBeVisible();
+  await expect(page.getByText('Packages from $99/month + VAT')).toBeVisible();
+  await expect(page.getByText('One-time setup fee from $249 + VAT.')).toBeVisible();
   const booking = page.getByRole('link', { name: bookingLabel, exact: true });
   await expect(booking).toBeVisible();
   await expect(booking).toHaveAttribute('href', bookingUrl);

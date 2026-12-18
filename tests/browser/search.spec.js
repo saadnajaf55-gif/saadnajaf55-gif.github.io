@@ -23,6 +23,7 @@ test('search engines can read indexing decisions and public answers without Java
     .map((node) => $(node).text());
   expect(urls).toContain(origin + '/');
   expect(urls).toContain(origin + '/services/');
+  expect(urls).toContain(origin + '/packages/');
   for (const location of [
     'uk',
     'canada',

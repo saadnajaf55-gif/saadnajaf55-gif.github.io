@@ -1,13 +1,15 @@
 ---
 import '@fontsource/manrope/latin-400.css';
+import { servicesHref } from '../data/navigation.js';
 
 interface Props {
-  services: ReadonlyArray<{ name: string; description: string; expandedName?: string }>;
+  services: ReadonlyArray<{ id: string; name: string; description: string; expandedName?: string }>;
   heading: 'h2' | 'h3';
   equalHeight?: boolean;
+  linkToServices?: boolean;
 }
 
-const { services, heading: Heading, equalHeight } = Astro.props;
+const { services, heading: Heading, equalHeight, linkToServices } = Astro.props;
 ---
 
 <ul
@@ -18,10 +20,25 @@ const { services, heading: Heading, equalHeight } = Astro.props;
   ]}
 >
   {
-    services.map(({ name, expandedName, description }) => (
-      <li class="min-w-0 rounded-2xl border border-midnight/15 bg-paper p-5 sm:p-7 dark:border-white/20 dark:bg-white/5">
-        <Heading class="text-xl leading-tight font-bold text-balance">
-          {expandedName ? (
+    services.map(({ id, name, expandedName, description }) => (
+      <li
+        class:list={[
+          'min-w-0 rounded-2xl border border-midnight/15 bg-paper p-5 sm:p-7 dark:border-white/20 dark:bg-white/5',
+          { 'linked-card relative': linkToServices },
+        ]}
+      >
+        <Heading
+          id={linkToServices ? undefined : id}
+          class="scroll-mt-8 text-xl leading-tight font-bold text-balance"
+        >
+          {linkToServices ? (
+            <a
+              href={`${servicesHref}#${id}`}
+              class="after:absolute after:inset-0 after:rounded-2xl underline decoration-current/40 underline-offset-4 hover:decoration-current focus-visible:decoration-current"
+            >
+              {name}
+            </a>
+          ) : expandedName ? (
             <abbr title={expandedName} class="no-underline">
               {name}
             </abbr>

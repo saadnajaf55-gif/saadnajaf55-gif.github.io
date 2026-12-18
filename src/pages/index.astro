@@ -1,6 +1,7 @@
 ---
 import HomeHero from '../components/HomeHero.astro';
 import ServiceCards from '../components/ServiceCards.astro';
+import StarterPackages from '../components/StarterPackages.astro';
 import { servicesHref } from '../data/navigation.js';
 import { services } from '../data/services.js';
 import SiteLayout from '../layouts/SiteLayout.astro';
@@ -19,7 +20,7 @@ const highlights = services.filter(({ featured }) => featured);
   <HomeHero answer={description} />
   <section
     aria-labelledby="home-services-title"
-    class="mx-auto max-w-360 px-[clamp(1rem,4vw,3.5rem)] pb-[clamp(2.75rem,6vw,6rem)] font-sans"
+    class="mx-auto max-w-360 px-[clamp(1rem,4vw,3.5rem)] pb-7 font-sans"
   >
     <h2
       id="home-services-title"
@@ -27,7 +28,7 @@ const highlights = services.filter(({ featured }) => featured);
     >
       How we help your business grow
     </h2>
-    <ServiceCards services={highlights} heading="h3" />
+    <ServiceCards services={highlights} heading="h3" linkToServices />
     <a
       href={servicesHref}
       class="mt-4 inline-flex min-h-12 items-center gap-2 rounded-sm font-bold underline underline-offset-4 hover:decoration-2"
@@ -35,4 +36,7 @@ const highlights = services.filter(({ featured }) => featured);
       View all services <span aria-hidden="true">→</span>
     </a>
   </section>
+  <StarterPackages
+    class="mx-auto max-w-360 px-[clamp(1rem,4vw,3.5rem)] pb-[clamp(2.75rem,6vw,6rem)] font-sans"
+  />
 </SiteLayout>

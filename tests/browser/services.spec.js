@@ -210,7 +210,10 @@ test('country and city links lead to local services without JavaScript', async (
 test('the homepage renders the three service highlights after the hero', async ({ page }) => {
   await page.goto('/');
   const preview = page.getByRole('region', { name: previewTitle });
-  await expect(page.locator('main > section > h2')).toHaveText([previewTitle]);
+  await expect(page.locator('main > section > h2')).toHaveText([
+    previewTitle,
+    'Get started with our packages',
+  ]);
   await expect(preview.getByRole('heading', { level: 3 })).toHaveText(
     categories.slice(1, 4).map(([name]) => name),
   );
@@ -218,7 +221,7 @@ test('the homepage renders the three service highlights after the hero', async (
     categories.slice(1, 4).map(([, copy]) => copy),
   );
   await expect(
-    page.locator('main > section + section').getByRole('heading', { level: 2 }),
+    page.locator('main > section + section').first().getByRole('heading', { level: 2 }),
   ).toHaveText(previewTitle);
 });
 
@@ -237,7 +240,7 @@ for (const width of [320, 850, 1280]) {
       await expect(link).toHaveAttribute('href', '/services/');
       await expectCardsToFit(preview.getByRole('listitem'), 3);
 
-      await page.getByRole('link', { name: 'Explore our packages' }).focus();
+      await preview.getByRole('link', { name: 'Paid Advertising' }).focus();
       const tab = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
       await page.keyboard.press(tab);
       await expect(link).toBeFocused();

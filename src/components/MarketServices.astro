@@ -2,6 +2,7 @@
 import '@fontsource/source-serif-4/latin-600.css';
 import MarketLinks from './MarketLinks.astro';
 import ServiceCards from './ServiceCards.astro';
+import StarterPackages from './StarterPackages.astro';
 import { bookingHref } from '../data/booking.js';
 import { marketAlternates, type LocalArea, type Market } from '../data/location';
 import { searchService, services } from '../data/services.js';
@@ -71,6 +72,7 @@ const page = {
       </a>
       <span id="market-booking-target" class="sr-only">Opens WhatsApp in a new tab.</span>
     </section>
+    <StarterPackages class="mt-10" />
     <MarketLinks market={market} area={area} />
   </div>
 </SiteLayout>

@@ -6,8 +6,18 @@ const playwright = ['exec', 'playwright', 'test'];
 const defaultRoutes = ['/', '/services/'];
 const qualityProfiles = new Map([
   ['design-check', { tags: ['reflow'] }],
-  ['accessibility-check', { tags: ['reflow', 'keyboard'], homeTag: 'home-accessibility' }],
-  ['performance-check', { tags: ['performance'], homeTag: 'home-performance' }],
+  [
+    'accessibility-check',
+    {
+      tags: ['reflow', 'keyboard'],
+      homeTag: 'home-accessibility',
+      packagesTag: 'packages-accessibility',
+    },
+  ],
+  [
+    'performance-check',
+    { tags: ['performance'], homeTag: 'home-performance', packagesTag: 'packages-performance' },
+  ],
 ]);
 
 function normalizeRoute(route) {
@@ -17,11 +27,14 @@ function normalizeRoute(route) {
   return route.endsWith('/') ? route : `${route}/`;
 }
 
-function qualityGrep(routes, { tags, homeTag }) {
+function qualityGrep(routes, { tags, homeTag, packagesTag }) {
   const selectedRoutes = `(?:^|\\s)(?:${routes.join('|')}) at \\d+px\\s`;
   const patterns = [`${selectedRoutes}.*\\s@(?:${tags.join('|')})(?:\\s|$)`];
   if (homeTag && routes.includes('/')) {
     patterns.push(`(?:^|\\s)@${homeTag}(?:\\s|$)`);
+  }
+  if (packagesTag && routes.includes('/packages/')) {
+    patterns.push(`(?:^|\\s)@${packagesTag}(?:\\s|$)`);
   }
   return patterns.join('|');
 }
@@ -57,6 +70,7 @@ export function checkPlan(command, args = [], siteURL = process.env.SITE_URL) {
     const journeys = [];
     if (routes.includes('/')) journeys.push('header', 'hero', 'theme');
     if (routes.some((route) => route.startsWith('/services/'))) journeys.push('services');
+    if (routes.includes('/packages/')) journeys.push('packages');
     if (journeys.length) {
       commands.push([
         ...playwright,

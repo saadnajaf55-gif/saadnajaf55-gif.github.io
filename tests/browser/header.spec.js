@@ -66,7 +66,7 @@ test('every menu link opens its section and the symbol returns home', async ({ p
   await page.goto('/');
   for (const [label, heading] of [
     ['Services', 'Digital marketing services for businesses in USA'],
-    ['Packages', 'Packages'],
+    ['Packages', 'Simple pricing for growing businesses'],
     ['Blog', 'Blog'],
     ['Contact', 'Contact'],
   ]) {

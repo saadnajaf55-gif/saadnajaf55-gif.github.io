@@ -1,0 +1,181 @@
+---
+import { featureGroups } from '../data/package-features.js';
+import { firstPayment, money, type Category, type Package } from '../data/packages.js';
+
+interface Props {
+  category: Category;
+}
+const { category } = Astro.props;
+const comparisonId = `${category.id}-comparison`;
+const groups = featureGroups
+  .map((group) => ({
+    ...group,
+    features: group.features.filter(({ id }) =>
+      category.plans.some((plan) => Object.hasOwn(plan.features, id)),
+    ),
+  }))
+  .filter((group) => group.features.length);
+const pricing = [
+  { label: 'Monthly price', value: (plan: Package) => `${money(plan.monthly)} + VAT` },
+  { label: 'One-time setup fee', value: (plan: Package) => `${money(plan.setup)} + VAT` },
+  { label: 'First payment', value: (plan: Package) => `${money(firstPayment(plan))} + VAT` },
+  { label: 'Cancel anytime', value: () => 'Included' },
+  { label: 'No minimum commitment', value: () => 'Included' },
+];
+---
+
+<div class="mt-12">
+  <h3 id={comparisonId} class="text-2xl font-bold sm:text-3xl">
+    Compare our packages <span class="sr-only">— {category.name}</span>
+  </h3>
+  <p class="mt-2 text-sm leading-relaxed">
+    All amounts exclude VAT. Scroll the table to compare features and packages.
+  </p>
+  <div
+    class="package-comparison mt-5 [--table-surface:var(--color-white)] dark:[--table-surface:var(--color-midnight)]"
+    role="region"
+    aria-labelledby={comparisonId}
+    tabindex="0"
+  >
+    <table>
+      <caption class="sr-only">{category.name} pricing and features</caption>
+      <thead>
+        <tr>
+          <th scope="col">Feature</th>
+          {
+            category.plans.map((plan) => (
+              <th scope="col" class:list={{ recommended: plan.recommended }}>
+                {plan.name}
+                {plan.recommended && <span class="block text-xs font-normal">Recommended</span>}
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="group">
+          <th colspan={category.plans.length + 1} scope="rowgroup">
+            <span>Pricing and subscription</span>
+          </th>
+        </tr>
+        {
+          pricing.map((row) => (
+            <tr>
+              <th scope="row">{row.label}</th>
+              {category.plans.map((plan) => (
+                <td class:list={{ recommended: plan.recommended }}>{row.value(plan)}</td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+      {
+        groups.map((group) => (
+          <tbody>
+            <tr class="group">
+              <th colspan={category.plans.length + 1} scope="rowgroup">
+                <span>{group.name}</span>
+              </th>
+            </tr>
+            {group.features.map((feature) => (
+              <tr>
+                <th scope="row">{feature.label}</th>
+                {category.plans.map((plan) => {
+                  const value = plan.features[feature.id];
+                  return (
+                    <td class:list={{ recommended: plan.recommended }}>
+                      {value === true || value === 'Included' ? (
+                        <>
+                          <span aria-hidden="true">✓</span>
+                          <span class="sr-only">Included</span>
+                        </>
+                      ) : value ? (
+                        value
+                      ) : (
+                        <>
+                          <span aria-hidden="true">—</span>
+                          <span class="sr-only">Not included</span>
+                        </>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        ))
+      }
+    </table>
+  </div>
+</div>
+
+<style is:global>
+  .package-comparison {
+    position: relative;
+    overflow: auto;
+    max-height: min(70vh, 42rem);
+    max-width: 100%;
+    border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    border-radius: 0.75rem;
+    --table-band: color-mix(in srgb, currentColor 6%, var(--table-surface));
+    --highlight: color-mix(in srgb, var(--color-coral) 9%, var(--table-surface));
+  }
+  .package-comparison table {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.875rem;
+  }
+  .package-comparison th,
+  .package-comparison td {
+    padding: 0.8rem;
+    text-align: center;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+    background: var(--table-surface);
+  }
+  .package-comparison th:first-child {
+    text-align: left;
+  }
+  .package-comparison thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--table-band);
+    font-weight: 700;
+  }
+  .package-comparison tr:not(.group) > th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: clamp(9rem, 28vw, 17rem);
+    min-width: 9rem;
+    border-right: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  }
+  .package-comparison td {
+    min-width: 7rem;
+  }
+  .package-comparison thead tr:not(.group) > th:first-child {
+    z-index: 3;
+  }
+  .package-comparison .recommended {
+    background: var(--highlight);
+  }
+  .package-comparison .group th {
+    background: var(--table-band);
+    font-weight: 700;
+  }
+  .package-comparison .group th span {
+    position: sticky;
+    left: 0.8rem;
+  }
+  @media (min-width: 64rem) {
+    .package-comparison table {
+      font-size: 1rem;
+    }
+    .package-comparison th,
+    .package-comparison td {
+      padding: 1rem;
+    }
+  }
+</style>
