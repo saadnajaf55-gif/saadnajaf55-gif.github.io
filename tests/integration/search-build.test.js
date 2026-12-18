@@ -37,6 +37,14 @@ it('builds public routes through the real layout and generates discovery files o
     image: $('meta[property="og:image"]').attr('content'),
   });
   expect(schema.some((node) => node['@type'] === 'FAQPage')).toBe(false);
+  const withoutImage = load(read('blog/fixture-related-branding/index.html'));
+  const textArticle = JSON.parse(withoutImage('script[type="application/ld+json"]').text())[
+    '@graph'
+  ].find((node) => node['@type'] === 'BlogPosting');
+  expect(textArticle.author).toEqual({ '@type': 'Person', name: 'Fixture Editorial Author' });
+  expect(textArticle).not.toHaveProperty('image');
+  expect(textArticle).not.toHaveProperty('dateModified');
+  expect(withoutImage('meta[property="og:image"]')).toHaveLength(0);
   $('[data-article-author]').text('Incorrect author');
   expect(() =>
     auditPage('https://studio.example', '/blog/fixture-branding-guide/', $.html()),

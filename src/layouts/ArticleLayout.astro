@@ -51,11 +51,18 @@ const article = {
       <nav aria-label="Breadcrumb" class="mb-6 text-sm leading-relaxed">
         <ol role="list" class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
           <li><a href="/" class="underline underline-offset-4">Home</a></li>
-          <li>
+          <li class="flex items-baseline gap-2">
             <span aria-hidden="true">/</span>
             <a href="/blog/" class="underline underline-offset-4">Blog</a>
           </li>
-          <li aria-current="page">{data.title}</li>
+          <li
+            aria-current="page"
+            class="flex min-w-0 basis-full items-baseline gap-2 sm:basis-auto"
+          >
+            <span aria-hidden="true" class="hidden sm:inline">/</span><span class="min-w-0"
+              >{data.title}</span
+            >
+          </li>
         </ol>
       </nav>
       <header class="mb-8">

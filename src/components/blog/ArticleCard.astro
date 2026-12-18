@@ -31,7 +31,12 @@ const { data } = post;
   }
   <div class="flex flex-1 flex-col gap-3 p-5 sm:p-6">
     <ArticleMetadata {data} compact />
-    <Heading class="text-xl leading-tight font-bold text-balance">{data.title}</Heading>
+    <Heading
+      class:list={[
+        'leading-tight font-bold text-balance',
+        data.featuredImage ? 'text-xl' : 'mt-auto text-2xl',
+      ]}>{data.title}</Heading
+    >
     <p class="leading-relaxed">{data.description}</p>
     <a
       data-blog-article-link
