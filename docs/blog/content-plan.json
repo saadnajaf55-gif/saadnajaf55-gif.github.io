@@ -8,7 +8,9 @@
     "Download each stock photo from its Pexels page, crop and optimise it to WebP in src/assets/blog/, and record the photographer in the media entry.",
     "Generate branded graphics locally from HTML/SVG using the site's brand tokens (Midnight navy #17273D, Coral #CB543E, Warm paper #F4F3F0, white), Source Serif 4 headings and Manrope body text. Use the Focus Frame symbol from src/assets/brand/ unaltered. Mark invented example businesses as illustrative.",
     "Never present a stock or generated image as a real client, result or testimonial. Do not imply that people or brands shown endorse SK Visual Studio.",
-    "After publication, set status to published, fill publishedDate and file, and keep the slug stable."
+    "After publication, set status to published, fill publishedDate and file, and keep the slug stable.",
+    "The site only builds articles whose pubDate is on or before the current UTC date. In Pakistan (UTC+5) an article dated today appears in builds from 05:00 local time.",
+    "Articles 1-15 were dated backwards from 2026-12-18 on working days only, skipping weekends and Monday 30 November 2026 (St Andrew's Day, a Scottish bank holiday)."
   ],
   "licenses": {
     "pexels": {
@@ -27,35 +29,96 @@
     }
   },
   "competitorResearch": [
-    { "name": "BrightLocal", "focus": "Local SEO checklists", "url": "https://www.brightlocal.com/blog/local-seo-checklist/" },
-    { "name": "Whitespark", "focus": "Local SEO strategy and Google Business Profile", "url": "https://whitespark.ca/guides/how-to-develop-a-local-seo-strategy-the-complete-guide-for-small-businesses/" },
-    { "name": "Yoast", "focus": "Small business SEO", "url": "https://yoast.com/ultimate-guide-to-small-business-seo/" },
-    { "name": "SocialPilot", "focus": "Local digital marketing and Reels ideas", "url": "https://www.socialpilot.co/blog/digital-marketing-for-local-businesses" },
-    { "name": "Buffer", "focus": "Instagram Reels for small businesses", "url": "https://buffer.com/resources/instagram-reels-instructions-and-ideas-for-small-businesses/" },
-    { "name": "HubSpot", "focus": "Generative engine optimisation for small businesses", "url": "https://blog.hubspot.com/marketing/generative-engine-optimization-small-business" },
-    { "name": "Business.com", "focus": "Generative engine optimisation explained", "url": "https://www.business.com/articles/what-is-generative-engine-optimization/" },
-    { "name": "WebFX", "focus": "Facebook advertising budgets and costs", "url": "https://www.webfx.com/social-media/how-much-should-i-spend-on-facebook-ads.html" },
-    { "name": "WP Engine", "focus": "Small business website costs", "url": "https://wpengine.com/blog/how-much-does-a-small-business-website-cost-in-2026/" },
-    { "name": "Thryv", "focus": "Reviews, reputation and Google Business Profile", "url": "https://www.thryv.com/blog/category/reviews-reputation/" },
-    { "name": "Vistaprint", "focus": "Branding elements for small businesses", "url": "https://www.vistaprint.com/hub/elements-of-branding" },
-    { "name": "Constant Contact", "focus": "Small business brand identity", "url": "https://www.constantcontact.com/blog/build-brand/" }
+    {
+      "name": "BrightLocal",
+      "focus": "Local SEO checklists",
+      "url": "https://www.brightlocal.com/blog/local-seo-checklist/"
+    },
+    {
+      "name": "Whitespark",
+      "focus": "Local SEO strategy and Google Business Profile",
+      "url": "https://whitespark.ca/guides/how-to-develop-a-local-seo-strategy-the-complete-guide-for-small-businesses/"
+    },
+    {
+      "name": "Yoast",
+      "focus": "Small business SEO",
+      "url": "https://yoast.com/ultimate-guide-to-small-business-seo/"
+    },
+    {
+      "name": "SocialPilot",
+      "focus": "Local digital marketing and Reels ideas",
+      "url": "https://www.socialpilot.co/blog/digital-marketing-for-local-businesses"
+    },
+    {
+      "name": "Buffer",
+      "focus": "Instagram Reels for small businesses",
+      "url": "https://buffer.com/resources/instagram-reels-instructions-and-ideas-for-small-businesses/"
+    },
+    {
+      "name": "HubSpot",
+      "focus": "Generative engine optimisation for small businesses",
+      "url": "https://blog.hubspot.com/marketing/generative-engine-optimization-small-business"
+    },
+    {
+      "name": "Business.com",
+      "focus": "Generative engine optimisation explained",
+      "url": "https://www.business.com/articles/what-is-generative-engine-optimization/"
+    },
+    {
+      "name": "WebFX",
+      "focus": "Facebook advertising budgets and costs",
+      "url": "https://www.webfx.com/social-media/how-much-should-i-spend-on-facebook-ads.html"
+    },
+    {
+      "name": "WP Engine",
+      "focus": "Small business website costs",
+      "url": "https://wpengine.com/blog/how-much-does-a-small-business-website-cost-in-2026/"
+    },
+    {
+      "name": "Thryv",
+      "focus": "Reviews, reputation and Google Business Profile",
+      "url": "https://www.thryv.com/blog/category/reviews-reputation/"
+    },
+    {
+      "name": "Vistaprint",
+      "focus": "Branding elements for small businesses",
+      "url": "https://www.vistaprint.com/hub/elements-of-branding"
+    },
+    {
+      "name": "Constant Contact",
+      "focus": "Small business brand identity",
+      "url": "https://www.constantcontact.com/blog/build-brand/"
+    }
   ],
   "articles": [
     {
       "order": 1,
-      "status": "unpublished",
-      "plannedPublishDate": "2026-12-20",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed.",
+      "plannedPublishDate": "2026-12-18",
+      "publishedDate": "2026-12-18",
+      "file": "src/content/blog/google-business-profile-setup-guide.md",
       "title": "How to set up a Google Business Profile that gets calls",
       "slug": "google-business-profile-setup-guide",
       "category": "Local Marketing",
       "primaryQuestion": "How do I set up and optimise a Google Business Profile for my small business?",
-      "searchTerms": ["google business profile setup", "optimise google business profile", "get on google maps"],
+      "searchTerms": [
+        "google business profile setup",
+        "optimise google business profile",
+        "get on google maps"
+      ],
       "angle": "A step-by-step checklist covering categories, hours, service areas, photos, WhatsApp and booking links, with examples for each market we serve.",
-      "internalLinks": ["/services/", "/packages/"],
-      "competitorReferences": ["https://whitespark.ca/blog/top-takeaways-from-the-new-google-business-profile-playbooks/", "https://www.socialpilot.co/blog/digital-marketing-for-local-businesses"],
-      "primarySourcesToVerify": ["https://support.google.com/business/"],
+      "internalLinks": [
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://whitespark.ca/blog/top-takeaways-from-the-new-google-business-profile-playbooks/",
+        "https://www.socialpilot.co/blog/digital-marketing-for-local-businesses"
+      ],
+      "primarySourcesToVerify": [
+        "https://support.google.com/business/"
+      ],
       "media": [
         {
           "role": "hero",
@@ -75,9 +138,9 @@
           "type": "branded-graphic",
           "source": "Generated locally",
           "license": "original",
-          "brief": "Google Business Profile checklist card: name, primary category, address or service area, hours, phone and WhatsApp link, booking link, photos, products and services. Navy on warm paper with one coral highlight and the Focus Frame symbol.",
+          "brief": "Single-column twelve-item Google Business Profile checklist card, 1200x1590 portrait so the text stays readable on phones. Navy on warm paper with one coral bar and the Focus Frame symbol. Rendered from HTML with headless Edge.",
           "plannedFile": "src/assets/blog/google-business-profile-checklist.webp",
-          "alt": "Checklist of the Google Business Profile fields a local business should complete."
+          "alt": "Checklist of twelve Google Business Profile items: real business name, specific primary category, address or the areas you serve, regular and holiday hours, phone number and website, booking or ordering links, chat option where available, description up to 750 characters, products and services, clear recent photos, posts, and a review link with replies."
         },
         {
           "role": "inline",
@@ -90,25 +153,37 @@
           "originalSize": "6720x4480 landscape",
           "treatment": "Use as is, resized.",
           "plannedFile": "src/assets/blog/google-business-profile-maps.webp",
-          "alt": "A customer follows map directions on a smartphone."
+          "alt": "A customer follows a map on a smartphone, ready to find a nearby business."
         }
       ]
     },
     {
       "order": 2,
-      "status": "unpublished",
-      "plannedPublishDate": "2026-12-21",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-12-17",
+      "publishedDate": "2026-12-17",
+      "file": "src/content/blog/reel-ideas-for-small-businesses.md",
       "title": "Reel ideas for small businesses you can film on a phone",
       "slug": "reel-ideas-for-small-businesses",
       "category": "Social Media & Video",
       "primaryQuestion": "What short videos should a small business post on Instagram, Facebook and TikTok?",
-      "searchTerms": ["reel ideas for small business", "short video ideas", "instagram reels for business"],
+      "searchTerms": [
+        "reel ideas for small business",
+        "short video ideas",
+        "instagram reels for business"
+      ],
       "angle": "Formats grouped by goal (trust, demand, booking), each with a hook, shot list and call to action, filmed with a phone and natural light.",
-      "internalLinks": ["/services/", "/packages/"],
-      "competitorReferences": ["https://www.socialpilot.co/blog/instagram-reels-for-business", "https://buffer.com/resources/instagram-reels-instructions-and-ideas-for-small-businesses/"],
-      "primarySourcesToVerify": ["https://help.instagram.com/"],
+      "internalLinks": [
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://www.socialpilot.co/blog/instagram-reels-for-business",
+        "https://buffer.com/resources/instagram-reels-instructions-and-ideas-for-small-businesses/"
+      ],
+      "primarySourcesToVerify": [
+        "https://help.instagram.com/"
+      ],
       "media": [
         {
           "role": "hero",
@@ -130,7 +205,7 @@
           "license": "original",
           "brief": "Five vertical phone frames showing reel formats: before and after, behind the scenes, customer question answered, product in use, offer with booking prompt. Each frame labelled with its goal.",
           "plannedFile": "src/assets/blog/reel-ideas-formats.webp",
-          "alt": "Five reel formats for small businesses, each labelled with the goal it serves."
+          "alt": "Five reel formats for small businesses: before and after, behind the scenes, a customer question answered, a product or service in use, and an offer with a booking prompt, each labelled with the goal it serves."
         },
         {
           "role": "inline",
@@ -143,24 +218,35 @@
           "originalSize": "3999x2667 landscape",
           "treatment": "Use as is, resized.",
           "plannedFile": "src/assets/blog/reel-ideas-setup.webp",
-          "alt": "A smartphone mounted on a stand between two ring lights."
+          "alt": "A smartphone mounted on a stand between two ring lights, ready to record."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 3,
-      "status": "unpublished",
-      "plannedPublishDate": "2026-12-22",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-12-16",
+      "publishedDate": "2026-12-16",
+      "file": "src/content/blog/small-business-website-cost.md",
       "title": "How much does a small business website cost?",
       "slug": "small-business-website-cost",
       "category": "Websites & Online Shops",
       "primaryQuestion": "How much should a small business expect to pay for a website, upfront and every month?",
-      "searchTerms": ["small business website cost", "website price", "website monthly cost"],
+      "searchTerms": [
+        "small business website cost",
+        "website price",
+        "website monthly cost"
+      ],
       "angle": "Compare DIY builders, freelancers, agencies and monthly website plans, listing one-off and ongoing costs (domain, hosting, maintenance, content updates) with sourced ranges and our own published prices.",
-      "internalLinks": ["/packages/", "/services/"],
-      "competitorReferences": ["https://wpengine.com/blog/how-much-does-a-small-business-website-cost-in-2026/", "https://websitesetup.org/how-much-does-a-website-cost/"],
+      "internalLinks": [
+        "/packages/",
+        "/services/"
+      ],
+      "competitorReferences": [
+        "https://wpengine.com/blog/how-much-does-a-small-business-website-cost-in-2026/",
+        "https://websitesetup.org/how-much-does-a-website-cost/"
+      ],
       "primarySourcesToVerify": [],
       "media": [
         {
@@ -183,7 +269,7 @@
           "license": "original",
           "brief": "Comparison chart of website options (DIY builder, freelancer, agency, monthly plan) by upfront cost, monthly cost and who handles updates. Use only figures cited in the article.",
           "plannedFile": "src/assets/blog/website-cost-comparison.webp",
-          "alt": "Comparison of upfront and monthly costs for four ways to get a small business website."
+          "alt": "Comparison of upfront and monthly costs for four ways to get a small business website: a DIY builder, a freelancer, an agency and the SK Visual Studio monthly plan."
         },
         {
           "role": "inline",
@@ -196,25 +282,39 @@
           "originalSize": "4000x2667 landscape",
           "treatment": "Use as is, resized.",
           "plannedFile": "src/assets/blog/website-cost-wireframe.webp",
-          "alt": "A hand-drawn website wireframe sketched on paper."
+          "alt": "A hand-drawn website wireframe sketched on paper, showing page layouts before design begins."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 4,
-      "status": "unpublished",
-      "plannedPublishDate": "2026-12-23",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-12-15",
+      "publishedDate": "2026-12-15",
+      "file": "src/content/blog/get-business-in-ai-search-answers.md",
       "title": "How to get your business mentioned in AI search answers",
       "slug": "get-business-in-ai-search-answers",
       "category": "SEO & AI Search",
       "primaryQuestion": "How can a small business appear in AI answers from Google, ChatGPT and other assistants?",
-      "searchTerms": ["generative engine optimisation", "AI search small business", "answer engine optimisation"],
+      "searchTerms": [
+        "generative engine optimisation",
+        "AI search small business",
+        "answer engine optimisation"
+      ],
       "angle": "Explain SEO, AEO and GEO in plain English, then give practical steps: consistent business details, clear service pages, direct answers, reviews and listings. Base claims on Google's own guidance and avoid promising citations.",
-      "internalLinks": ["/services/", "/packages/"],
-      "competitorReferences": ["https://blog.hubspot.com/marketing/generative-engine-optimization-small-business", "https://www.business.com/articles/what-is-generative-engine-optimization/"],
-      "primarySourcesToVerify": ["https://developers.google.com/search/docs/appearance/ai-features", "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"],
+      "internalLinks": [
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://blog.hubspot.com/marketing/generative-engine-optimization-small-business",
+        "https://www.business.com/articles/what-is-generative-engine-optimization/"
+      ],
+      "primarySourcesToVerify": [
+        "https://developers.google.com/search/docs/appearance/ai-features",
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      ],
       "media": [
         {
           "role": "hero",
@@ -236,7 +336,7 @@
           "license": "original",
           "brief": "Diagram of where AI answers get business facts: your website, Google Business Profile, directories and reviews, flowing into an answer. Label each source with what to keep accurate.",
           "plannedFile": "src/assets/blog/ai-search-sources.webp",
-          "alt": "Diagram showing a website, business profile, listings and reviews feeding an AI search answer."
+          "alt": "Diagram showing four sources feeding an AI search answer: your website, your Google Business Profile, other listings, and reviews and mentions."
         },
         {
           "role": "inline",
@@ -245,25 +345,38 @@
           "license": "original",
           "brief": "Before and after of a service page opening paragraph: vague copy versus a direct answer naming the service, area, price guide and booking method. Use an illustrative business, labelled as an example.",
           "plannedFile": "src/assets/blog/ai-search-direct-answer.webp",
-          "alt": "Example of a vague service description rewritten as a direct answer."
+          "alt": "Example of vague service copy for a made-up dental clinic rewritten as a direct answer that names the business, the service, the area, a price guide and how to book."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 5,
-      "status": "unpublished",
-      "plannedPublishDate": "2026-12-24",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-12-14",
+      "publishedDate": "2026-12-14",
+      "file": "src/content/blog/facebook-ads-budget-small-business.md",
       "title": "How much should a small business spend on Facebook ads?",
       "slug": "facebook-ads-budget-small-business",
       "category": "Paid Advertising",
       "primaryQuestion": "What is a sensible starting budget for Facebook and Instagram ads?",
-      "searchTerms": ["facebook ads budget", "how much to spend on instagram ads", "meta ads small business"],
+      "searchTerms": [
+        "facebook ads budget",
+        "how much to spend on instagram ads",
+        "meta ads small business"
+      ],
       "angle": "Work out a test budget from the cost of an enquiry and the value of a customer, run it for a set period and decide what to change, with sourced cost ranges.",
-      "internalLinks": ["/packages/", "/services/"],
-      "competitorReferences": ["https://www.webfx.com/social-media/how-much-should-i-spend-on-facebook-ads.html", "https://blog.hootsuite.com/facebook-advertising/"],
-      "primarySourcesToVerify": ["https://www.facebook.com/business/help"],
+      "internalLinks": [
+        "/packages/",
+        "/services/"
+      ],
+      "competitorReferences": [
+        "https://www.webfx.com/social-media/how-much-should-i-spend-on-facebook-ads.html",
+        "https://blog.hootsuite.com/facebook-advertising/"
+      ],
+      "primarySourcesToVerify": [
+        "https://www.facebook.com/business/help"
+      ],
       "media": [
         {
           "role": "hero",
@@ -285,7 +398,7 @@
           "license": "original",
           "brief": "Worked example of a test budget: daily budget times days, expected cost per enquiry, enquiries needed and decision point. Use illustrative numbers clearly marked as an example.",
           "plannedFile": "src/assets/blog/facebook-ads-budget-example.webp",
-          "alt": "Worked example of how to calculate a test budget for Facebook ads."
+          "alt": "Worked example with illustrative numbers: a new customer is worth $200, about 1 in 4 enquiries becomes a customer, so the most you can pay per enquiry is $50, and a test budget of $10 a day for 14 days is $140."
         },
         {
           "role": "inline",
@@ -296,26 +409,37 @@
           "photographerUrl": "https://www.pexels.com/@mikhail-nilov/",
           "license": "pexels",
           "originalSize": "4000x6000 portrait",
-          "treatment": "Use portrait at a constrained width, or crop to 4:3.",
+          "treatment": "Cropped by hand to the calculator and hands (extract 2400x1600 from top 1400), resized to 1200x800.",
           "plannedFile": "src/assets/blog/facebook-ads-budget-calculator.webp",
           "alt": "A person works out figures on a calculator beside a laptop."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 6,
-      "status": "unpublished",
-      "plannedPublishDate": "2026-12-25",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-12-11",
+      "publishedDate": "2026-12-11",
+      "file": "src/content/blog/simple-brand-style-guide.md",
       "title": "How to create a simple brand style guide",
       "slug": "simple-brand-style-guide",
       "category": "Branding & Design",
       "primaryQuestion": "What should a small business include in a brand style guide?",
-      "searchTerms": ["brand style guide", "brand guidelines small business", "brand consistency"],
+      "searchTerms": [
+        "brand style guide",
+        "brand guidelines small business",
+        "brand consistency"
+      ],
       "angle": "A one-page guide covering logo use, colours, fonts, photo style and tone, and how to apply it to signage, packaging, social posts and the website.",
-      "internalLinks": ["/services/", "/packages/"],
-      "competitorReferences": ["https://smallbiztrends.com/brand-guidelines/", "https://www.constantcontact.com/blog/build-brand/"],
+      "internalLinks": [
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://smallbiztrends.com/brand-guidelines/",
+        "https://www.constantcontact.com/blog/build-brand/"
+      ],
       "primarySourcesToVerify": [],
       "media": [
         {
@@ -329,7 +453,7 @@
           "originalSize": "4000x6000 portrait",
           "treatment": "Crop to 3:2 landscape around the swatches and notebook.",
           "plannedFile": "src/assets/blog/brand-style-guide-hero.webp",
-          "alt": "A designer's desk with colour swatches, a notebook and a laptop."
+          "alt": "A designer's desk with a notebook, pens and colour swatches."
         },
         {
           "role": "inline",
@@ -338,7 +462,7 @@
           "license": "original",
           "brief": "One-page brand style guide for an illustrative bakery: logo and clear space, three colours with hex codes, two fonts, photo style and three tone-of-voice words. Labelled as an example.",
           "plannedFile": "src/assets/blog/brand-style-guide-example.webp",
-          "alt": "Example one-page brand style guide showing logo, colours, fonts and tone of voice."
+          "alt": "Example one-page brand style guide for a made-up bakery called Crumb & Co., showing the logo, three colours with HEX codes, fonts for headings and body text, a photo style and tone of voice."
         },
         {
           "role": "inline",
@@ -351,25 +475,39 @@
           "originalSize": "3261x4891 portrait",
           "treatment": "Use portrait at a constrained width, or crop to 4:3.",
           "plannedFile": "src/assets/blog/brand-style-guide-swatches.webp",
-          "alt": "A spread of colour swatches in bright and muted shades."
+          "alt": "A spread of paint colour swatches in muted shades."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 7,
-      "status": "unpublished",
-      "plannedPublishDate": "2026-12-26",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-12-10",
+      "publishedDate": "2026-12-10",
+      "file": "src/content/blog/get-more-google-reviews.md",
       "title": "How to get more Google reviews and reply to them",
       "slug": "get-more-google-reviews",
       "category": "Local Marketing",
       "primaryQuestion": "How can a local business ask for Google reviews without breaking the rules, and how should it reply?",
-      "searchTerms": ["get more google reviews", "ask customers for reviews", "reply to negative reviews"],
+      "searchTerms": [
+        "get more google reviews",
+        "ask customers for reviews",
+        "reply to negative reviews"
+      ],
       "angle": "When and how to ask, a review link and QR code, what Google prohibits (incentives, gating, fake reviews), and reply templates for positive and negative reviews.",
-      "internalLinks": ["/services/", "/packages/"],
-      "competitorReferences": ["https://www.thryv.com/blog/category/reviews-reputation/", "https://www.brightlocal.com/blog/local-seo-checklist/"],
-      "primarySourcesToVerify": ["https://support.google.com/business/", "https://support.google.com/contributionpolicy/"],
+      "internalLinks": [
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://www.thryv.com/blog/category/reviews-reputation/",
+        "https://www.brightlocal.com/blog/local-seo-checklist/"
+      ],
+      "primarySourcesToVerify": [
+        "https://support.google.com/business/",
+        "https://support.google.com/contributionpolicy/"
+      ],
       "media": [
         {
           "role": "hero",
@@ -391,7 +529,7 @@
           "license": "original",
           "brief": "Flow from finished service to review request (message, QR card, receipt link) to reply within two days. Include one short positive and one negative reply template.",
           "plannedFile": "src/assets/blog/google-reviews-flow.webp",
-          "alt": "Steps for requesting a Google review and replying to it, with sample replies."
+          "alt": "Four steps for Google reviews: do great work first, ask the same day, ask everyone, and reply to every review, with an example reply to a complaint about a late order."
         },
         {
           "role": "inline",
@@ -404,25 +542,39 @@
           "originalSize": "2488x4416 portrait",
           "treatment": "Use portrait at a constrained width.",
           "plannedFile": "src/assets/blog/google-reviews-counter.webp",
-          "alt": "A barista and a customer chat at a café counter, both holding phones."
+          "alt": "A customer holds a phone at a café counter."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 8,
-      "status": "unpublished",
-      "plannedPublishDate": "2026-12-27",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-12-09",
+      "publishedDate": "2026-12-09",
+      "file": "src/content/blog/small-business-website-essentials.md",
       "title": "What every small business website needs on mobile",
       "slug": "small-business-website-essentials",
       "category": "Websites & Online Shops",
       "primaryQuestion": "What should a small business website include so visitors enquire or book from their phone?",
-      "searchTerms": ["small business website checklist", "mobile friendly website", "website features that convert"],
+      "searchTerms": [
+        "small business website checklist",
+        "mobile friendly website",
+        "website features that convert"
+      ],
       "angle": "A mobile-first checklist: clear headline, services and prices, tap-to-call and WhatsApp, booking, location and hours, proof, fast loading and accessibility.",
-      "internalLinks": ["/packages/", "/contact/"],
-      "competitorReferences": ["https://www.dreamhost.com/blog/", "https://www.networksolutions.com/blog/promote-business-locally/"],
-      "primarySourcesToVerify": ["https://web.dev/articles/vitals", "https://www.w3.org/TR/WCAG22/"],
+      "internalLinks": [
+        "/packages/",
+        "/contact/"
+      ],
+      "competitorReferences": [
+        "https://www.dreamhost.com/blog/",
+        "https://www.networksolutions.com/blog/promote-business-locally/"
+      ],
+      "primarySourcesToVerify": [
+        "https://web.dev/articles/vitals",
+        "https://www.w3.org/TR/WCAG22/"
+      ],
       "media": [
         {
           "role": "hero",
@@ -444,7 +596,7 @@
           "license": "original",
           "brief": "Annotated mobile homepage wireframe for an illustrative salon, pointing out headline, services and prices, book button, WhatsApp, hours and map, reviews.",
           "plannedFile": "src/assets/blog/website-essentials-wireframe.webp",
-          "alt": "Annotated mobile homepage showing the essential sections of a small business website."
+          "alt": "Annotated mobile homepage for an illustrative salon, showing seven sections in order: headline, book, call or WhatsApp buttons, services with starting prices, reviews and real photos, hours, address and map, short FAQs, and footer contact details."
         },
         {
           "role": "inline",
@@ -459,23 +611,36 @@
           "plannedFile": "src/assets/blog/website-essentials-browsing.webp",
           "alt": "A man browses a website on his smartphone at home."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 9,
-      "status": "unpublished",
-      "plannedPublishDate": "2026-12-28",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-12-08",
+      "publishedDate": "2026-12-08",
+      "file": "src/content/blog/rank-in-google-maps-near-me.md",
       "title": "How to show up in Google Maps for near me searches",
       "slug": "rank-in-google-maps-near-me",
       "category": "SEO & AI Search",
       "primaryQuestion": "How do local businesses rank in Google Maps and the local results for near me searches?",
-      "searchTerms": ["rank in google maps", "near me searches", "local seo for small business"],
+      "searchTerms": [
+        "rank in google maps",
+        "near me searches",
+        "local seo for small business"
+      ],
       "angle": "Explain Google's stated local ranking factors (relevance, distance, prominence) and the actions a business controls for each, with location page and citation examples.",
-      "internalLinks": ["/services/", "/packages/"],
-      "competitorReferences": ["https://whitespark.ca/guides/how-to-develop-a-local-seo-strategy-the-complete-guide-for-small-businesses/", "https://yoast.com/ultimate-guide-to-small-business-seo/"],
-      "primarySourcesToVerify": ["https://support.google.com/business/"],
+      "internalLinks": [
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://whitespark.ca/guides/how-to-develop-a-local-seo-strategy-the-complete-guide-for-small-businesses/",
+        "https://yoast.com/ultimate-guide-to-small-business-seo/"
+      ],
+      "primarySourcesToVerify": [
+        "https://support.google.com/business/"
+      ],
       "media": [
         {
           "role": "hero",
@@ -488,7 +653,7 @@
           "originalSize": "4480x6720 portrait",
           "treatment": "Crop to 3:2 landscape around the phone and street.",
           "plannedFile": "src/assets/blog/google-maps-ranking-hero.webp",
-          "alt": "A man checks directions on his smartphone on a city street."
+          "alt": "A man checks a map on his smartphone."
         },
         {
           "role": "inline",
@@ -497,7 +662,7 @@
           "license": "original",
           "brief": "Three columns for relevance, distance and prominence, each listing two or three actions the business controls. Note that distance is fixed by the searcher's location.",
           "plannedFile": "src/assets/blog/google-maps-ranking-factors.webp",
-          "alt": "Google's three local ranking factors with actions a business can take for each."
+          "alt": "Google's three local ranking factors: relevance, distance and prominence, with the actions a business can take for each."
         },
         {
           "role": "inline",
@@ -510,24 +675,35 @@
           "originalSize": "2832x4240 portrait",
           "treatment": "Use portrait at a constrained width.",
           "plannedFile": "src/assets/blog/google-maps-ranking-phone.webp",
-          "alt": "A hand holds a smartphone showing a map."
+          "alt": "A hand holds a smartphone showing a map with nearby places."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 10,
-      "status": "unpublished",
-      "plannedPublishDate": "2026-12-29",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-12-07",
+      "publishedDate": "2026-12-07",
+      "file": "src/content/blog/how-often-to-post-on-social-media.md",
       "title": "How often should a small business post on social media?",
       "slug": "how-often-to-post-on-social-media",
       "category": "Social Media & Video",
       "primaryQuestion": "How often should a small business post, and how do I plan a month of content?",
-      "searchTerms": ["how often to post on social media", "social media content calendar", "content plan for small business"],
+      "searchTerms": [
+        "how often to post on social media",
+        "social media content calendar",
+        "content plan for small business"
+      ],
       "angle": "Set a frequency you can sustain, mix content types by goal and build a simple monthly calendar. Map the advice to the post and reel counts in our packages.",
-      "internalLinks": ["/packages/", "/services/"],
-      "competitorReferences": ["https://www.plannthat.com/short-video-ideas-small-businesses/", "https://www.socialpilot.co/blog/digital-marketing-for-local-businesses"],
+      "internalLinks": [
+        "/packages/",
+        "/services/"
+      ],
+      "competitorReferences": [
+        "https://www.plannthat.com/short-video-ideas-small-businesses/",
+        "https://www.socialpilot.co/blog/digital-marketing-for-local-businesses"
+      ],
       "primarySourcesToVerify": [],
       "media": [
         {
@@ -550,7 +726,7 @@
           "license": "original",
           "brief": "Sample four-week content calendar grid with posts, reels and stories colour-coded by goal (trust, demand, booking). Labelled as an example.",
           "plannedFile": "src/assets/blog/social-content-calendar.webp",
-          "alt": "Example four-week social media calendar with posts, reels and stories."
+          "alt": "Illustrative four-week content calendar with three posts, one reel and one story each week, covering team introductions, before and after reels, customer FAQs, reviews and booking reminders."
         },
         {
           "role": "inline",
@@ -563,25 +739,39 @@
           "originalSize": "7008x4672 landscape",
           "treatment": "Use as is, resized.",
           "plannedFile": "src/assets/blog/social-posting-planning.webp",
-          "alt": "A hand with a marker plans tasks on a notepad beside a calendar."
+          "alt": "A hand with a marker plans tasks on a notepad beside printed calendar pages."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 11,
-      "status": "unpublished",
-      "plannedPublishDate": "2026-12-30",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-12-04",
+      "publishedDate": "2026-12-04",
+      "file": "src/content/blog/google-ads-vs-meta-ads-local-business.md",
       "title": "Google Ads or Meta ads: which suits a local business?",
       "slug": "google-ads-vs-meta-ads-local-business",
       "category": "Paid Advertising",
       "primaryQuestion": "Should a local business advertise on Google or on Facebook and Instagram?",
-      "searchTerms": ["google ads vs facebook ads", "best ads for local business", "meta ads or google ads"],
+      "searchTerms": [
+        "google ads vs facebook ads",
+        "best ads for local business",
+        "meta ads or google ads"
+      ],
       "angle": "Search intent versus discovery: which works for urgent services, bookings, products and events, how location targeting differs and what landing page each needs.",
-      "internalLinks": ["/packages/", "/services/"],
-      "competitorReferences": ["https://www.webfx.com/blog/social-media/how-to-set-social-advertising-budget/", "https://madgicx.com/blog/social-media-advertising-for-small-businesses"],
-      "primarySourcesToVerify": ["https://support.google.com/google-ads/", "https://www.facebook.com/business/help"],
+      "internalLinks": [
+        "/packages/",
+        "/services/"
+      ],
+      "competitorReferences": [
+        "https://www.webfx.com/blog/social-media/how-to-set-social-advertising-budget/",
+        "https://madgicx.com/blog/social-media-advertising-for-small-businesses"
+      ],
+      "primarySourcesToVerify": [
+        "https://support.google.com/google-ads/",
+        "https://www.facebook.com/business/help"
+      ],
       "media": [
         {
           "role": "hero",
@@ -603,37 +793,48 @@
           "license": "original",
           "brief": "Side-by-side comparison: Google Search ads (people already searching) versus Meta ads (people discovering), with rows for best for, targeting, creative needed and landing page.",
           "plannedFile": "src/assets/blog/google-vs-meta-ads-comparison.webp",
-          "alt": "Comparison of Google Search ads and Meta ads for local businesses."
+          "alt": "Comparison of Google Search ads and Meta ads for local businesses by best use, targeting, creative and landing page."
         },
         {
           "role": "inline",
           "type": "stock-photo",
           "source": "Pexels",
-          "pageUrl": "https://www.pexels.com/photo/marketing-iphone-smartphone-notebook-34069/",
-          "photographer": "Negative Space",
-          "photographerUrl": "https://www.pexels.com/@negativespace/",
-          "license": "pexelsCc0",
-          "originalSize": "5202x3468 landscape",
-          "treatment": "Use as is, resized. Check for visible third-party logos before use.",
+          "pageUrl": "https://www.pexels.com/photo/turned-on-laptop-computer-577195/",
+          "photographer": "Lukas Blazek",
+          "photographerUrl": null,
+          "license": "pexels",
+          "originalSize": "landscape",
+          "treatment": "Crop to 3:2. Replaced photo 34069, whose image file could not be downloaded.",
           "plannedFile": "src/assets/blog/google-vs-meta-ads-dashboard.webp",
           "alt": "A laptop showing an analytics dashboard with charts and graphs."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 12,
-      "status": "unpublished",
-      "plannedPublishDate": "2026-12-31",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-12-03",
+      "publishedDate": "2026-12-03",
+      "file": "src/content/blog/good-logo-for-small-business.md",
       "title": "What makes a good logo for a small business?",
       "slug": "good-logo-for-small-business",
       "category": "Branding & Design",
       "primaryQuestion": "What makes a good small business logo, and which logo files do I need?",
-      "searchTerms": ["good logo design", "small business logo", "logo file formats"],
+      "searchTerms": [
+        "good logo design",
+        "small business logo",
+        "logo file formats"
+      ],
       "angle": "Qualities that matter (simple, legible small, works in one colour), the variants a business needs (full lockup, symbol, light and dark) and file formats for signage, print, web and social.",
-      "internalLinks": ["/services/", "/packages/"],
-      "competitorReferences": ["https://www.vistaprint.com/hub/elements-of-branding", "https://www.enterprisenation.com/learn-something/building-a-visual-brand-for-small-business"],
+      "internalLinks": [
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://www.vistaprint.com/hub/elements-of-branding",
+        "https://www.enterprisenation.com/learn-something/building-a-visual-brand-for-small-business"
+      ],
       "primarySourcesToVerify": [],
       "media": [
         {
@@ -656,7 +857,7 @@
           "license": "original",
           "brief": "Logo file kit for an illustrative business: full lockup, symbol, one-colour and reversed versions, favicon, with SVG, PNG and PDF uses noted.",
           "plannedFile": "src/assets/blog/good-logo-file-kit.webp",
-          "alt": "The logo variants and file formats a small business needs."
+          "alt": "The logo files every business needs: full logo, symbol only, one-colour version, reversed version, transparent PNG and favicon, with the formats for each."
         },
         {
           "role": "inline",
@@ -669,25 +870,39 @@
           "originalSize": "4928x3264 landscape",
           "treatment": "Use as is, resized.",
           "plannedFile": "src/assets/blog/good-logo-sketching.webp",
-          "alt": "A hand sketches a detailed design with a mechanical pencil."
+          "alt": "A hand sketches a detailed ornamental design in a notebook."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 13,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-01",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-12-02",
+      "publishedDate": "2026-12-02",
+      "file": "src/content/blog/whatsapp-business-for-bookings.md",
       "title": "How to use WhatsApp Business to get more bookings",
       "slug": "whatsapp-business-for-bookings",
       "category": "Local Marketing",
       "primaryQuestion": "How can a small business use WhatsApp Business to answer enquiries and take bookings or orders?",
-      "searchTerms": ["whatsapp business for small business", "whatsapp booking", "whatsapp catalogue"],
+      "searchTerms": [
+        "whatsapp business for small business",
+        "whatsapp booking",
+        "whatsapp catalogue"
+      ],
       "angle": "Set up the business profile, catalogue, quick replies and click-to-chat links, then connect them to the website, Google Business Profile and ads. Use Pakistani shop examples.",
-      "internalLinks": ["/services/pakistan/", "/contact/"],
-      "competitorReferences": ["https://wiremo.co/tag/google-business-profile/", "https://whitespark.ca/blog/top-takeaways-from-the-new-google-business-profile-playbooks/"],
-      "primarySourcesToVerify": ["https://faq.whatsapp.com/", "https://business.whatsapp.com/"],
+      "internalLinks": [
+        "/services/pakistan/",
+        "/contact/"
+      ],
+      "competitorReferences": [
+        "https://wiremo.co/tag/google-business-profile/",
+        "https://whitespark.ca/blog/top-takeaways-from-the-new-google-business-profile-playbooks/"
+      ],
+      "primarySourcesToVerify": [
+        "https://faq.whatsapp.com/",
+        "https://business.whatsapp.com/"
+      ],
       "media": [
         {
           "role": "hero",
@@ -700,7 +915,7 @@
           "originalSize": "3654x5473 portrait",
           "treatment": "Crop to 3:2 landscape around the barista and phone.",
           "plannedFile": "src/assets/blog/whatsapp-business-hero.webp",
-          "alt": "A barista takes an order on her phone in a coffee shop."
+          "alt": "A woman talks on her phone in a coffee shop."
         },
         {
           "role": "inline",
@@ -709,7 +924,7 @@
           "license": "original",
           "brief": "Flow from discovery (website, Google profile, ad) to click-to-chat link, greeting and quick reply, catalogue item reference and confirmed booking. Do not reproduce WhatsApp's interface or logo.",
           "plannedFile": "src/assets/blog/whatsapp-business-flow.webp",
-          "alt": "Steps from a customer's first message to a confirmed booking on WhatsApp."
+          "alt": "Five steps from a first message to a booking on WhatsApp: the customer finds you, taps your chat link, receives a greeting message, gets a quick reply and catalogue item, and the booking or order is confirmed, with labels used to track each chat."
         },
         {
           "role": "inline",
@@ -722,24 +937,35 @@
           "originalSize": "4799x3193 landscape",
           "treatment": "Use as is, resized.",
           "plannedFile": "src/assets/blog/whatsapp-business-islamabad.webp",
-          "alt": "A customer talks with a salesperson at a smartphone counter in an Islamabad shop."
+          "alt": "A customer and a salesperson talk at a smartphone counter in a shop in Islamabad."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 14,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-02",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-12-01",
+      "publishedDate": "2026-12-01",
+      "file": "src/content/blog/website-vs-instagram-page.md",
       "title": "Do you need a website if you have an Instagram page?",
       "slug": "website-vs-instagram-page",
       "category": "Websites & Online Shops",
       "primaryQuestion": "Is an Instagram or Facebook page enough for a small business, or do I also need a website?",
-      "searchTerms": ["do i need a website for my small business", "instagram vs website", "social media instead of website"],
+      "searchTerms": [
+        "do i need a website for my small business",
+        "instagram vs website",
+        "social media instead of website"
+      ],
       "angle": "What social pages do well, what they cannot do (search visibility, ownership, booking and detailed service information), and how the two should work together.",
-      "internalLinks": ["/packages/", "/services/"],
-      "competitorReferences": ["https://www.semrush.com/blog/digital-marketing-for-small-business/", "https://www.socialpilot.co/blog/digital-marketing-for-local-businesses"],
+      "internalLinks": [
+        "/packages/",
+        "/services/"
+      ],
+      "competitorReferences": [
+        "https://www.semrush.com/blog/digital-marketing-for-small-business/",
+        "https://www.socialpilot.co/blog/digital-marketing-for-local-businesses"
+      ],
       "primarySourcesToVerify": [],
       "media": [
         {
@@ -762,7 +988,7 @@
           "license": "original",
           "brief": "Two-column comparison of a social page and a website: who owns it, search visibility, booking and checkout, service detail, reach. End with how they link together.",
           "plannedFile": "src/assets/blog/website-vs-instagram-comparison.webp",
-          "alt": "Comparison of what a social media page and a website each do for a small business."
+          "alt": "Comparison of a social media page and a website by who controls it, how it is found on Google, booking and checkout, service detail and what it is best at."
         },
         {
           "role": "inline",
@@ -777,24 +1003,37 @@
           "plannedFile": "src/assets/blog/website-vs-instagram-orders.webp",
           "alt": "A business owner works on her laptop surrounded by packed orders."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 15,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-03",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-11-27",
+      "publishedDate": "2026-11-27",
+      "file": "src/content/blog/write-service-page-that-gets-enquiries.md",
       "title": "How to write a service page that turns visits into enquiries",
       "seoTitle": "How to write a service page that gets enquiries",
       "slug": "write-service-page-that-gets-enquiries",
       "category": "SEO & AI Search",
       "primaryQuestion": "What should a service page include to rank in search and persuade visitors to get in touch?",
-      "searchTerms": ["service page seo", "how to write a service page", "service page example"],
+      "searchTerms": [
+        "service page seo",
+        "how to write a service page",
+        "service page example"
+      ],
       "angle": "Anatomy of a service page: direct answer, who it is for, what is included, price guide, area served, proof, FAQs and one clear next step, with a rewrite example.",
-      "internalLinks": ["/services/", "/contact/"],
-      "competitorReferences": ["https://yoast.com/ultimate-guide-to-small-business-seo/", "https://www.brightlocal.com/blog/local-seo-checklist/"],
-      "primarySourcesToVerify": ["https://developers.google.com/search/docs/fundamentals/creating-helpful-content"],
+      "internalLinks": [
+        "/services/",
+        "/contact/"
+      ],
+      "competitorReferences": [
+        "https://yoast.com/ultimate-guide-to-small-business-seo/",
+        "https://www.brightlocal.com/blog/local-seo-checklist/"
+      ],
+      "primarySourcesToVerify": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      ],
       "media": [
         {
           "role": "hero",
@@ -816,7 +1055,7 @@
           "license": "original",
           "brief": "Annotated service page wireframe for an illustrative plumber: H1, answer paragraph, inclusions, price guide, areas served, reviews, FAQs and call to action.",
           "plannedFile": "src/assets/blog/service-page-anatomy.webp",
-          "alt": "Annotated layout of a service page, from the opening answer to the call to action."
+          "alt": "Annotated layout of a service page for an illustrative plumber, showing eight sections in order: heading, direct answer, what's included, price guide, areas served, reviews and photos, FAQs and one clear next step."
         },
         {
           "role": "inline",
@@ -831,7 +1070,8 @@
           "plannedFile": "src/assets/blog/service-page-team.webp",
           "alt": "Two café staff talk at the counter with a tablet and a smartphone."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     }
   ]
 }

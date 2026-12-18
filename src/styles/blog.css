@@ -71,6 +71,8 @@
   line-height: 1.6;
 }
 .article-body :is(th, td) {
+  /* Words wrap whole so columns keep a readable width; the container scrolls instead. */
+  overflow-wrap: break-word;
   text-align: left;
   vertical-align: top;
   padding: 0.75rem;
