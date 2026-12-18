@@ -2,12 +2,13 @@
 import '@fontsource/manrope/latin-700.css';
 import lightMark from '../assets/brand/sk-visual-studio-symbol-for-light.svg?url';
 import darkMark from '../assets/brand/sk-visual-studio-symbol-for-dark.svg?url';
-import { navigation } from '../data/navigation.js';
+import { navigation, servicesHref } from '../data/navigation.js';
 import { siteName } from '../lib/search.js';
 import ThemeToggle from './ThemeToggle.astro';
+import ServicesMenu from './ServicesMenu.astro';
 ---
 
-<header class="border-b border-midnight/10 dark:border-white/15">
+<header class="relative border-b border-midnight/10 dark:border-white/15">
   <div class="header-row">
     <div class="brand">
       <div class="brand-identity">
@@ -79,11 +80,15 @@ import ThemeToggle from './ThemeToggle.astro';
     </button>
     <nav id="main-navigation" aria-label="Main">
       {
-        navigation.map(({ label, href }) => (
-          <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
-            {label}
-          </a>
-        ))
+        navigation.map(({ label, href }) =>
+          href === servicesHref ? (
+            <ServicesMenu />
+          ) : (
+            <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+              {label}
+            </a>
+          ),
+        )
       }
     </nav>
 
@@ -182,7 +187,7 @@ import ThemeToggle from './ThemeToggle.astro';
   }
   nav {
     display: flex;
-    gap: clamp(1.5rem, 4vw, 3.5rem);
+    gap: clamp(0.75rem, 3vw, 2.5rem);
     font-weight: 700;
   }
   nav a {

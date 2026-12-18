@@ -72,9 +72,9 @@ test('homepage service cards link to their matching service sections', async ({ 
   await page.goto('/');
   const services = page.getByRole('region', { name: 'How we help your business grow' });
   const card = services.getByRole('link', { name: /Social Media & Video/ });
-  await expect(card).toHaveAttribute('href', '/services/#social-media-video');
+  await expect(card).toHaveAttribute('href', '/services/social-media-video/');
   await card.click();
-  await expect(page.locator('#social-media-video')).toBeInViewport();
+  await expect(page).toHaveURL('/services/social-media-video/');
 });
 
 test('all ten plans and their comparison are available with JavaScript disabled', async ({

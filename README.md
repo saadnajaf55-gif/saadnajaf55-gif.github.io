@@ -119,6 +119,14 @@ These are synthetic regression checks. After launch, review field data for each 
 
 ## Search and answer visibility
 
+### Service and location pages
+
+The shared service catalogue provides the six service names, IDs and descriptions. `src/data/service-details.js` supplies the individual page content and references to existing package tiers. `src/data/service-locations.js` specifies the service offering by country and stores individually written, explicitly approved service-location entries. `src/lib/service-markets.ts` resolves each eligible entry against the existing country, city and state catalogue. The service layout reuses the existing package prices, location navigation and WhatsApp contact configuration.
+
+To add a service-location page, verify the service is available in the market, use the existing service and location IDs, and prepare a unique title, summary, useful local context, practical priorities, illustrative industry examples, locally relevant FAQs and credible source references. Only set `published: true` after content and availability have been reviewed. The build rejects duplicate paths and missing local content. Service-location routes appear only for approved entries, while the existing market overview URLs remain available. Avoid mass-producing city-name variations, following Google's [doorway abuse guidance](https://developers.google.com/search/docs/essentials/spam-policies) and [structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies). Market coverage describes remote digital service delivery and does not establish a local office or Google Business Profile eligibility.
+
+Review every new service-location page with `pnpm design-check`, `pnpm accessibility-check` and `pnpm performance-check` for the route. Run `pnpm deployment-check` to check discovery and metadata. Use the fixture suite for shared header or navigation changes. Prices, scope, local context and business claims require human review before publication.
+
 ### Blog publication
 
 Articles use Astro Content Collections with Markdown in `src/content/blog/` and images in `src/assets/blog/`. Start with the [article template](docs/blog/article-template.md) and follow the [authoring and publication guide](docs/blog/authoring-guide.md) for SEO, AEO, GEO, accessibility and factual review.

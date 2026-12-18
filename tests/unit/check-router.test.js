@@ -16,6 +16,9 @@ describe('focused verification', () => {
     expect(plan.commands.some((args) => args.includes('tests/browser/services.spec.js'))).toBe(
       true,
     );
+    expect(plan.commands.some((args) => args.includes('tests/browser/service-pages.spec.js'))).toBe(
+      true,
+    );
     const pattern = qualityPattern(plan);
     expect(pattern.test(title('/services/', '@reflow'))).toBe(true);
     expect(pattern.test(title('/services/london/', '@reflow'))).toBe(true);

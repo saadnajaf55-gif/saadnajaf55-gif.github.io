@@ -1,0 +1,130 @@
+import { expect, test } from '@playwright/test';
+
+const ids = [
+  'branding-design',
+  'social-media-video',
+  'websites-online-shops',
+  'paid-advertising',
+  'local-marketing',
+  'seo-ai-search',
+];
+
+test('all services have dedicated indexable pages with package and location links', async ({
+  browser,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto('/services/');
+  const cards = page.getByRole('main').getByRole('list').first();
+  for (const id of ids) await expect(cards.locator(`a[href="/services/${id}/"]`)).toBeVisible();
+  for (const id of ids) {
+    await page.goto(`/services/${id}/`);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await expect(page.locator('main p[data-answer]')).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
+    await expect(
+      page.getByRole('region', { name: 'Relevant packages' }).getByRole('link').first(),
+    ).toHaveAttribute('href', /^\/packages\/#/);
+    await expect(page.getByRole('heading', { name: 'Frequently asked questions' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Service locations' })).toBeVisible();
+  }
+  await page.goto('/services/london/');
+  const link = page.getByRole('link', { name: 'Websites & Online Shops in London', exact: true });
+  await link.click();
+  await expect(page).toHaveURL('/services/websites-online-shops/london/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('London');
+  const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())[
+    '@graph'
+  ];
+  expect(graph.find((node) => node['@type'] === 'Service').areaServed).toMatchObject([
+    { '@type': 'City', name: 'London' },
+  ]);
+  await expect(
+    page.getByRole('link', { name: 'Websites & Online Shops', exact: true }).last(),
+  ).toHaveAttribute('href', '/services/websites-online-shops/');
+  await page.close();
+});
+
+test('desktop and mobile service disclosures support hover, keyboard, Escape and touch', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const main = page.getByRole('navigation', { name: 'Main' });
+  const disclosure = main.locator('summary[aria-label="Services submenu"]');
+  const panel = main.locator('#services-dropdown');
+  await expect(panel).toBeHidden();
+  await main.getByRole('link', { name: 'Services', exact: true }).hover();
+  await expect(panel).toBeVisible();
+  await panel.getByRole('link', { name: /Branding & Design/ }).hover();
+  await expect(panel).toBeVisible();
+  await disclosure.focus();
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(disclosure).toBeFocused();
+  await disclosure.press('Enter');
+  await expect(panel).toBeVisible();
+  await expect(panel.getByRole('link')).toHaveCount(7);
+  await page.setViewportSize({ width: 320, height: 850 });
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  await disclosure.click();
+  await expect(panel).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await panel.getByRole('link', { name: /SEO & AI Search/ }).click();
+  await expect(page).toHaveURL('/services/seo-ai-search/');
+});
+
+test('each expanded city overview links to all six locally relevant service pages', async ({
+  browser,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  for (const [city, name, country] of [
+    ['london', 'London', 'UK'],
+    ['new-york', 'New York', 'USA'],
+    ['toronto', 'Toronto', 'Canada'],
+    ['sydney', 'Sydney', 'Australia'],
+  ]) {
+    await page.goto(`/services/${city}/`);
+    const links = page.getByRole('region', { name: 'Explore services by location' });
+    await expect(links.getByRole('link')).toHaveCount(6);
+    for (const id of ids)
+      await expect(links.locator(`a[href="/services/${id}/${city}/"]`)).toBeVisible();
+    await links.locator(`a[href="/services/seo-ai-search/${city}/"]`).click();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(name);
+    const graph = JSON.parse(
+      await page.locator('script[type="application/ld+json"]').textContent(),
+    )['@graph'];
+    expect(graph.find((node) => node['@type'] === 'Service').areaServed).toEqual([
+      { '@type': 'City', name, containedInPlace: { '@type': 'Country', name: country } },
+    ]);
+  }
+  await page.close();
+});
+
+test('native service disclosure works with JavaScript disabled', async ({ browser }) => {
+  const page = await browser.newPage({
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 850 },
+  });
+  await page.goto('/');
+  await page.locator('summary[aria-label="Services submenu"]').click();
+  await page
+    .locator('#services-dropdown')
+    .getByRole('link', { name: /Branding & Design/ })
+    .click();
+  await expect(page).toHaveURL('/services/branding-design/');
+  await page.close();
+});
+
+test('the mobile Services submenu works with touch input', async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Menu', exact: true }).tap();
+  await page.getByRole('button', { name: 'Services submenu', exact: true }).tap();
+  await expect(page.locator('#services-dropdown')).toBeVisible();
+  await page
+    .locator('#services-dropdown')
+    .getByRole('link', { name: /Local Marketing/ })
+    .tap();
+  await expect(page).toHaveURL('/services/local-marketing/');
+  await page.close();
+});

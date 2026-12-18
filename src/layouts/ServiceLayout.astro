@@ -1,0 +1,336 @@
+---
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/source-serif-4/latin-600.css';
+import SiteLayout from './SiteLayout.astro';
+import ServicePackages from '../components/ServicePackages.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { services } from '../data/services.js';
+import { serviceDetails } from '../data/service-details.js';
+import { locationHref } from '../data/location';
+import {
+  serviceLocations,
+  marketsForService,
+  type ServiceLocationPage,
+} from '../lib/service-markets';
+import { serviceHref, serviceLocationHref, servicesHref } from '../data/navigation.js';
+import { whatsappBusinessNumber } from '../data/booking.js';
+import { whatsappDraftHref } from '../lib/contact.js';
+
+interface Props {
+  service: (typeof services)[number];
+  local?: ServiceLocationPage;
+}
+const { service, local } = Astro.props;
+const detail = serviceDetails[service.id];
+const headline = local?.entry.headline ?? detail.headline;
+const description = local?.entry.description ?? detail.intro;
+const title = local?.entry.title ?? `${service.name} Services | SK Visual Studio`;
+const markets = marketsForService(service.id);
+const locations = serviceLocations.filter(
+  ({ entry }) => entry.service === service.id && entry.location !== local?.entry.location,
+);
+const areas = local
+  ? [
+      {
+        name: local.area.name,
+        type: local.type,
+        ...(local.type !== 'Country' && { country: local.market.name }),
+      },
+    ]
+  : markets.map(({ name }) => ({ name, type: 'Country' }));
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: servicesHref },
+  { name: service.name, href: serviceHref(service.id) },
+  ...(local
+    ? [{ name: local.area.name, href: serviceLocationHref(service.id, local.area.slug) }]
+    : []),
+];
+const consultation = whatsappDraftHref(
+  whatsappBusinessNumber,
+  `Hi SK Visual Studio! I'd like to discuss ${service.name}${local ? ` for my business in ${local.area.name}` : ' for my business'}.`,
+);
+const related = detail.related.map((id) => services.find((item) => item.id === id)!);
+const faqs = local?.entry.faqs ?? detail.faqs;
+---
+
+<SiteLayout
+  page={{
+    title,
+    description,
+    indexable: true,
+    service: { name: service.name, summary: description, areas, crumbs },
+  }}
+>
+  <div class="mx-auto max-w-360 px-[clamp(1rem,4vw,3.5rem)] py-[clamp(2rem,5vw,5rem)] font-sans">
+    <nav aria-label="Breadcrumb" class="mb-6 text-sm leading-relaxed">
+      <ol role="list" class="flex flex-wrap gap-x-2 gap-y-1">
+        {
+          crumbs.map((crumb, index) => (
+            <li
+              class:list={[
+                'flex min-w-0 items-baseline gap-2',
+                { 'basis-full sm:basis-auto': index === crumbs.length - 1 },
+              ]}
+              aria-current={index === crumbs.length - 1 ? 'page' : undefined}
+            >
+              {index > 0 && <span aria-hidden="true">/</span>}
+              {index === crumbs.length - 1 ? (
+                <span data-service-name={!local ? '' : undefined}>{crumb.name}</span>
+              ) : (
+                <a
+                  data-service-name={index === 2 ? '' : undefined}
+                  href={crumb.href}
+                  class="underline underline-offset-4"
+                >
+                  {crumb.name}
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+    <header class="grid gap-7 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-12">
+      <div>
+        <h1
+          class="max-w-[25ch] font-serif text-[clamp(2.4rem,4.7vw,4.6rem)] leading-[1.08] font-semibold tracking-tight text-balance"
+        >
+          {headline}
+        </h1>
+        <p data-answer class="mt-5 max-w-[57ch] leading-relaxed sm:text-xl">{description}</p>
+        {
+          local && (
+            <p class="mt-4 text-sm font-bold">
+              Available remotely for businesses in{' '}
+              <span data-service-area={local.type}>{local.area.name}</span>
+              {local.type !== 'Country' && (
+                <>
+                  , <span data-service-country>{local.market.name}</span>
+                </>
+              )}
+              .
+            </p>
+          )
+        }
+        <a
+          href={consultation}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-describedby="service-whatsapp-note"
+          class="mt-6 inline-flex min-h-12 items-center gap-2 rounded-md bg-midnight px-5 py-3 font-bold text-white hover:opacity-90 dark:bg-white dark:text-midnight"
+          ><WhatsAppIcon /> Book a consultation</a
+        >
+        <span id="service-whatsapp-note" class="sr-only">Opens WhatsApp in a new tab.</span>
+      </div>
+      <section
+        aria-labelledby="service-benefits"
+        class="rounded-2xl border border-current/20 bg-paper p-6 sm:p-8 dark:bg-white/5"
+      >
+        <h2 id="service-benefits" class="text-2xl font-bold">How this helps your business</h2>
+        <ul role="list" class="mt-5 space-y-4">
+          {
+            detail.benefits.map((benefit) => (
+              <li class="flex gap-3 leading-relaxed">
+                <span aria-hidden="true" class="mt-1.5 size-2 shrink-0 bg-coral" />
+                {benefit}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </header>
+    <section aria-labelledby="service-deliverables" class="mt-12 border-t border-current/20 pt-7">
+      <h2 id="service-deliverables" class="text-3xl font-bold tracking-tight">
+        What we can help with
+      </h2>
+      <ul role="list" class="mt-5 grid gap-3 sm:grid-cols-2">
+        {
+          detail.deliverables.map((item) => (
+            <li class="rounded-xl border border-current/20 p-5 font-bold leading-relaxed">
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    {
+      local && (
+        <section aria-labelledby="local-context" class="mt-12 border-t border-current/20 pt-7">
+          <h2 id="local-context" class="text-3xl font-bold tracking-tight text-balance">
+            What matters for businesses in {local.area.name}
+          </h2>
+          <p class="mt-4 max-w-[75ch] leading-relaxed">{local.entry.context}</p>
+          <h3 class="mt-6 text-xl font-bold">What we would prioritise</h3>
+          <ul class="mt-3 list-disc space-y-2 pl-6 leading-relaxed">
+            {local.entry.priorities.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <h3 class="mt-6 text-xl font-bold">Illustrative business examples</h3>
+          <ul role="list" class="mt-4 grid gap-4 sm:grid-cols-2">
+            {local.entry.examples.map((example) => (
+              <li class="rounded-xl bg-paper p-5 leading-relaxed dark:bg-white/5">{example}</li>
+            ))}
+          </ul>
+          <p class="mt-4 text-sm">
+            Local reference{' '}
+            <a href={local.entry.source.href} class="font-bold underline underline-offset-4">
+              {local.entry.source.label}
+            </a>
+          </p>
+        </section>
+      )
+    }
+    <section aria-labelledby="service-audiences" class="mt-12 border-t border-current/20 pt-7">
+      <h2 id="service-audiences" class="text-3xl font-bold tracking-tight">
+        Who this service is for
+      </h2>
+      <ul role="list" class="mt-5 grid gap-3 sm:grid-cols-3">
+        {
+          detail.audiences.map((audience) => (
+            <li class="min-w-0 rounded-xl bg-paper p-5 leading-relaxed dark:bg-white/5">
+              {audience}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <section aria-labelledby="service-process" class="mt-12 border-t border-current/20 pt-7">
+      <h2 id="service-process" class="text-3xl font-bold tracking-tight">How we work with you</h2>
+      <ol class="mt-5 grid gap-4 sm:grid-cols-3" role="list">
+        {
+          detail.process.map((step, index) => (
+            <li class="flex min-w-0 gap-3 rounded-xl border border-current/20 p-5 leading-relaxed">
+              <span class="font-bold">{index + 1}.</span>
+              {step}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+    <ServicePackages id={service.id} />
+    <section aria-labelledby="service-faq" class="mt-12 border-t border-current/20 pt-7">
+      <h2 id="service-faq" class="text-3xl font-bold tracking-tight">Frequently asked questions</h2>
+      <div class="mt-5 divide-y divide-current/20 border-y border-current/20">
+        {
+          faqs.map(({ question, answer }) => (
+            <details class="py-4">
+              <>
+                <summary class="min-h-8 cursor-pointer font-bold leading-snug">
+                  <h3 class="inline text-base font-bold">{question}</h3>
+                </summary>
+                <p class="mt-3 max-w-[75ch] leading-relaxed">{answer}</p>
+              </>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+    <section aria-labelledby="service-related" class="mt-12 border-t border-current/20 pt-7">
+      <h2 id="service-related" class="text-3xl font-bold tracking-tight">Related services</h2>
+      <ul role="list" class="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+        {
+          related.map(({ id, name }) => {
+            const localRelated =
+              local &&
+              serviceLocations.find(
+                ({ entry }) => entry.service === id && entry.location === local.area.slug,
+              );
+            return (
+              <li>
+                <a
+                  href={localRelated ? serviceLocationHref(id, local.area.slug) : serviceHref(id)}
+                  class="inline-flex min-h-12 items-center font-bold underline underline-offset-4"
+                >
+                  {name}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+    <section aria-labelledby="service-locations" class="mt-12 border-t border-current/20 pt-7">
+      <h2 id="service-locations" class="text-3xl font-bold tracking-tight">Service locations</h2>
+      {
+        !local && (
+          <>
+            <>
+              <p class="mt-3 leading-relaxed">We work remotely with businesses in these markets.</p>
+              <ul role="list" class="mt-3 flex flex-wrap gap-x-6">
+                {markets.map(({ name, slug }) => (
+                  <li>
+                    <a
+                      data-service-area="Country"
+                      href={locationHref(slug)}
+                      class="inline-flex min-h-12 items-center font-bold underline underline-offset-4"
+                    >
+                      {name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          </>
+        )
+      }
+      {
+        local && (
+          <a
+            href={serviceHref(service.id)}
+            class="mt-3 inline-flex min-h-12 items-center font-bold underline underline-offset-4"
+          >
+            {service.name}
+          </a>
+        )
+      }
+      {
+        local && (
+          <a
+            href={locationHref(local.area.slug)}
+            class="mt-3 ml-4 inline-flex min-h-12 items-center font-bold underline underline-offset-4"
+          >
+            All digital services in {local.area.name}
+          </a>
+        )
+      }
+      {
+        locations.length > 0 && (
+          <ul role="list" class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {locations.map(({ entry, area }) => (
+              <li>
+                <a
+                  href={serviceLocationHref(service.id, entry.location)}
+                  class="linked-card relative flex min-h-12 items-center rounded-xl border border-current/20 p-4 font-bold underline underline-offset-4"
+                >
+                  {service.name} in {area.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </section>
+    <section
+      class="mt-12 rounded-2xl bg-paper p-6 sm:p-9 dark:bg-white/5"
+      aria-labelledby="service-consultation"
+    >
+      <h2 id="service-consultation" class="text-3xl font-bold tracking-tight text-balance">
+        Let’s discuss your business goals
+      </h2>
+      <p class="mt-3 max-w-[65ch] leading-relaxed">
+        Tell us about your business, the customers you want to reach and the support you need. We
+        can help you choose an appropriate next step.
+      </p>
+      <a
+        href={consultation}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-describedby="service-whatsapp-note"
+        class="mt-5 inline-flex min-h-12 items-center gap-2 rounded-md bg-midnight px-5 py-3 font-bold text-white hover:opacity-90 dark:bg-white dark:text-midnight"
+        ><WhatsAppIcon /> Book a consultation</a
+      >
+    </section>
+  </div>
+</SiteLayout>

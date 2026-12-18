@@ -8,6 +8,8 @@ import { marketAlternates, type LocalArea, type Market } from '../data/location'
 import { searchService, services } from '../data/services.js';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { siteName } from '../lib/search.js';
+import { serviceLocations } from '../lib/service-markets';
+import { serviceLocationHref } from '../data/navigation.js';
 
 interface Props {
   market: Market;
@@ -26,10 +28,22 @@ const page = {
   indexable: true as const,
   alternates: area ? undefined : marketAlternates,
 };
+const relatedLocations = serviceLocations.filter(
+  ({ entry }) =>
+    entry.market === market.slug &&
+    (!area ||
+      entry.location === area.slug ||
+      market.regions
+        ?.find(({ slug }) => slug === area.slug)
+        ?.cities.some(({ slug }) => slug === entry.location)),
+);
 ---
 
 <SiteLayout page={page}>
-  <div class="mx-auto max-w-360 px-[clamp(1rem,4vw,3.5rem)] py-[clamp(2.75rem,6vw,6rem)] font-sans">
+  <div
+    data-market-overview
+    class="mx-auto max-w-360 px-[clamp(1rem,4vw,3.5rem)] py-[clamp(2.75rem,6vw,6rem)] font-sans"
+  >
     <h1
       class="max-w-[21ch] font-serif text-[clamp(2.5rem,5vw,5rem)] leading-[1.06] font-semibold tracking-tight text-balance"
     >
@@ -44,7 +58,33 @@ const page = {
     >
       View service locations
     </a>
-    <ServiceCards services={services} heading="h2" equalHeight />
+    <ServiceCards services={services} heading="h2" equalHeight linkToServices />
+    {
+      relatedLocations.length > 0 && (
+        <section
+          aria-labelledby="market-specific-services"
+          class="mt-8 border-t border-current/20 pt-6"
+        >
+          <>
+            <h2 id="market-specific-services" class="text-2xl font-bold">
+              Explore services by location
+            </h2>
+            <ul role="list" class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedLocations.map(({ entry, area }) => (
+                <li>
+                  <a
+                    href={serviceLocationHref(entry.service, entry.location)}
+                    class="linked-card flex min-h-12 items-center rounded-xl border border-current/20 p-4 font-bold underline underline-offset-4"
+                  >
+                    {services.find(({ id }) => id === entry.service)?.name} in {area.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        </section>
+      )
+    }
     <section aria-labelledby="search-services-detail" class="mt-8 border-t border-current/20 pt-6">
       <h2 id="search-services-detail" class="text-2xl font-bold">How SEO, AEO and GEO work</h2>
       <ul role="list" class="mt-5 grid gap-x-8 gap-y-5 lg:grid-cols-3">
