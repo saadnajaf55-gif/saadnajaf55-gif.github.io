@@ -1,0 +1,126 @@
+---
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/source-serif-4/latin-600.css';
+import type { CollectionEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import SiteLayout from './SiteLayout.astro';
+import ArticleMetadata from '../components/blog/ArticleMetadata.astro';
+import ArticleFAQ from '../components/blog/ArticleFAQ.astro';
+import ArticleList from '../components/blog/ArticleList.astro';
+import BlogCTA from '../components/blog/BlogCTA.astro';
+import { getPublishedPosts } from '../lib/blog.js';
+import { relatedPosts, searchTitle } from '../lib/blog-posts.js';
+import '../styles/blog.css';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+const { post } = Astro.props;
+const { data } = post;
+const related = relatedPosts(post, await getPublishedPosts());
+const featured = data.featuredImage;
+const image = featured
+  ? await getImage({
+      src: featured,
+      width: Math.min(featured.width, 1000),
+      widths: [
+        ...[400, 720].filter((width) => width < featured.width),
+        Math.min(featured.width, 1000),
+      ],
+      sizes: '(max-width: 768px) 100vw, 768px',
+      format: 'webp',
+    })
+  : undefined;
+const article = {
+  headline: data.title,
+  summary: data.summary,
+  author: data.author,
+  category: data.category,
+  tags: data.tags,
+  published: data.pubDate.toISOString(),
+  updated: data.updatedDate?.toISOString(),
+  ...(image && { image: { src: image.src, alt: data.imageAlt! } }),
+};
+---
+
+<SiteLayout
+  page={{ title: searchTitle(data), description: data.description, indexable: true, article }}
+>
+  <div class="mx-auto max-w-360 px-[clamp(1rem,4vw,3.5rem)] py-[clamp(2rem,5vw,5rem)] font-sans">
+    <article class="mx-auto max-w-3xl min-w-0">
+      <nav aria-label="Breadcrumb" class="mb-6 text-sm leading-relaxed">
+        <ol role="list" class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <li><a href="/" class="underline underline-offset-4">Home</a></li>
+          <li>
+            <span aria-hidden="true">/</span>
+            <a href="/blog/" class="underline underline-offset-4">Blog</a>
+          </li>
+          <li aria-current="page">{data.title}</li>
+        </ol>
+      </nav>
+      <header class="mb-8">
+        <h1
+          class="font-serif text-[clamp(2.25rem,4.5vw,4rem)] leading-[1.12] font-semibold tracking-tight text-balance"
+        >
+          {data.title}
+        </h1>
+        <div class="mt-5"><ArticleMetadata {data} /></div>
+        <p
+          data-answer
+          class="mt-6 rounded-xl border-l-4 border-coral bg-paper p-5 text-lg leading-relaxed dark:bg-white/5"
+        >
+          {data.summary}
+        </p>
+        {
+          image && (
+            <img
+              data-featured-image
+              src={image.src}
+              srcset={image.srcSet.attribute}
+              sizes="(max-width: 768px) 100vw, 768px"
+              width={image.attributes.width}
+              height={image.attributes.height}
+              alt={data.imageAlt}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="mt-7 h-auto w-full rounded-xl"
+            />
+          )
+        }
+      </header>
+      <div class="article-body"><slot /></div>
+      <ArticleFAQ faqs={data.faqs} />
+      {
+        data.tags.length > 0 && (
+          <div class="mt-8 flex flex-wrap gap-2 text-sm">
+            <span class="font-bold">Topics</span>
+            {data.tags.map((tag) => (
+              <span data-article-tag class="rounded-full border border-current/20 px-3 py-1">
+                {tag}
+              </span>
+            ))}
+          </div>
+        )
+      }
+      <BlogCTA category={data.category} />
+      <a
+        href="/blog/"
+        class="mt-6 inline-flex min-h-12 items-center gap-2 font-bold underline underline-offset-4"
+        ><span aria-hidden="true">←</span> Back to Blog</a
+      >
+    </article>
+    {
+      related.length > 0 && (
+        <section aria-labelledby="related-title" class="mt-12 border-t border-current/20 pt-8">
+          <>
+            <h2 id="related-title" class="mb-6 text-2xl font-bold">
+              Related articles
+            </h2>
+            <ArticleList posts={related} heading="h3" />
+          </>
+        </section>
+      )
+    }
+  </div>
+</SiteLayout>

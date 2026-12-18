@@ -27,6 +27,50 @@ export function searchIntegration(site) {
             throw new Error(`Remove the hand-written ${file}. Search generates it.`);
         }
         const output = discoveryFiles(site, pages);
+        const blog = pages.find(({ pathname }) => pathname === '/blog/');
+        if (blog) {
+          if (!files.includes('rss.xml')) throw new Error('Missing blog RSS feed');
+          const { load } = await import('cheerio');
+          const feed = load(await readFile(join(root, 'rss.xml'), 'utf8'), { xml: true });
+          const posts = pages
+            .filter(({ published }) => published)
+            .sort(
+              (a, b) =>
+                b.published.localeCompare(a.published) ||
+                a.pathname.localeCompare(b.pathname, 'en'),
+            );
+          const index = load(await readFile(join(root, 'blog/index.html'), 'utf8'), {
+            scriptingEnabled: false,
+          });
+          const listed = index('main [data-blog-article-link]')
+            .map((_, node) => index(node).attr('href'))
+            .get();
+          if (
+            blog.indexable !== Boolean(posts.length) ||
+            JSON.stringify(listed) !== JSON.stringify(posts.map(({ pathname }) => pathname))
+          )
+            throw new Error('Blog index must match published articles and indexing state');
+          const items = feed('channel > item')
+            .map((_, node) => ({
+              link: feed(node).find('link').text(),
+              title: feed(node).find('title').text(),
+              description: feed(node).find('description').text(),
+              pubDate: feed(node).find('pubDate').text(),
+            }))
+            .get();
+          const expected = posts.map(({ canonical, heading, description, published }) => ({
+            link: canonical,
+            title: heading,
+            description,
+            pubDate: new Date(published).toUTCString(),
+          }));
+          if (
+            JSON.stringify(items) !== JSON.stringify(expected) ||
+            feed('channel > link').text() !== `${site}/blog/` ||
+            feed('atom\\:link').attr('href') !== `${site}/rss.xml`
+          )
+            throw new Error('RSS articles and metadata must match the public blog routes');
+        }
         for (const [file, body] of Object.entries(output)) {
           await writeFile(join(root, file), body);
         }

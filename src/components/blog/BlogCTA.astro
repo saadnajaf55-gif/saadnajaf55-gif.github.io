@@ -1,0 +1,40 @@
+---
+import { bookingHref } from '../../data/booking.js';
+import { servicesHref } from '../../data/navigation.js';
+import { services } from '../../data/services.js';
+import WhatsAppIcon from '../WhatsAppIcon.astro';
+interface Props {
+  category?: string;
+}
+const { category } = Astro.props;
+const service = services.find(({ name }) => name === category);
+---
+
+<section
+  aria-labelledby="blog-cta-title"
+  class="mt-12 rounded-2xl bg-paper p-5 sm:p-8 dark:bg-white/5"
+>
+  <h2 id="blog-cta-title" class="text-2xl font-bold text-balance">
+    Let's talk about your business
+  </h2>
+  <p class="mt-3 leading-relaxed">
+    Discuss your goals with SK Visual Studio and explore the digital services that could help your
+    business grow.
+  </p>
+  <div class="mt-5 flex flex-wrap items-center gap-4">
+    <a
+      href={bookingHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-describedby="blog-cta-new-tab"
+      class="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-midnight px-4 py-3 font-bold text-white hover:opacity-90 dark:bg-white dark:text-midnight"
+      ><WhatsAppIcon /> Book a consultation</a
+    >
+    <span id="blog-cta-new-tab" class="sr-only">Opens WhatsApp in a new tab.</span>
+    <a
+      href={service ? `${servicesHref}#${service.id}` : servicesHref}
+      class="inline-flex min-h-12 items-center font-bold underline underline-offset-4"
+      >{service ? `Explore ${service.name}` : 'Explore our services'}</a
+    >
+  </div>
+</section>

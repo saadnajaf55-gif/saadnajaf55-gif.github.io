@@ -19,6 +19,16 @@ const { title, canonical, meta, jsonLd } = metadata(site.origin, url.pathname, p
 <title>{title}</title>
 <link rel="canonical" href={canonical} />
 {
+  url.pathname.startsWith('/blog/') && (
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="SK Visual Studio Blog"
+      href={new URL('/rss.xml', site).href}
+    />
+  )
+}
+{
   page.indexable &&
     page.alternates?.map(({ locale, href }) => (
       <link rel="alternate" hreflang={locale} href={new URL(href, site).href} />
@@ -26,7 +36,7 @@ const { title, canonical, meta, jsonLd } = metadata(site.origin, url.pathname, p
 }
 {
   Object.entries(meta).map(([key, value]) =>
-    key.startsWith('og:') ? (
+    key.startsWith('og:') || key.startsWith('article:') ? (
       <meta property={key} content={value} />
     ) : (
       <meta name={key} content={value} />

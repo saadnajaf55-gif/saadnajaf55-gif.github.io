@@ -1,5 +1,7 @@
 ---
 import SiteLayout from '../../../../src/layouts/SiteLayout.astro';
+import ServiceCards from '../../../../src/components/ServiceCards.astro';
+import { services } from '../../../../src/data/services.js';
 const page = {
   title: 'Graphic design & website services | SK Visual Studio',
   description: 'Explore design services for small businesses and professionals.',
@@ -10,4 +12,5 @@ const page = {
 <SiteLayout page={page}>
   <h1>Who does SK Visual Studio work with?</h1>
   <p data-answer>We work with small businesses, larger organisations and professionals.</p>
+  <ServiceCards {services} heading="h2" />
 </SiteLayout>

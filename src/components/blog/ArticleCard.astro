@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import ArticleMetadata from './ArticleMetadata.astro';
+import { postURL } from '../../lib/blog-posts.js';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  heading?: 'h2' | 'h3';
+  priority?: boolean;
+}
+const { post, heading: Heading = 'h2', priority = false } = Astro.props;
+const { data } = post;
+---
+
+<article
+  class="linked-card relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-current/20 bg-paper dark:bg-white/5"
+>
+  {
+    data.featuredImage && (
+      <Image
+        src={data.featuredImage}
+        alt={data.imageAlt!}
+        width={Math.min(data.featuredImage.width, 640)}
+        format="webp"
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : undefined}
+        class="aspect-video w-full object-cover"
+      />
+    )
+  }
+  <div class="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+    <ArticleMetadata {data} compact />
+    <Heading class="text-xl leading-tight font-bold text-balance">{data.title}</Heading>
+    <p class="leading-relaxed">{data.description}</p>
+    <a
+      data-blog-article-link
+      href={postURL(post)}
+      class="mt-auto inline-flex min-h-11 items-center gap-2 font-bold underline underline-offset-4 after:absolute after:inset-0 after:rounded-2xl"
+      >Read article <span class="sr-only"> — {data.title}</span><span aria-hidden="true">→</span></a
+    >
+  </div>
+</article>

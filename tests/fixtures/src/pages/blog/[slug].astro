@@ -1,0 +1,13 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import ArticleLayout from '../../../../../src/layouts/ArticleLayout.astro';
+import { getBlogStaticPaths } from '../../../../../src/lib/blog.js';
+export const getStaticPaths = getBlogStaticPaths;
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<ArticleLayout {post}><Content /></ArticleLayout>

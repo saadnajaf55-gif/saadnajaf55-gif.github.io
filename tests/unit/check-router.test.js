@@ -85,6 +85,12 @@ describe('focused verification', () => {
     ).toBe(false);
   });
 
+  it('includes blog checks when a blog route is selected', () => {
+    const design = checkPlan('design-check', ['/blog/', '/blog/example/']);
+    expect(design.commands.some((args) => args.includes('tests/browser/blog.spec.js'))).toBe(true);
+    expect(qualityPattern(design).test(title('/blog/example/', '@reflow'))).toBe(true);
+  });
+
   it('includes Contact form journeys and feedback checks only when selected', () => {
     const design = checkPlan('design-check', ['/contact/']);
     expect(design.commands.some((args) => args.includes('tests/browser/contact.spec.js'))).toBe(

@@ -80,6 +80,7 @@ export function checkPlan(command, args = [], siteURL = process.env.SITE_URL) {
     if (routes.includes('/')) journeys.push('header', 'hero', 'theme');
     if (routes.some((route) => route.startsWith('/services/'))) journeys.push('services');
     if (routes.includes('/packages/')) journeys.push('packages');
+    if (routes.some((route) => route.startsWith('/blog/'))) journeys.push('blog');
     if (routes.includes('/contact/') || routes.includes('/')) journeys.push('contact');
     if (journeys.length) {
       commands.push([

@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatPostDate } from '../../lib/blog-posts.js';
+import { servicesHref } from '../../data/navigation.js';
+import { services } from '../../data/services.js';
+
+interface Props {
+  data: CollectionEntry<'blog'>['data'];
+  compact?: boolean;
+}
+const { data, compact = false } = Astro.props;
+const service = services.find(({ name }) => name === data.category)!;
+---
+
+<div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm leading-relaxed">
+  {
+    compact ? (
+      <span class="font-bold">{data.category}</span>
+    ) : (
+      <a
+        data-article-category
+        href={`${servicesHref}#${service.id}`}
+        class="font-bold underline underline-offset-4"
+      >
+        {data.category}
+      </a>
+    )
+  }
+  {
+    !compact && (
+      <span>
+        By <span data-article-author>{data.author}</span>
+      </span>
+    )
+  }
+  <span
+    >{!compact && 'Published '}<time
+      data-published={!compact ? '' : undefined}
+      datetime={data.pubDate.toISOString()}>{formatPostDate(data.pubDate)}</time
+    ></span
+  >
+  {
+    !compact && data.updatedDate && (
+      <span>
+        Updated{' '}
+        <time data-updated datetime={data.updatedDate.toISOString()}>
+          {formatPostDate(data.updatedDate)}
+        </time>
+      </span>
+    )
+  }
+</div>

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { auditMarkup } from './quality.mjs';
 import { load } from 'cheerio';
 import { metadata, siteName } from '../src/lib/search.js';
+import { formatPostDate } from '../src/lib/blog-posts.js';
+import { services } from '../src/data/services.js';
 
 const clean = (text) => text.replace(/\s+/g, ' ').trim();
 
@@ -24,33 +26,114 @@ export function auditPage(site, pathname, html) {
   const robots = one('meta[name="robots"]').attr('content');
   const indexable = robots === 'index, follow';
   const description = indexable ? one('meta[name="description"]').attr('content') : undefined;
-  const expected = metadata(site, pathname, { title, description, indexable });
-  check(
-    one('head link[rel="canonical"]').attr('href') === expected.canonical,
-    'Incorrect canonical',
-  );
-  for (const [key, value] of Object.entries(expected.meta)) {
-    const attribute = key.startsWith('og:') ? 'property' : 'name';
-    check(one(`head meta[${attribute}="${key}"]`).attr('content') === value, `Incorrect ${key}`);
+  const isBlog = pathname.startsWith('/blog/');
+  const isArticle = isBlog && pathname !== '/blog/';
+  if (isBlog) {
+    check(
+      one('link[rel="alternate"][type="application/rss+xml"]').attr('href') === `${site}/rss.xml`,
+      'Incorrect RSS autodiscovery link',
+    );
+    if (isArticle) check(indexable, 'Published blog routes must be indexable');
   }
   check(!$('img:not([alt])').length, 'Each image needs an alt attribute');
   auditMarkup(pathname, $, Buffer.byteLength(html));
   const schema = $('script[type="application/ld+json"]');
-  if (!indexable) {
-    check(!schema.length, 'Excluded pages must omit JSON-LD');
-    return { pathname, indexable };
-  }
-  check(schema.length === 1, 'Expected one JSON-LD graph');
-  assert.deepEqual(
-    JSON.parse(schema.text()),
-    JSON.parse(expected.jsonLd),
-    `${pathname} — JSON-LD mismatch`,
-  );
+  const schemaText = schema.text();
+  const schemaCount = schema.length;
 
   $('script,style,template,noscript,[hidden],[aria-hidden="true"],.hidden').remove();
   $('[style]')
     .filter((_, node) => /display\s*:\s*none|visibility\s*:\s*hidden/i.test($(node).attr('style')))
     .remove();
+  if (pathname === '/blog/')
+    check(one('main a[href="/rss.xml"]').text().trim(), 'Blog index needs a visible RSS link');
+
+  let article;
+  if (isArticle) {
+    const headline = clean(one('main article h1').text());
+    const summary = clean(one('main article p[data-answer]').text());
+    const author = clean(one('main article [data-article-author]').text());
+    const category = clean(one('main article [data-article-category]').text());
+    check(
+      headline && summary.length >= 20 && author && services.some(({ name }) => name === category),
+      'Missing or invalid visible article details',
+    );
+    check(
+      title.length <= 60 && description?.length >= 20 && description.length <= 155,
+      'Article SEO title or description outside limits',
+    );
+    const date = (selector) => {
+      const node = one(selector);
+      const value = node.attr('datetime');
+      const parsed = new Date(value ?? '');
+      check(
+        Number.isFinite(parsed.getTime()) &&
+          parsed.toISOString() === value &&
+          clean(node.text()) === formatPostDate(parsed),
+        'Article date must match its visible date and ISO timestamp',
+      );
+      return value;
+    };
+    const published = date('main article time[data-published]');
+    check(new Date(published) <= new Date(), 'Article publication date is in the future');
+    const updated = $('main article time[data-updated]').length
+      ? date('main article time[data-updated]')
+      : undefined;
+    check(!updated || updated >= published, 'Article revision date precedes publication');
+    const image = $('main article img[data-featured-image]').length
+      ? one('main article img[data-featured-image]')
+      : undefined;
+    if (image)
+      check(
+        clean(image.attr('alt') ?? '') &&
+          image.attr('src') &&
+          new URL(image.attr('src'), site).origin === site,
+        'Invalid article image',
+      );
+    const crumbs = $('nav[aria-label="Breadcrumb"] li');
+    check(
+      crumbs.length === 3 &&
+        clean(crumbs.eq(0).text()) === 'Home' &&
+        crumbs.eq(0).find('a').attr('href') === '/' &&
+        clean(crumbs.eq(1).text()) === 'Blog' &&
+        crumbs.eq(1).find('a').attr('href') === '/blog/' &&
+        clean(crumbs.eq(2).text()) === headline &&
+        crumbs.eq(2).attr('aria-current') === 'page',
+      'Breadcrumbs must match the visible article',
+    );
+    article = {
+      headline,
+      summary,
+      author,
+      category,
+      published,
+      updated,
+      tags: $('[data-article-tag]')
+        .map((_, tag) => clean($(tag).text()))
+        .get(),
+      ...(image && { image: { src: image.attr('src'), alt: image.attr('alt') } }),
+    };
+  }
+  const expected = metadata(site, pathname, { title, description, indexable, article });
+  check(
+    one('head link[rel="canonical"]').attr('href') === expected.canonical,
+    'Incorrect canonical',
+  );
+  for (const [key, value] of Object.entries(expected.meta)) {
+    const attribute = key.startsWith('og:') || key.startsWith('article:') ? 'property' : 'name';
+    check(one(`head meta[${attribute}="${key}"]`).attr('content') === value, `Incorrect ${key}`);
+  }
+  if (!indexable) {
+    check(!schemaCount, 'Excluded pages must omit JSON-LD');
+    return { pathname, indexable };
+  }
+  check(schemaCount === 1, 'Expected one JSON-LD graph');
+  assert.deepEqual(
+    JSON.parse(schemaText),
+    JSON.parse(expected.jsonLd),
+    `${pathname} — JSON-LD mismatch`,
+  );
+
   one('main');
   one('h1');
   const heading = clean(one('main h1').text());
@@ -70,6 +153,7 @@ export function auditPage(site, pathname, html) {
     heading,
     answer,
     links,
+    ...(article && { published: article.published }),
   };
 }
 

@@ -11,7 +11,8 @@ export function siteOrigin(value = 'https://saadnajaf55-gif.github.io') {
 }
 
 /**
- * @typedef {{title: string, indexable: true, description: string} |
+ * @typedef {{headline: string, summary: string, author: string, category: string, tags: string[], published: string, updated?: string, image?: {src: string, alt: string}}} ArticleSEO
+ * @typedef {{title: string, indexable: true, description: string, article?: ArticleSEO} |
  *           {title: string, indexable: false}} SearchPage
  */
 
@@ -36,6 +37,12 @@ export function metadata(site, pathname, page) {
   if (!description) throw new Error(`${pathname} needs a description`);
   const publisher = { '@id': site + '/#organization' };
   const website = { '@id': site + '/#website' };
+  const article = page.article;
+  const articleId = { '@id': canonical + '#article' };
+  const breadcrumbsId = { '@id': canonical + '#breadcrumbs' };
+  const image = article?.image && new URL(article.image.src, site).href;
+  const author =
+    article?.author === siteName ? publisher : { '@type': 'Person', name: article?.author };
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -56,7 +63,38 @@ export function metadata(site, pathname, page) {
         description,
         inLanguage: 'en',
         isPartOf: website,
+        ...(article && { mainEntity: articleId, breadcrumb: breadcrumbsId }),
       },
+      ...(article
+        ? [
+            {
+              '@type': 'BlogPosting',
+              ...articleId,
+              url: canonical,
+              headline: article.headline,
+              description,
+              abstract: article.summary,
+              author,
+              publisher,
+              inLanguage: 'en-GB',
+              articleSection: article.category,
+              ...(article.tags.length && { keywords: article.tags.join(', ') }),
+              datePublished: article.published,
+              ...(article.updated && { dateModified: article.updated }),
+              ...(image && { image }),
+              mainEntityOfPage: { '@id': canonical + '#webpage' },
+            },
+            {
+              '@type': 'BreadcrumbList',
+              ...breadcrumbsId,
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: site + '/' },
+                { '@type': 'ListItem', position: 2, name: 'Blog', item: site + '/blog/' },
+                { '@type': 'ListItem', position: 3, name: article.headline, item: canonical },
+              ],
+            },
+          ]
+        : []),
     ],
   };
 
@@ -66,14 +104,26 @@ export function metadata(site, pathname, page) {
     meta: {
       robots: 'index, follow',
       description,
-      'og:type': 'website',
+      'og:type': article ? 'article' : 'website',
       'og:site_name': siteName,
       'og:url': canonical,
       'og:title': title,
       'og:description': description,
-      'twitter:card': 'summary',
+      'twitter:card': image ? 'summary_large_image' : 'summary',
       'twitter:title': title,
       'twitter:description': description,
+      ...(article && {
+        'article:published_time': article.published,
+        'article:section': article.category,
+        ...(article.updated && { 'article:modified_time': article.updated }),
+      }),
+      ...(image &&
+        article?.image && {
+          'og:image': image,
+          'og:image:alt': article.image.alt,
+          'twitter:image': image,
+          'twitter:image:alt': article.image.alt,
+        }),
     },
     // The HTML parser recognises a closing script tag even inside a JSON string.
     jsonLd: JSON.stringify(graph).replaceAll('<', '\\u003c'),
