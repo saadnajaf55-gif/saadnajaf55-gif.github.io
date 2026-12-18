@@ -1,6 +1,6 @@
 ---
 import WhatsAppIcon from './WhatsAppIcon.astro';
-import { bookingHref } from '../data/booking.js';
+import { packageEnquiryHref } from '../lib/package-enquiry.js';
 import { firstPayment, money, type Package, type Category } from '../data/packages.js';
 import { featureSummary } from '../data/package-features.js';
 import { packageId } from '../lib/package-navigation.js';
@@ -68,7 +68,7 @@ const titleId = packageId(category.id, plan.name);
   <div class="mt-auto pt-6">
     <a
       data-package-cta
-      href={bookingHref}
+      href={packageEnquiryHref(category, plan)}
       target="_blank"
       rel="noopener"
       aria-label={`Get started on WhatsApp — ${category.name} ${plan.name}`}

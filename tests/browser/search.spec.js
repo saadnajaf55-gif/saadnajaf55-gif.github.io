@@ -24,6 +24,7 @@ test('search engines can read indexing decisions and public answers without Java
   expect(urls).toContain(origin + '/');
   expect(urls).toContain(origin + '/services/');
   expect(urls).toContain(origin + '/packages/');
+  expect(urls).toContain(origin + '/contact/');
   for (const location of [
     'uk',
     'canada',

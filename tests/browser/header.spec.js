@@ -68,7 +68,7 @@ test('every menu link opens its section and the symbol returns home', async ({ p
     ['Services', 'Digital marketing services for businesses in USA'],
     ['Packages', 'Simple pricing for growing businesses'],
     ['Blog', 'Blog'],
-    ['Contact', 'Contact'],
+    ['Contact', 'Contact SK Visual Studio'],
   ]) {
     await nav(page).getByText(label).click();
     await expect(page).toHaveURL('/' + label.toLowerCase() + '/');

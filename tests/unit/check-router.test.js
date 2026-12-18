@@ -85,6 +85,29 @@ describe('focused verification', () => {
     ).toBe(false);
   });
 
+  it('includes Contact form journeys and feedback checks only when selected', () => {
+    const design = checkPlan('design-check', ['/contact/']);
+    expect(design.commands.some((args) => args.includes('tests/browser/contact.spec.js'))).toBe(
+      true,
+    );
+    expect(
+      qualityPattern(checkPlan('accessibility-check', ['/contact/'])).test(
+        '@contact-accessibility',
+      ),
+    ).toBe(true);
+    expect(
+      qualityPattern(checkPlan('performance-check', ['/contact/'])).test('@contact-performance'),
+    ).toBe(true);
+    expect(
+      qualityPattern(checkPlan('performance-check', ['/services/'])).test('@contact-performance'),
+    ).toBe(false);
+    expect(
+      checkPlan('design-check', ['/']).commands.some((args) =>
+        args.includes('tests/browser/contact.spec.js'),
+      ),
+    ).toBe(true);
+  });
+
   it('rejects unsupported checks and invalid route inputs before building', () => {
     expect(() => checkPlan('invalid')).toThrow(/Unknown check/);
     expect(() => checkPlan('design-check', ['/services/../'])).toThrow(/Invalid route/);

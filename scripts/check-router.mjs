@@ -12,11 +12,17 @@ const qualityProfiles = new Map([
       tags: ['reflow', 'keyboard'],
       homeTag: 'home-accessibility',
       packagesTag: 'packages-accessibility',
+      contactTag: 'contact-accessibility',
     },
   ],
   [
     'performance-check',
-    { tags: ['performance'], homeTag: 'home-performance', packagesTag: 'packages-performance' },
+    {
+      tags: ['performance'],
+      homeTag: 'home-performance',
+      packagesTag: 'packages-performance',
+      contactTag: 'contact-performance',
+    },
   ],
 ]);
 
@@ -27,7 +33,7 @@ function normalizeRoute(route) {
   return route.endsWith('/') ? route : `${route}/`;
 }
 
-function qualityGrep(routes, { tags, homeTag, packagesTag }) {
+function qualityGrep(routes, { tags, homeTag, packagesTag, contactTag }) {
   const selectedRoutes = `(?:^|\\s)(?:${routes.join('|')}) at \\d+px\\s`;
   const patterns = [`${selectedRoutes}.*\\s@(?:${tags.join('|')})(?:\\s|$)`];
   if (homeTag && routes.includes('/')) {
@@ -35,6 +41,9 @@ function qualityGrep(routes, { tags, homeTag, packagesTag }) {
   }
   if (packagesTag && routes.includes('/packages/')) {
     patterns.push(`(?:^|\\s)@${packagesTag}(?:\\s|$)`);
+  }
+  if (contactTag && routes.includes('/contact/')) {
+    patterns.push(`(?:^|\\s)@${contactTag}(?:\\s|$)`);
   }
   return patterns.join('|');
 }
@@ -71,6 +80,7 @@ export function checkPlan(command, args = [], siteURL = process.env.SITE_URL) {
     if (routes.includes('/')) journeys.push('header', 'hero', 'theme');
     if (routes.some((route) => route.startsWith('/services/'))) journeys.push('services');
     if (routes.includes('/packages/')) journeys.push('packages');
+    if (routes.includes('/contact/') || routes.includes('/')) journeys.push('contact');
     if (journeys.length) {
       commands.push([
         ...playwright,

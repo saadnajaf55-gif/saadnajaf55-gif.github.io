@@ -6,8 +6,19 @@ import {
   defaultCategory,
 } from '../../src/data/packages.js';
 import { categoryForHash, packageId } from '../../src/lib/package-navigation.js';
+import { packageEnquiryHref } from '../../src/lib/package-enquiry.js';
 
 describe('package catalogue', () => {
+  it('prefills a package enquiry to the confirmed WhatsApp Business number', () => {
+    const category = categories[2];
+    const plan = category.plans[3];
+    const url = new URL(packageEnquiryHref(category, plan));
+    expect(url.origin).toBe('https://wa.me');
+    expect(url.pathname).toBe('/923144245331');
+    expect(url.searchParams.get('text')).toBe(
+      "Hi SK Visual Studio! I'm interested in your All-in-One Elite package at $499 per month + VAT, with a one-time setup fee of $1,499 + VAT. I'd like to discuss how this package could help my business.",
+    );
+  });
   it('lists all plans in ascending order with accurate initial charges', () => {
     expect(categories.map(({ name }) => name)).toEqual([
       'Web Development',

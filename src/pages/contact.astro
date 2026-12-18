@@ -1,0 +1,13 @@
+---
+import ContactSection from '../components/ContactSection.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const description =
+  'Contact SK Visual Studio to discuss branding, websites, social media or digital marketing for your business. Share your project details and start a conversation on WhatsApp.';
+---
+
+<SiteLayout
+  page={{ title: 'Contact SK Visual Studio | Discuss your project', description, indexable: true }}
+>
+  <ContactSection heading="h1" {description} />
+</SiteLayout>

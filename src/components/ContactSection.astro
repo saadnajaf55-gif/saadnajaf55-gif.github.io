@@ -1,0 +1,65 @@
+---
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/source-serif-4/latin-600.css';
+import ContactForm from './ContactForm.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { bookingHref } from '../data/booking.js';
+
+interface Props {
+  description: string;
+  heading: 'h1' | 'h2';
+}
+
+const { description, heading: Heading } = Astro.props;
+const isPage = Heading === 'h1';
+const Subheading = isPage ? 'h2' : 'h3';
+---
+
+<section
+  id="contact"
+  aria-labelledby="contact-section-title"
+  class:list={[
+    'mx-auto px-[clamp(1rem,4vw,3.5rem)] font-sans',
+    isPage ? 'max-w-320 py-[clamp(2.75rem,6vw,6rem)]' : 'max-w-360 pb-[clamp(2.75rem,6vw,6rem)]',
+  ]}
+>
+  <div
+    class:list={[
+      'grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-14',
+      { 'border-t border-current/20 pt-7 sm:pt-10': !isPage },
+    ]}
+  >
+    <div>
+      <Heading
+        id="contact-section-title"
+        class:list={[
+          'tracking-tight text-balance',
+          isPage
+            ? 'font-serif text-[clamp(2.5rem,5vw,4.75rem)] leading-[1.06] font-semibold'
+            : 'text-3xl leading-tight font-bold sm:text-4xl',
+        ]}
+      >
+        Contact SK Visual Studio
+      </Heading>
+      <p
+        data-answer={isPage ? '' : undefined}
+        class="mt-5 max-w-[48ch] text-base leading-relaxed sm:text-xl"
+      >
+        {description}
+      </p>
+      <div class="mt-8 border-t border-current/20 pt-6">
+        <Subheading class="text-xl font-bold">Prefer to chat directly?</Subheading>
+        <a
+          href={bookingHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-describedby="contact-new-tab"
+          class="mt-3 inline-flex min-h-12 items-center gap-2 rounded-sm font-bold underline underline-offset-4 hover:decoration-2"
+          ><WhatsAppIcon /> Chat on WhatsApp</a
+        >
+        <span id="contact-new-tab" class="sr-only">Opens in a new tab.</span>
+      </div>
+    </div>
+    <ContactForm heading={Subheading} />
+  </div>
+</section>

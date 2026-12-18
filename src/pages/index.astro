@@ -2,6 +2,7 @@
 import HomeHero from '../components/HomeHero.astro';
 import ServiceCards from '../components/ServiceCards.astro';
 import StarterPackages from '../components/StarterPackages.astro';
+import ContactSection from '../components/ContactSection.astro';
 import { servicesHref } from '../data/navigation.js';
 import { services } from '../data/services.js';
 import SiteLayout from '../layouts/SiteLayout.astro';
@@ -38,5 +39,9 @@ const highlights = services.filter(({ featured }) => featured);
   </section>
   <StarterPackages
     class="mx-auto max-w-360 px-[clamp(1rem,4vw,3.5rem)] pb-[clamp(2.75rem,6vw,6rem)] font-sans"
+  />
+  <ContactSection
+    heading="h2"
+    description="Tell us what you need for your business. Share a few details and start a conversation with SK Visual Studio on WhatsApp."
   />
 </SiteLayout>

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const heading = 'Simple pricing for growing businesses';
-const booking = 'https://wa.me/message/7Y66ROVV2FLCC1';
+const whatsappNumber = '923144245331';
 const categoryNav = (page) => page.getByRole('navigation', { name: 'Package categories' });
 
 test('homepage and Services feature three Starter packages with direct, accessible links', async ({
@@ -108,10 +108,16 @@ test('all ten plans and their comparison are available with JavaScript disabled'
         `$${setup[index].toLocaleString('en-US')} + VAT`,
       );
       await expect(card.getByText('Cancel anytime', { exact: true })).toBeVisible();
-      await expect(card.getByRole('link', { name: /Get started on WhatsApp/ })).toHaveAttribute(
-        'href',
-        booking,
+      const enquiry = card.getByRole('link', { name: /Get started on WhatsApp/ });
+      const url = new URL(await enquiry.getAttribute('href'));
+      const categoryName = (await section.getByRole('heading', { level: 2 }).textContent()).trim();
+      const planName = (await card.getByRole('heading', { level: 3 }).textContent()).trim();
+      expect(url.origin).toBe('https://wa.me');
+      expect(url.pathname).toBe(`/${whatsappNumber}`);
+      expect(url.searchParams.get('text')).toBe(
+        `Hi SK Visual Studio! I'm interested in your ${categoryName} ${planName} package at $${prices[index]} per month + VAT, with a one-time setup fee of $${setup[index].toLocaleString('en-US')} + VAT. I'd like to discuss how this package could help my business.`,
       );
+      await expect(enquiry).toHaveAttribute('target', '_blank');
       await expect(card.getByRole('link', { name: /Compare/ })).toHaveAttribute(
         'href',
         `#${id}-comparison`,
@@ -135,6 +141,11 @@ test('all ten plans and their comparison are available with JavaScript disabled'
       await expect(row.getByRole('cell').first().locator('.sr-only')).toHaveText('Not included');
     }
   }
+  const generic = new URL(
+    await page.getByRole('link', { name: 'Book a meeting on WhatsApp' }).getAttribute('href'),
+  );
+  expect(generic.pathname).toBe(`/${whatsappNumber}`);
+  expect(generic.searchParams.get('text')).toContain('help choosing a package');
   await page.close();
 });
 
