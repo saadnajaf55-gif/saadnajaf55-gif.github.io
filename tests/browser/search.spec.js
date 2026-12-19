@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { load } from 'cheerio';
 import { services } from '../../src/data/services.js';
+import { locations } from '../../src/data/location';
 
 test.use({ javaScriptEnabled: false });
 
@@ -72,34 +73,77 @@ test('search engines can read indexing decisions and public answers without Java
       expect(llms).toContain(href);
     }
   }
-  expect(urls).not.toContain(`${origin}/services/seo-ai-search/chicago/`);
-  for (const url of urls) {
-    expect(new URL(url).origin).toBe(origin);
-    await page.goto(new URL(url).pathname + '?ref=test');
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', url);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
+  const sitemapURLs = new Set(urls);
+  expect(sitemapURLs.has(`${origin}/404.html`)).toBe(false);
+  expect(llms).not.toContain(`${origin}/404.html`);
+  for (const market of locations) {
+    for (const area of [market, ...market.cities, ...(market.regions ?? [])]) {
+      for (const { id } of services) {
+        const href = `${origin}/services/${id}/${area.slug}/`;
+        expect(sitemapURLs.has(href), href).toBe(true);
+        expect(llms).toContain(href);
+      }
+    }
+  }
+  expect(sitemapURLs.size).toBe(urls.length);
+
+  // Check the initial response of every published route, including newly generated pages.
+  // Batching HTTP requests avoids opening over a thousand full browser documents in sequence.
+  for (let offset = 0; offset < urls.length; offset += 12) {
+    await Promise.all(
+      urls.slice(offset, offset + 12).map(async (url) => {
+        const location = new URL(url);
+        expect(location.origin).toBe(origin);
+        const response = await request.get(location.pathname + '?ref=test');
+        try {
+          expect(response.ok(), location.pathname).toBe(true);
+          const document = load(await response.text(), { scriptingEnabled: false });
+          expect(document('head link[rel="canonical"]').attr('href'), location.pathname).toBe(url);
+          expect(document('head meta[name="robots"]').attr('content')).toBe('index, follow');
+          expect(document('main h1').length).toBe(1);
+          expect(document('main p[data-answer]').text().trim()).toBeTruthy();
+          expect(document('body > main + footer').length).toBe(1);
+          expect(document('body > footer nav[aria-label="Our services"] a').length).toBe(
+            services.length,
+          );
+          if (
+            services.some(({ id }) => location.pathname.split('/')[2] === id) &&
+            location.pathname.startsWith('/services/')
+          ) {
+            const graph = JSON.parse(document('script[type="application/ld+json"]').text())[
+              '@graph'
+            ];
+            expect(graph.find((node) => node['@type'] === 'Service')).toMatchObject({
+              url,
+              provider: { '@id': `${origin}/#organization` },
+            });
+            expect(graph.find((node) => node['@type'] === 'BreadcrumbList')).toBeDefined();
+          }
+        } finally {
+          await response.dispose();
+        }
+      }),
+    );
+  }
+
+  // Retain rendered no-script checks for each primary page type and the missing route.
+  for (const path of [
+    '/',
+    '/services/',
+    '/services/perth/',
+    '/services/branding-design/',
+    '/services/branding-design/perth/',
+    '/services/seo-ai-search/california/',
+    '/services/paid-advertising/usa/',
+    '/packages/',
+    '/blog/',
+    '/blog/choose-brand-colours/',
+    '/contact/',
+  ]) {
+    await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('main p[data-answer]')).toBeVisible();
-    if (
-      url.includes('/services/') &&
-      [
-        'branding-design',
-        'social-media-video',
-        'websites-online-shops',
-        'paid-advertising',
-        'local-marketing',
-        'seo-ai-search',
-      ].includes(new URL(url).pathname.split('/')[2])
-    ) {
-      const graph = JSON.parse(
-        await page.locator('script[type="application/ld+json"]').textContent(),
-      )['@graph'];
-      expect(graph.find((node) => node['@type'] === 'Service')).toMatchObject({
-        url,
-        provider: { '@id': `${origin}/#organization` },
-      });
-      expect(graph.find((node) => node['@type'] === 'BreadcrumbList')).toBeDefined();
-    }
+    await expect(page.getByRole('contentinfo')).toHaveCount(1);
   }
 });
 

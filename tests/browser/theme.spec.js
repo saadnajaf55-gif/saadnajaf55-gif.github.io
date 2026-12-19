@@ -62,7 +62,10 @@ test('works with the keyboard when storage is blocked', async ({ page, browserNa
   // macOS WebKit uses Option-Tab to include buttons in keyboard navigation.
   const useOption = browserName === 'webkit' && process.platform === 'darwin';
   const tab = useOption ? 'Alt+Tab' : 'Tab';
-  await page.getByRole('link', { name: 'Contact' }).focus();
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('link', { name: 'Contact', exact: true })
+    .focus();
   await page.keyboard.press(tab);
   await expect(themeButton(page)).toBeFocused();
   await page.keyboard.press('Enter');

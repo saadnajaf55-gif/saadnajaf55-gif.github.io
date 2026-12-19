@@ -4,6 +4,8 @@ import { serviceDetails } from '../../src/data/service-details.js';
 import { serviceLocationEntries, marketAvailability } from '../../src/data/service-locations.js';
 import { publishedLocationPages, servicePackages } from '../../src/lib/service-pages.js';
 import { serviceHref, serviceLocationHref } from '../../src/data/navigation.js';
+import { locations } from '../../src/data/location';
+import { serviceLocations } from '../../src/lib/service-markets';
 
 describe('service publication', () => {
   it('has details and applicable package prices for every service', () => {
@@ -54,5 +56,32 @@ describe('service publication', () => {
       /content/i,
     );
     expect(() => publishedLocationPages([{ ...sample, market: 'unknown' }])).toThrow(/market/i);
+  });
+
+  it('covers every service in every supported country, city and region with unique local content', () => {
+    const expected = locations.flatMap((market) =>
+      [market, ...market.cities, ...(market.regions ?? [])].flatMap((area) =>
+        services.map(({ id }) => serviceLocationHref(id, area.slug)),
+      ),
+    );
+    expect(
+      serviceLocations
+        .map(({ entry }) => serviceLocationHref(entry.service, entry.location))
+        .sort(),
+    ).toEqual(expected.sort());
+    const perth = serviceLocations.find(
+      ({ entry }) => entry.service === 'branding-design' && entry.location === 'perth',
+    );
+    expect(perth?.entry.context).toContain('call-out fee');
+    expect(perth?.entry.headline).toContain('Perth');
+    const distinct = new Set(serviceLocations.map(({ entry }) => entry.context));
+    expect(distinct.size).toBe(expected.length);
+    for (const approved of publishedLocationPages()) {
+      expect(
+        serviceLocations.find(
+          ({ entry }) => entry.service === approved.service && entry.location === approved.location,
+        )?.entry,
+      ).toEqual(approved);
+    }
   });
 });

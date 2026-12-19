@@ -27,7 +27,13 @@ const description = local?.entry.description ?? detail.intro;
 const title = local?.entry.title ?? `${service.name} Services | SK Visual Studio`;
 const markets = marketsForService(service.id);
 const locations = serviceLocations.filter(
-  ({ entry }) => entry.service === service.id && entry.location !== local?.entry.location,
+  (page) =>
+    page.entry.service === service.id &&
+    (!local
+      ? page.type === 'Country'
+      : local.type === 'Country'
+        ? page.market.slug === local.market.slug && page.type !== 'Country'
+        : page.market.slug === local.market.slug && page.type === 'Country'),
 );
 const areas = local
   ? [
@@ -115,6 +121,8 @@ const faqs = local?.entry.faqs ?? detail.faqs;
         }
         <a
           href={consultation}
+          data-booking-trigger
+          data-booking-context={`${service.name}${local ? ` in ${local.area.name}` : ''}`}
           target="_blank"
           rel="noopener noreferrer"
           aria-describedby="service-whatsapp-note"
@@ -173,12 +181,23 @@ const faqs = local?.entry.faqs ?? detail.faqs;
               <li class="rounded-xl bg-paper p-5 leading-relaxed dark:bg-white/5">{example}</li>
             ))}
           </ul>
-          <p class="mt-4 text-sm">
-            Local reference{' '}
-            <a href={local.entry.source.href} class="font-bold underline underline-offset-4">
-              {local.entry.source.label}
-            </a>
-          </p>
+          {local.entry.source ? (
+            <p class="mt-4 text-sm">
+              Local reference{' '}
+              <a href={local.entry.source.href} class="font-bold underline underline-offset-4">
+                {local.entry.source.label}
+              </a>
+            </p>
+          ) : (
+            <p class="mt-4 text-sm">
+              <a
+                href={locationHref(local.area.slug)}
+                class="font-bold underline underline-offset-4"
+              >
+                More marketing guidance for {local.area.name}
+              </a>
+            </p>
+          )}
         </section>
       )
     }
@@ -325,6 +344,8 @@ const faqs = local?.entry.faqs ?? detail.faqs;
       </p>
       <a
         href={consultation}
+        data-booking-trigger
+        data-booking-context={`${service.name}${local ? ` in ${local.area.name}` : ''}`}
         target="_blank"
         rel="noopener noreferrer"
         aria-describedby="service-whatsapp-note"

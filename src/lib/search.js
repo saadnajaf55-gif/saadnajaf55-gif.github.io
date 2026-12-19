@@ -1,4 +1,6 @@
-export const siteName = 'SK Visual Studio';
+import { siteName } from '../data/brand.js';
+
+export { siteName };
 
 export function siteOrigin(value = 'https://saadnajaf55-gif.github.io') {
   const url = new URL(value);
@@ -14,7 +16,7 @@ export function siteOrigin(value = 'https://saadnajaf55-gif.github.io') {
  * @typedef {{headline: string, summary: string, author: string, category: string, tags: string[], published: string, updated?: string, image?: {src: string, alt: string}}} ArticleSEO
  * @typedef {{name:string,summary:string,areas:{name:string,type:string,country?:string}[],crumbs:{name:string,href:string}[]}} ServiceSEO
  * @typedef {{title: string, indexable: true, description: string, article?: ArticleSEO, service?: ServiceSEO} |
- *           {title: string, indexable: false}} SearchPage
+ *           {title: string, indexable: false, canonicalPath?: string}} SearchPage
  */
 
 /**
@@ -27,7 +29,10 @@ export function metadata(site, pathname, page) {
     throw new Error(`${pathname} requires an explicit indexable flag`);
   const title = page.title?.trim();
   if (!title) throw new Error(`${pathname} needs a title`);
-  const canonical = new URL(pathname, site).href;
+  const canonical = new URL(
+    !page.indexable && page.canonicalPath ? page.canonicalPath : pathname,
+    site,
+  ).href;
   if (!canonical.startsWith(site + '/')) throw new Error('Canonical URL must be on this site');
 
   if (!page.indexable) {

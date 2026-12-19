@@ -24,6 +24,8 @@ const service = services.find(({ name }) => name === category);
   <div class="mt-5 flex flex-wrap items-center gap-4">
     <a
       href={bookingHref}
+      data-booking-trigger
+      data-booking-context={category}
       target="_blank"
       rel="noopener noreferrer"
       aria-describedby="blog-cta-new-tab"

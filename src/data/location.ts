@@ -1,5 +1,5 @@
 import { servicesHref } from './navigation.js';
-import { usStates } from './us-states';
+import { usStates } from './us-states.ts';
 
 export interface LocalArea {
   name: string;

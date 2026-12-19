@@ -3,6 +3,7 @@ import '@fontsource/source-serif-4/latin-600.css';
 import '@fontsource/manrope/latin-400.css';
 import CampaignPreview from './CampaignPreview.astro';
 import { bookingHref } from '../data/booking.js';
+import { brandTagline } from '../data/brand.js';
 import { packagesHref } from '../data/navigation.js';
 import { money, startingPrice } from '../data/packages.js';
 
@@ -11,7 +12,7 @@ const { answer } = Astro.props;
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="intro">
-    <h1 id="hero-title">Your partner in business growth</h1>
+    <h1 id="hero-title">{brandTagline}</h1>
     <p class="answer" data-answer>{answer}</p>
     <p class="price">Packages from <strong>{money(startingPrice.monthly)}/month + VAT</strong></p>
     <p class="setup-price">One-time setup fee from {money(startingPrice.setup)} + VAT.</p>
@@ -19,6 +20,7 @@ const { answer } = Astro.props;
       <a
         class="primary bg-midnight text-white dark:bg-white dark:text-midnight"
         href={bookingHref}
+        data-booking-trigger
         target="_blank"
         rel="noopener"
         aria-describedby="hero-booking-target"
