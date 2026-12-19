@@ -12,7 +12,8 @@ export function siteOrigin(value = 'https://saadnajaf55-gif.github.io') {
 
 /**
  * @typedef {{headline: string, summary: string, author: string, category: string, tags: string[], published: string, updated?: string, image?: {src: string, alt: string}}} ArticleSEO
- * @typedef {{title: string, indexable: true, description: string, article?: ArticleSEO} |
+ * @typedef {{name:string,summary:string,areas:{name:string,type:string,country?:string}[],crumbs:{name:string,href:string}[]}} ServiceSEO
+ * @typedef {{title: string, indexable: true, description: string, article?: ArticleSEO, service?: ServiceSEO} |
  *           {title: string, indexable: false}} SearchPage
  */
 
@@ -38,7 +39,9 @@ export function metadata(site, pathname, page) {
   const publisher = { '@id': site + '/#organization' };
   const website = { '@id': site + '/#website' };
   const article = page.article;
+  const service = page.service;
   const articleId = { '@id': canonical + '#article' };
+  const serviceId = { '@id': canonical + '#service' };
   const breadcrumbsId = { '@id': canonical + '#breadcrumbs' };
   const image = article?.image && new URL(article.image.src, site).href;
   const author =
@@ -64,6 +67,7 @@ export function metadata(site, pathname, page) {
         inLanguage: 'en',
         isPartOf: website,
         ...(article && { mainEntity: articleId, breadcrumb: breadcrumbsId }),
+        ...(service && { mainEntity: serviceId, breadcrumb: breadcrumbsId }),
       },
       ...(article
         ? [
@@ -92,6 +96,34 @@ export function metadata(site, pathname, page) {
                 { '@type': 'ListItem', position: 2, name: 'Blog', item: site + '/blog/' },
                 { '@type': 'ListItem', position: 3, name: article.headline, item: canonical },
               ],
+            },
+          ]
+        : []),
+      ...(service
+        ? [
+            {
+              '@type': 'Service',
+              ...serviceId,
+              name: service.name,
+              serviceType: service.name,
+              description: service.summary,
+              url: canonical,
+              provider: publisher,
+              areaServed: service.areas.map(({ name, type, country }) => ({
+                '@type': type,
+                name,
+                ...(country && { containedInPlace: { '@type': 'Country', name: country } }),
+              })),
+            },
+            {
+              '@type': 'BreadcrumbList',
+              ...breadcrumbsId,
+              itemListElement: service.crumbs.map(({ name, href }, index) => ({
+                '@type': 'ListItem',
+                position: index + 1,
+                name,
+                item: new URL(href, site).href,
+              })),
             },
           ]
         : []),

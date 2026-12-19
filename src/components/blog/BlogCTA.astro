@@ -1,6 +1,6 @@
 ---
 import { bookingHref } from '../../data/booking.js';
-import { servicesHref } from '../../data/navigation.js';
+import { serviceHref, servicesHref } from '../../data/navigation.js';
 import { services } from '../../data/services.js';
 import WhatsAppIcon from '../WhatsAppIcon.astro';
 interface Props {
@@ -32,7 +32,7 @@ const service = services.find(({ name }) => name === category);
     >
     <span id="blog-cta-new-tab" class="sr-only">Opens WhatsApp in a new tab.</span>
     <a
-      href={service ? `${servicesHref}#${service.id}` : servicesHref}
+      href={service ? serviceHref(service.id) : servicesHref}
       class="inline-flex min-h-12 items-center font-bold underline underline-offset-4"
       >{service ? `Explore ${service.name}` : 'Explore our services'}</a
     >

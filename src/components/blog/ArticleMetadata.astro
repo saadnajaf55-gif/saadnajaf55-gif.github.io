@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { formatPostDate } from '../../lib/blog-posts.js';
-import { servicesHref } from '../../data/navigation.js';
+import { serviceHref } from '../../data/navigation.js';
 import { services } from '../../data/services.js';
 
 interface Props {
@@ -19,7 +19,7 @@ const service = services.find(({ name }) => name === data.category)!;
     ) : (
       <a
         data-article-category
-        href={`${servicesHref}#${service.id}`}
+        href={serviceHref(service.id)}
         class="font-bold underline underline-offset-4"
       >
         {data.category}

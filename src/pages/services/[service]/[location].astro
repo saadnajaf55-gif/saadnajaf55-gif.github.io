@@ -1,0 +1,19 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { serviceLocations, type ServiceLocationPage } from '../../../lib/service-markets';
+import { services } from '../../../data/services.js';
+import ServiceLayout from '../../../layouts/ServiceLayout.astro';
+
+interface Props {
+  local: ServiceLocationPage;
+  service: (typeof services)[number];
+}
+export const getStaticPaths = (() =>
+  serviceLocations.map((local) => ({
+    params: { service: local.entry.service, location: local.entry.location },
+    props: { local, service: services.find(({ id }) => id === local.entry.service)! },
+  }))) satisfies GetStaticPaths;
+const { local, service } = Astro.props;
+---
+
+<ServiceLayout {service} {local} />

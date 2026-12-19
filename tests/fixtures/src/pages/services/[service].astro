@@ -1,0 +1,12 @@
+---
+import { services } from '../../../../../src/data/services.js';
+import SiteLayout from '../../../../../src/layouts/SiteLayout.astro';
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { service: service.id }, props: { service } }));
+}
+const { service } = Astro.props;
+---
+
+<SiteLayout page={{ title: service.name, indexable: false }}
+  ><h1>{service.name}</h1><p>{service.description}</p></SiteLayout
+>

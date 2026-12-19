@@ -39,7 +39,7 @@ test('mobile menu supports keyboard dismissal, outside click and resize', async 
   await page.goto('/');
   await menu(page).press('Enter');
   await expect(nav(page)).toBeVisible();
-  await nav(page).getByText('Services').focus();
+  await nav(page).getByRole('link', { name: 'Services', exact: true }).focus();
   await page.keyboard.press('Escape');
   await expect(menu(page)).toBeFocused();
   await expect(menu(page)).toHaveAttribute('aria-expanded', 'false');
@@ -70,7 +70,7 @@ test('every menu link opens its section and the symbol returns home', async ({ p
     ['Blog', 'Blog'],
     ['Contact', 'Contact SK Visual Studio'],
   ]) {
-    await nav(page).getByText(label).click();
+    await nav(page).getByRole('link', { name: label, exact: true }).click();
     await expect(page).toHaveURL('/' + label.toLowerCase() + '/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
     await expect(nav(page).locator('[aria-current="page"]')).toHaveText(label);

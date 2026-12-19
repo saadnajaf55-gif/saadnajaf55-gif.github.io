@@ -2,29 +2,43 @@
 import type { GetStaticPaths } from 'astro';
 import MarketServices from '../../components/MarketServices.astro';
 import { defaultMarket, locations, type LocalArea, type Market } from '../../data/location';
+import { services } from '../../data/services.js';
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
 
-interface Props {
-  market: Market;
-  area?: LocalArea;
-}
+type Props =
+  | { kind: 'market'; market: Market; area?: LocalArea }
+  | { kind: 'service'; service: (typeof services)[number] };
 
 export const getStaticPaths = (() => {
   const countries = locations
     .filter(({ slug }) => slug !== defaultMarket.slug)
     .map((market) => ({
       params: { location: market.slug },
-      props: { market },
+      props: { kind: 'market' as const, market },
     }));
   const areas = locations.flatMap((market) =>
     [...market.cities, ...(market.regions ?? [])].map((area) => ({
       params: { location: area.slug },
-      props: { market, area },
+      props: { kind: 'market' as const, market, area },
     })),
   );
-  return [...countries, ...areas];
+  const servicePaths = services.map((service) => ({
+    params: { location: service.id },
+    props: { kind: 'service' as const, service },
+  }));
+  const paths = [...countries, ...areas, ...servicePaths];
+  if (new Set(paths.map(({ params }) => params.location)).size !== paths.length)
+    throw new Error('Service and market slugs must be unique');
+  return paths;
 }) satisfies GetStaticPaths;
 
-const { market, area } = Astro.props;
+const page = Astro.props;
 ---
 
-<MarketServices market={market} area={area} />
+{
+  page.kind === 'service' ? (
+    <ServiceLayout service={page.service} />
+  ) : (
+    <MarketServices market={page.market} area={page.area} />
+  )
+}

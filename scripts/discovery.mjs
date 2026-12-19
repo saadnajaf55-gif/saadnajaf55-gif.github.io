@@ -4,6 +4,9 @@ import { load } from 'cheerio';
 import { metadata, siteName } from '../src/lib/search.js';
 import { formatPostDate } from '../src/lib/blog-posts.js';
 import { services } from '../src/data/services.js';
+import { marketAvailability, serviceLocationEntries } from '../src/data/service-locations.js';
+import { publishedLocationPages } from '../src/lib/service-pages.js';
+import { serviceHref, serviceLocationHref } from '../src/data/navigation.js';
 
 const clean = (text) => text.replace(/\s+/g, ' ').trim();
 
@@ -49,6 +52,71 @@ export function auditPage(site, pathname, html) {
     check(one('main a[href="/rss.xml"]').text().trim(), 'Blog index needs a visible RSS link');
 
   let article;
+  let service;
+  const servicePath = /^\/services\/([^/]+)(?:\/([^/]+))?\/$/.exec(pathname);
+  const serviceDefinition = servicePath && services.find(({ id }) => id === servicePath[1]);
+  if (serviceDefinition && indexable) {
+    const name = clean(one('main [data-service-name]').text());
+    check(name === serviceDefinition.name, 'Service name must match the route');
+    const summary = clean(one('main p[data-answer]').text());
+    const areas = $('main [data-service-area]')
+      .map((_, node) => ({ name: clean($(node).text()), type: $(node).attr('data-service-area') }))
+      .get();
+    const local =
+      servicePath[2] &&
+      publishedLocationPages(serviceLocationEntries).find(
+        (entry) => serviceLocationHref(entry.service, entry.location) === pathname,
+      );
+    if (servicePath[2]) {
+      check(local, 'Location-specific service page must have approved local content');
+      check(
+        areas.length === 1 && ['City', 'Country', 'AdministrativeArea'].includes(areas[0].type),
+        'Service location needs one accurate visible area',
+      );
+      if (areas[0].type !== 'Country')
+        areas[0].country = clean(one('[data-service-country]').text());
+      check(
+        (areas[0].country ?? areas[0].name).toLowerCase() === local.market,
+        'Service country must match the approved market',
+      );
+      check(
+        summary === local.description &&
+          clean(one('main h1').text()) === local.headline &&
+          title === local.title &&
+          description === local.description,
+        'Local service metadata must match approved copy',
+      );
+    } else {
+      const expected = Object.entries(marketAvailability)
+        .filter(([, ids]) => ids.includes(serviceDefinition.id))
+        .map(([id]) => (id === 'usa' ? '/services/' : `/services/${id}/`));
+      const hrefs = $('main [data-service-area]')
+        .map((_, el) => $(el).attr('href'))
+        .get();
+      check(
+        areas.length === expected.length &&
+          areas.every(({ type }) => type === 'Country') &&
+          expected.every((href) => hrefs.includes(href)),
+        'Service areas must match marketed countries',
+      );
+    }
+    const crumbs = $('nav[aria-label="Breadcrumb"] li')
+      .map((_, node) => ({
+        name: clean($(node).text()),
+        href: $(node).find('a').attr('href') ?? pathname,
+      }))
+      .get();
+    check(
+      crumbs.length === (local ? 4 : 3) &&
+        crumbs[0]?.href === '/' &&
+        crumbs[1]?.href === '/services/' &&
+        crumbs[2]?.href === serviceHref(serviceDefinition.id) &&
+        crumbs[2]?.name === serviceDefinition.name &&
+        (!local || (crumbs[3]?.href === pathname && crumbs[3]?.name === areas[0].name)),
+      'Service breadcrumb does not match the route',
+    );
+    service = { name, summary, areas, crumbs };
+  }
   if (isArticle) {
     const headline = clean(one('main article h1').text());
     const summary = clean(one('main article p[data-answer]').text());
@@ -114,7 +182,7 @@ export function auditPage(site, pathname, html) {
       ...(image && { image: { src: image.attr('src'), alt: image.attr('alt') } }),
     };
   }
-  const expected = metadata(site, pathname, { title, description, indexable, article });
+  const expected = metadata(site, pathname, { title, description, indexable, article, service });
   check(
     one('head link[rel="canonical"]').attr('href') === expected.canonical,
     'Incorrect canonical',
@@ -153,6 +221,9 @@ export function auditPage(site, pathname, html) {
     heading,
     answer,
     links,
+    ...($('main[data-market-overview],main [data-market-overview]').length && {
+      marketOverview: true,
+    }),
     ...(article && { published: article.published }),
   };
 }
@@ -182,6 +253,20 @@ export function discoveryFiles(site, results) {
   const pages = results.filter((page) => page.indexable);
   const robots = 'User-agent: *\nAllow: /\n';
   if (!pages.length) return { 'robots.txt': robots };
+
+  if (results.some(({ pathname, marketOverview }) => pathname === '/services/' && marketOverview)) {
+    const required = [
+      ...services.map(({ id }) => serviceHref(id)),
+      ...publishedLocationPages().map(({ service, location }) =>
+        serviceLocationHref(service, location),
+      ),
+    ];
+    for (const path of required)
+      assert(
+        pages.some(({ pathname }) => pathname === path),
+        `Missing public service page ${path}`,
+      );
+  }
 
   for (const field of ['title', 'description', 'canonical']) {
     const seen = new Set();

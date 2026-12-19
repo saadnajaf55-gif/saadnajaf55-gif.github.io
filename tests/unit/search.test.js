@@ -122,3 +122,21 @@ it('rejects a broken internal route', () => {
   const html = documentFor('/').replace('</main>', '<a href="/missing/">Work</a></main>');
   expect(() => discoveryFiles(site, [auditPage(site, '/', html)])).toThrow(/missing/);
 });
+
+it('rejects a service overview that is missing approved service routes', () => {
+  const home = auditPage(
+    site,
+    '/',
+    documentFor('/').replace('</main>', '<a href="/services/">Services</a></main>'),
+  );
+  const overview = auditPage(
+    site,
+    '/services/',
+    documentFor('/services/', {
+      ...page,
+      title: 'Our services',
+      description: 'Explore services for small businesses.',
+    }).replace('<main>', '<main data-market-overview>'),
+  );
+  expect(() => discoveryFiles(site, [home, overview])).toThrow(/missing public service/i);
+});

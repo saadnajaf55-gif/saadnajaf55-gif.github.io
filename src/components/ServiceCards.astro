@@ -1,6 +1,6 @@
 ---
 import '@fontsource/manrope/latin-400.css';
-import { servicesHref } from '../data/navigation.js';
+import { serviceHref } from '../data/navigation.js';
 
 interface Props {
   services: ReadonlyArray<{ id: string; name: string; description: string; expandedName?: string }>;
@@ -27,16 +27,19 @@ const { services, heading: Heading, equalHeight, linkToServices } = Astro.props;
           { 'linked-card relative': linkToServices },
         ]}
       >
-        <Heading
-          id={linkToServices ? undefined : id}
-          class="scroll-mt-8 text-xl leading-tight font-bold text-balance"
-        >
+        <Heading id={id} class="scroll-mt-8 text-xl leading-tight font-bold text-balance">
           {linkToServices ? (
             <a
-              href={`${servicesHref}#${id}`}
+              href={serviceHref(id)}
               class="after:absolute after:inset-0 after:rounded-2xl underline decoration-current/40 underline-offset-4 hover:decoration-current focus-visible:decoration-current"
             >
-              {name}
+              {expandedName ? (
+                <abbr title={expandedName} class="no-underline">
+                  {name}
+                </abbr>
+              ) : (
+                name
+              )}
             </a>
           ) : expandedName ? (
             <abbr title={expandedName} class="no-underline">
