@@ -124,8 +124,8 @@
   "articles": [
     {
       "order": 1,
-      "status": "drafted",
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed.",
+      "status": "published",
+      "statusNote": "Published with a backdated pubDate of 2026-12-18. Committed and pushed on 2026-12-19.",
       "plannedPublishDate": "2026-12-18",
       "publishedDate": "2026-12-18",
       "file": "src/content/blog/google-business-profile-setup-guide.md",
@@ -190,7 +190,7 @@
     },
     {
       "order": 2,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-12-17",
       "publishedDate": "2026-12-17",
       "file": "src/content/blog/reel-ideas-for-small-businesses.md",
@@ -252,11 +252,11 @@
           "alt": "A smartphone mounted on a stand between two ring lights, ready to record."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-12-17. Committed and pushed on 2026-12-19."
     },
     {
       "order": 3,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-12-16",
       "publishedDate": "2026-12-16",
       "file": "src/content/blog/small-business-website-cost.md",
@@ -316,11 +316,11 @@
           "alt": "A hand-drawn website wireframe sketched on paper, showing page layouts before design begins."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-12-16. Committed and pushed on 2026-12-19."
     },
     {
       "order": 4,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-12-15",
       "publishedDate": "2026-12-15",
       "file": "src/content/blog/get-business-in-ai-search-answers.md",
@@ -379,11 +379,11 @@
           "alt": "Example of vague service copy for a made-up dental clinic rewritten as a direct answer that names the business, the service, the area, a price guide and how to book."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-12-15. Committed and pushed on 2026-12-19."
     },
     {
       "order": 5,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-12-14",
       "publishedDate": "2026-12-14",
       "file": "src/content/blog/facebook-ads-budget-small-business.md",
@@ -445,11 +445,11 @@
           "alt": "A person works out figures on a calculator beside a laptop."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-12-14. Committed and pushed on 2026-12-19."
     },
     {
       "order": 6,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-12-11",
       "publishedDate": "2026-12-11",
       "file": "src/content/blog/simple-brand-style-guide.md",
@@ -509,11 +509,11 @@
           "alt": "A spread of paint colour swatches in muted shades."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-12-11. Committed and pushed on 2026-12-19."
     },
     {
       "order": 7,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-12-10",
       "publishedDate": "2026-12-10",
       "file": "src/content/blog/get-more-google-reviews.md",
@@ -576,11 +576,11 @@
           "alt": "A customer holds a phone at a café counter."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-12-10. Committed and pushed on 2026-12-19."
     },
     {
       "order": 8,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-12-09",
       "publishedDate": "2026-12-09",
       "file": "src/content/blog/small-business-website-essentials.md",
@@ -643,11 +643,11 @@
           "alt": "A man browses a website on his smartphone at home."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-12-09. Committed and pushed on 2026-12-19."
     },
     {
       "order": 9,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-12-08",
       "publishedDate": "2026-12-08",
       "file": "src/content/blog/rank-in-google-maps-near-me.md",
@@ -709,11 +709,11 @@
           "alt": "A hand holds a smartphone showing a map with nearby places."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-12-08. Committed and pushed on 2026-12-19."
     },
     {
       "order": 10,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-12-07",
       "publishedDate": "2026-12-07",
       "file": "src/content/blog/how-often-to-post-on-social-media.md",
@@ -773,11 +773,11 @@
           "alt": "A hand with a marker plans tasks on a notepad beside printed calendar pages."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-12-07. Committed and pushed on 2026-12-19."
     },
     {
       "order": 11,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-12-04",
       "publishedDate": "2026-12-04",
       "file": "src/content/blog/google-ads-vs-meta-ads-local-business.md",
@@ -840,11 +840,11 @@
           "alt": "A laptop showing an analytics dashboard with charts and graphs."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-12-04. Committed and pushed on 2026-12-19."
     },
     {
       "order": 12,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-12-03",
       "publishedDate": "2026-12-03",
       "file": "src/content/blog/good-logo-for-small-business.md",
@@ -904,11 +904,11 @@
           "alt": "A hand sketches a detailed ornamental design in a notebook."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-12-03. Committed and pushed on 2026-12-19."
     },
     {
       "order": 13,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-12-02",
       "publishedDate": "2026-12-02",
       "file": "src/content/blog/whatsapp-business-for-bookings.md",
@@ -971,11 +971,11 @@
           "alt": "A customer and a salesperson talk at a smartphone counter in a shop in Islamabad."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-12-02. Committed and pushed on 2026-12-19."
     },
     {
       "order": 14,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-12-01",
       "publishedDate": "2026-12-01",
       "file": "src/content/blog/website-vs-instagram-page.md",
@@ -1035,11 +1035,11 @@
           "alt": "A business owner works on her laptop surrounded by packed orders."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-12-01. Committed and pushed on 2026-12-19."
     },
     {
       "order": 15,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-11-27",
       "publishedDate": "2026-11-27",
       "file": "src/content/blog/write-service-page-that-gets-enquiries.md",
@@ -1102,11 +1102,11 @@
           "alt": "Two café staff talk at the counter with a tablet and a smartphone."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-11-27. Committed and pushed on 2026-12-19."
     },
     {
       "order": 16,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-11-25",
       "publishedDate": "2026-11-25",
       "file": "src/content/blog/local-marketing-ideas-small-budget.md",
@@ -1170,11 +1170,11 @@
           "alt": "A neon open sign glows in a restaurant window at night."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-11-25. Committed and pushed on 2026-12-19."
     },
     {
       "order": 17,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-11-24",
       "publishedDate": "2026-11-24",
       "file": "src/content/blog/local-seo-checklist.md",
@@ -1238,11 +1238,11 @@
           "alt": "A hand places a red pin on a paper map."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-11-24. Committed and pushed on 2026-12-19."
     },
     {
       "order": 18,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-11-23",
       "publishedDate": "2026-11-23",
       "file": "src/content/blog/choose-domain-name.md",
@@ -1306,11 +1306,11 @@
           "alt": "Hands type on a laptop showing a blog editor."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-11-23. Committed and pushed on 2026-12-19."
     },
     {
       "order": 19,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-11-20",
       "publishedDate": "2026-11-20",
       "file": "src/content/blog/instagram-captions-that-get-enquiries.md",
@@ -1372,11 +1372,11 @@
           "alt": "A woman writes notes in a notebook while holding her phone."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-11-20. Committed and pushed on 2026-12-19."
     },
     {
       "order": 20,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-11-19",
       "publishedDate": "2026-11-19",
       "file": "src/content/blog/click-to-whatsapp-ads.md",
@@ -1439,11 +1439,11 @@
           "alt": "Hands hold a smartphone open on a chat app beside a coffee cup."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-11-19. Committed and pushed on 2026-12-19."
     },
     {
       "order": 21,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-11-18",
       "publishedDate": "2026-11-18",
       "file": "src/content/blog/choose-brand-colours.md",
@@ -1506,11 +1506,11 @@
           "alt": "Fanned colour swatches beside rows of fabric samples."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-11-18. Committed and pushed on 2026-12-19."
     },
     {
       "order": 22,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-11-17",
       "publishedDate": "2026-11-17",
       "file": "src/content/blog/google-business-profile-posts.md",
@@ -1573,11 +1573,11 @@
           "alt": "A hand writes in a content planner beside a laptop."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-11-17. Committed and pushed on 2026-12-19."
     },
     {
       "order": 23,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-11-16",
       "publishedDate": "2026-11-16",
       "file": "src/content/blog/keyword-research-small-business.md",
@@ -1640,11 +1640,11 @@
           "alt": "A person writes notes in a notebook at a desk with a laptop."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-11-16. Committed and pushed on 2026-12-19."
     },
     {
       "order": 24,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-11-13",
       "publishedDate": "2026-11-13",
       "file": "src/content/blog/start-online-shop-pakistan.md",
@@ -1707,11 +1707,11 @@
           "alt": "Two women wrap products and pack them into boxes."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-11-13. Committed and pushed on 2026-12-19."
     },
     {
       "order": 25,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-11-12",
       "publishedDate": "2026-11-12",
       "file": "src/content/blog/tiktok-for-local-businesses.md",
@@ -1773,11 +1773,11 @@
           "alt": "A phone on a tripod with a ring light films a woman preparing food."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-11-12. Committed and pushed on 2026-12-19."
     },
     {
       "order": 26,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-11-10",
       "publishedDate": "2026-11-10",
       "file": "src/content/blog/boost-post-vs-ads-manager.md",
@@ -1840,11 +1840,11 @@
           "alt": "Two colleagues brainstorm with sticky notes on a whiteboard."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-11-10. Committed and pushed on 2026-12-19."
     },
     {
       "order": 27,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-11-06",
       "publishedDate": "2026-11-06",
       "file": "src/content/blog/choose-brand-fonts.md",
@@ -1907,11 +1907,11 @@
           "alt": "Wooden letters spell the word what on a dark background."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-11-06. Committed and pushed on 2026-12-19."
     },
     {
       "order": 28,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-11-05",
       "publishedDate": "2026-11-05",
       "file": "src/content/blog/ramadan-eid-marketing-ideas.md",
@@ -1973,11 +1973,11 @@
           "alt": "Dates, salad and a drink served for iftar."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-11-05. Committed and pushed on 2026-12-19."
     },
     {
       "order": 29,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-11-04",
       "publishedDate": "2026-11-04",
       "file": "src/content/blog/schema-markup-small-business.md",
@@ -2041,11 +2041,11 @@
           "alt": "A person types code on a laptop with a second laptop beside it."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-11-04. Committed and pushed on 2026-12-19."
     },
     {
       "order": 30,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-11-03",
       "publishedDate": "2026-11-03",
       "file": "src/content/blog/speed-up-small-business-website.md",
@@ -2108,11 +2108,11 @@
           "alt": "Hands hold a smartphone while a video loads."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-11-03. Committed and pushed on 2026-12-19."
     },
     {
       "order": 31,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-11-02",
       "publishedDate": "2026-11-02",
       "file": "src/content/blog/instagram-stories-for-business.md",
@@ -2175,11 +2175,11 @@
           "alt": "A hand holds a smartphone open at a social media sign-in screen."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-11-02. Committed and pushed on 2026-12-19."
     },
     {
       "order": 32,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-10-30",
       "publishedDate": "2026-10-30",
       "file": "src/content/blog/ad-copy-that-gets-clicks.md",
@@ -2241,11 +2241,11 @@
           "alt": "A tablet and a notebook of handwritten notes on a wooden desk."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-10-30. Committed and pushed on 2026-12-19."
     },
     {
       "order": 33,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-10-29",
       "publishedDate": "2026-10-29",
       "file": "src/content/blog/shop-sign-design-tips.md",
@@ -2308,11 +2308,11 @@
           "alt": "The front of a small boutique with a sign above the window and door."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-10-29. Committed and pushed on 2026-12-19."
     },
     {
       "order": 34,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-10-28",
       "publishedDate": "2026-10-28",
       "file": "src/content/blog/market-new-local-business.md",
@@ -2375,11 +2375,11 @@
           "alt": "An open sign hangs in the glass door of a shop."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-10-28. Committed and pushed on 2026-12-19."
     },
     {
       "order": 35,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-10-27",
       "publishedDate": "2026-10-27",
       "file": "src/content/blog/google-search-console-setup.md",
@@ -2443,11 +2443,11 @@
           "alt": "A person reviews charts on a laptop and printed reports at a desk."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-10-27. Committed and pushed on 2026-12-19."
     },
     {
       "order": 36,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-10-26",
       "publishedDate": "2026-10-26",
       "file": "src/content/blog/add-online-booking-to-website.md",
@@ -2509,11 +2509,11 @@
           "alt": "A receptionist checks a tablet at a reception desk."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-10-26. Committed and pushed on 2026-12-19."
     },
     {
       "order": 37,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-10-23",
       "publishedDate": "2026-10-23",
       "file": "src/content/blog/optimise-instagram-business-profile.md",
@@ -2576,11 +2576,11 @@
           "alt": "A man looks at a profile page on his phone at a café table."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-10-23. Committed and pushed on 2026-12-19."
     },
     {
       "order": 38,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-10-22",
       "publishedDate": "2026-10-22",
       "file": "src/content/blog/retargeting-ads-explained.md",
@@ -2642,11 +2642,11 @@
           "alt": "A woman in a floral dress browses an online shop on her laptop."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-10-22. Committed and pushed on 2026-12-19."
     },
     {
       "order": 39,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-10-21",
       "publishedDate": "2026-10-21",
       "file": "src/content/blog/packaging-design-small-business.md",
@@ -2708,11 +2708,11 @@
           "alt": "A blank paper tag with string on a dark background."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-10-21. Committed and pushed on 2026-12-19."
     },
     {
       "order": 40,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-10-20",
       "publishedDate": "2026-10-20",
       "file": "src/content/blog/referral-programme-small-business.md",
@@ -2774,11 +2774,11 @@
           "alt": "A smiling man in a blazer stands in a bright room."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-10-20. Committed and pushed on 2026-12-19."
     },
     {
       "order": 41,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-10-19",
       "publishedDate": "2026-10-19",
       "file": "src/content/blog/faq-page-that-answers-questions.md",
@@ -2842,11 +2842,11 @@
           "alt": "A customer support agent with a headset works at a laptop."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-10-19. Committed and pushed on 2026-12-19."
     },
     {
       "order": 42,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-10-16",
       "publishedDate": "2026-10-16",
       "file": "src/content/blog/website-maintenance-checklist.md",
@@ -2908,11 +2908,11 @@
           "alt": "A man in glasses works on a desktop computer."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-10-16. Committed and pushed on 2026-12-19."
     },
     {
       "order": 43,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-10-15",
       "publishedDate": "2026-10-15",
       "file": "src/content/blog/product-photos-with-phone.md",
@@ -2975,11 +2975,11 @@
           "alt": "A smartphone, smartwatch and earbuds arranged neatly on a white background."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-10-15. Committed and pushed on 2026-12-19."
     },
     {
       "order": 44,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-10-14",
       "publishedDate": "2026-10-14",
       "file": "src/content/blog/track-ad-conversions.md",
@@ -3042,11 +3042,11 @@
           "alt": "A woman in a blazer works on a laptop in an office with charts on the wall."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-10-14. Committed and pushed on 2026-12-19."
     },
     {
       "order": 45,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-10-13",
       "publishedDate": "2026-10-13",
       "file": "src/content/blog/rebrand-without-losing-customers.md",
@@ -3109,11 +3109,11 @@
           "alt": "A graphic designer draws on a tablet at a desk."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-10-13. Committed and pushed on 2026-12-19."
     },
     {
       "order": 46,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-10-09",
       "publishedDate": "2026-10-09",
       "file": "src/content/blog/qr-codes-for-small-business.md",
@@ -3176,11 +3176,11 @@
           "alt": "A person scans a QR code on a parcel with a smartphone."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-10-09. Committed and pushed on 2026-12-19."
     },
     {
       "order": 47,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-10-08",
       "publishedDate": "2026-10-08",
       "file": "src/content/blog/location-pages-without-duplicate-content.md",
@@ -3243,11 +3243,11 @@
           "alt": "An aerial view of a busy city crossroads."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-10-08. Committed and pushed on 2026-12-19."
     },
     {
       "order": 48,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-10-07",
       "publishedDate": "2026-10-07",
       "file": "src/content/blog/website-builder-vs-wordpress-vs-shopify.md",
@@ -3310,11 +3310,11 @@
           "alt": "A woman works on a laptop in an office while colleagues talk behind her."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-10-07. Committed and pushed on 2026-12-19."
     },
     {
       "order": 49,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-10-06",
       "publishedDate": "2026-10-06",
       "file": "src/content/blog/user-generated-content-small-business.md",
@@ -3377,11 +3377,11 @@
           "alt": "Two women laugh together beside shopping bags at home."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-10-06. Committed and pushed on 2026-12-19."
     },
     {
       "order": 50,
-      "status": "drafted",
+      "status": "published",
       "plannedPublishDate": "2026-10-05",
       "publishedDate": "2026-10-05",
       "file": "src/content/blog/google-ads-keywords-negative-keywords.md",
@@ -3445,7 +3445,7 @@
           "alt": "A person writes notes beside a laptop and sticky notes."
         }
       ],
-      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
+      "statusNote": "Published with a backdated pubDate of 2026-10-05. Committed and pushed on 2026-12-19."
     }
   ]
 }
