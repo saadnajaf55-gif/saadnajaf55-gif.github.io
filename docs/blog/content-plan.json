@@ -11,9 +11,9 @@
     "After publication, set status to published, fill publishedDate and file, and keep the slug stable.",
     "The site only builds articles whose pubDate is on or before the current UTC date. In Pakistan (UTC+5) an article dated today appears in builds from 05:00 local time.",
     "Articles 1-15 were dated backwards from 2026-12-18 on working days only, skipping weekends and Monday 30 November 2026 (St Andrew's Day, a Scottish bank holiday).",
-    "Articles 16-50 were planned on 2026-12-19. Their plannedPublishDate values are working days from 2026-12-21, skipping weekends, 25 and 28 December 2026, 1 January, 18 and 26 January, and 5 and 15 February 2027. Adjust dates when writing if needed.",
     "Photos 261662 and 276267 are Pixabay CC0 images hosted on Pexels. Photos showing Instagram or Google interfaces are for editorial context only and must not imply endorsement.",
-    "Internal links in the plan may point to articles that are not published yet. When writing, keep only links to articles already published, and add the rest once their target goes live."
+    "Internal links in the plan may point to articles that are not published yet. When writing, keep only links to articles already published, and add the rest once their target goes live.",
+    "Articles 16-50 are dated one per working day backwards from 2026-11-25 to 2026-10-05, skipping weekends and 2026-11-26 (Thanksgiving Day (US)), 2026-11-11 (Veterans Day (US) and Remembrance Day (Canada)), 2026-11-09 (Iqbal Day (Pakistan)), 2026-10-12 (Columbus Day (US) and Thanksgiving Day (Canada))."
   ],
   "licenses": {
     "pexels": {
@@ -1106,10 +1106,10 @@
     },
     {
       "order": 16,
-      "status": "unpublished",
-      "plannedPublishDate": "2026-12-21",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-11-25",
+      "publishedDate": "2026-11-25",
+      "file": "src/content/blog/local-marketing-ideas-small-budget.md",
       "title": "Local marketing ideas for a small business on a small budget",
       "seoTitle": "Local marketing ideas for a small budget",
       "slug": "local-marketing-ideas-small-budget",
@@ -1154,7 +1154,7 @@
           "license": "original",
           "brief": "Effort-versus-cost grid placing twelve local marketing ideas into four quadrants: quick and free, slow and free, quick and paid, slow and paid.",
           "plannedFile": "src/assets/blog/local-marketing-ideas-small-budget-graphic.webp",
-          "alt": "Grid of twelve local marketing ideas sorted by cost and effort."
+          "alt": "A grid of twelve local marketing ideas in four groups: quick and free, slow and free, quick and paid, and slow and paid."
         },
         {
           "role": "inline",
@@ -1169,14 +1169,15 @@
           "plannedFile": "src/assets/blog/local-marketing-ideas-small-budget-photo.webp",
           "alt": "A neon open sign glows in a restaurant window at night."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 17,
-      "status": "unpublished",
-      "plannedPublishDate": "2026-12-22",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-11-24",
+      "publishedDate": "2026-11-24",
+      "file": "src/content/blog/local-seo-checklist.md",
       "title": "Local SEO checklist for small businesses",
       "slug": "local-seo-checklist",
       "category": "SEO & AI Search",
@@ -1221,7 +1222,7 @@
           "license": "original",
           "brief": "Four-column checklist: Business Profile, website, listings and reviews, with five tick items each.",
           "plannedFile": "src/assets/blog/local-seo-checklist-graphic.webp",
-          "alt": "Local SEO checklist grouped into Business Profile, website, listings and reviews."
+          "alt": "A four-part local SEO checklist covering Business Profile, website, listings and reviews, with five items in each."
         },
         {
           "role": "inline",
@@ -1236,14 +1237,15 @@
           "plannedFile": "src/assets/blog/local-seo-checklist-photo.webp",
           "alt": "A hand places a red pin on a paper map."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 18,
-      "status": "unpublished",
-      "plannedPublishDate": "2026-12-23",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-11-23",
+      "publishedDate": "2026-11-23",
+      "file": "src/content/blog/choose-domain-name.md",
       "title": "How to choose a domain name for your business",
       "slug": "choose-domain-name",
       "category": "Websites & Online Shops",
@@ -1288,7 +1290,7 @@
           "license": "original",
           "brief": "Domain name checklist with good and poor examples for an illustrative café: short, easy to spell, no hyphens, right extension, registered to the owner.",
           "plannedFile": "src/assets/blog/choose-domain-name-graphic.webp",
-          "alt": "Checklist for choosing a domain name, with good and poor examples."
+          "alt": "A table comparing good and poor domain names for a made-up café called Chai Corner, covering length, spelling, hyphens, ending and ownership."
         },
         {
           "role": "inline",
@@ -1303,14 +1305,15 @@
           "plannedFile": "src/assets/blog/choose-domain-name-photo.webp",
           "alt": "Hands type on a laptop showing a blog editor."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 19,
-      "status": "unpublished",
-      "plannedPublishDate": "2026-12-24",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-11-20",
+      "publishedDate": "2026-11-20",
+      "file": "src/content/blog/instagram-captions-that-get-enquiries.md",
       "title": "How to write Instagram captions that get enquiries",
       "slug": "instagram-captions-that-get-enquiries",
       "category": "Social Media & Video",
@@ -1353,7 +1356,7 @@
           "license": "original",
           "brief": "Annotated caption for an illustrative café: hook, value, proof and call to action labelled in order.",
           "plannedFile": "src/assets/blog/instagram-captions-that-get-enquiries-graphic.webp",
-          "alt": "Example Instagram caption labelled hook, value, proof and call to action."
+          "alt": "A caption for a made-up café broken into four labelled parts: hook, value, proof and call to action."
         },
         {
           "role": "inline",
@@ -1368,14 +1371,15 @@
           "plannedFile": "src/assets/blog/instagram-captions-that-get-enquiries-photo.webp",
           "alt": "A woman writes notes in a notebook while holding her phone."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 20,
-      "status": "unpublished",
-      "plannedPublishDate": "2026-12-29",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-11-19",
+      "publishedDate": "2026-11-19",
+      "file": "src/content/blog/click-to-whatsapp-ads.md",
       "title": "How to run ads that start WhatsApp chats",
       "slug": "click-to-whatsapp-ads",
       "category": "Paid Advertising",
@@ -1419,7 +1423,7 @@
           "license": "original",
           "brief": "Ad-to-chat flow: ad with a Send message button, chat opens with a pre-filled message, greeting and quick reply, then booking confirmed. Do not reproduce WhatsApp’s logo or interface.",
           "plannedFile": "src/assets/blog/click-to-whatsapp-ads-graphic.webp",
-          "alt": "How an ad opens a WhatsApp chat that leads to a booking."
+          "alt": "A four-step flow for a made-up salon: the ad with a Send message button, the chat opening with a pre-filled message, an automatic greeting and quick reply, and a confirmed booking."
         },
         {
           "role": "inline",
@@ -1434,14 +1438,15 @@
           "plannedFile": "src/assets/blog/click-to-whatsapp-ads-photo.webp",
           "alt": "Hands hold a smartphone open on a chat app beside a coffee cup."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 21,
-      "status": "unpublished",
-      "plannedPublishDate": "2026-12-30",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-11-18",
+      "publishedDate": "2026-11-18",
+      "file": "src/content/blog/choose-brand-colours.md",
       "title": "How to choose brand colours for a small business",
       "slug": "choose-brand-colours",
       "category": "Branding & Design",
@@ -1485,7 +1490,7 @@
           "license": "original",
           "brief": "Palette builder for an illustrative florist: one main colour, one accent, two neutrals, with HEX codes and a contrast check for text pairings.",
           "plannedFile": "src/assets/blog/choose-brand-colours-graphic.webp",
-          "alt": "Example brand palette with main, accent and neutral colours and contrast checks."
+          "alt": "A brand palette for a made-up florist called Petal Lane, with a main colour, an accent, a light and a dark neutral, two tested text pairings and a note to record the colour codes."
         },
         {
           "role": "inline",
@@ -1500,14 +1505,15 @@
           "plannedFile": "src/assets/blog/choose-brand-colours-photo.webp",
           "alt": "Fanned colour swatches beside rows of fabric samples."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 22,
-      "status": "unpublished",
-      "plannedPublishDate": "2026-12-31",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-11-17",
+      "publishedDate": "2026-11-17",
+      "file": "src/content/blog/google-business-profile-posts.md",
       "title": "How to use Google Business Profile posts and updates",
       "slug": "google-business-profile-posts",
       "category": "Local Marketing",
@@ -1551,7 +1557,7 @@
           "license": "original",
           "brief": "Three post cards side by side for an illustrative salon: an update, an offer with dates and a code, and an event, each annotated with its required fields.",
           "plannedFile": "src/assets/blog/google-business-profile-posts-graphic.webp",
-          "alt": "Examples of a Google Business Profile update, offer and event post for an illustrative salon."
+          "alt": "Three example post cards for a made-up salon: an update, an offer with dates and a code, and an event, each with the fields it needs."
         },
         {
           "role": "inline",
@@ -1566,14 +1572,15 @@
           "plannedFile": "src/assets/blog/google-business-profile-posts-photo.webp",
           "alt": "A hand writes in a content planner beside a laptop."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 23,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-04",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-11-16",
+      "publishedDate": "2026-11-16",
+      "file": "src/content/blog/keyword-research-small-business.md",
       "title": "How to find the keywords your customers search for",
       "slug": "keyword-research-small-business",
       "category": "SEO & AI Search",
@@ -1617,7 +1624,7 @@
           "license": "original",
           "brief": "Keyword map for an illustrative bakery: customer questions on the left grouped into three intents, each connected to the page that should answer it.",
           "plannedFile": "src/assets/blog/keyword-research-small-business-graphic.webp",
-          "alt": "Keyword map linking customer searches to the website pages that answer them."
+          "alt": "A table for a made-up bakery that groups customer searches into three intents, ready to buy, planning and comparing, and matches each group to the page that should answer it."
         },
         {
           "role": "inline",
@@ -1632,14 +1639,15 @@
           "plannedFile": "src/assets/blog/keyword-research-small-business-photo.webp",
           "alt": "A person writes notes in a notebook at a desk with a laptop."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 24,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-05",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-11-13",
+      "publishedDate": "2026-11-13",
+      "file": "src/content/blog/start-online-shop-pakistan.md",
       "title": "How to start an online shop in Pakistan",
       "slug": "start-online-shop-pakistan",
       "category": "Websites & Online Shops",
@@ -1683,7 +1691,7 @@
           "license": "original",
           "brief": "Online shop launch path: products, photos and prices, then website, then payments, then delivery and returns, then promotion, each with key decisions.",
           "plannedFile": "src/assets/blog/start-online-shop-pakistan-graphic.webp",
-          "alt": "Steps to launch an online shop, from products to payments, delivery and promotion."
+          "alt": "Five steps to launch an online shop: products, photos and prices; website or shop; payments; delivery and returns; and promotion."
         },
         {
           "role": "inline",
@@ -1698,14 +1706,15 @@
           "plannedFile": "src/assets/blog/start-online-shop-pakistan-photo.webp",
           "alt": "Two women wrap products and pack them into boxes."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 25,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-06",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-11-12",
+      "publishedDate": "2026-11-12",
+      "file": "src/content/blog/tiktok-for-local-businesses.md",
       "title": "Is TikTok worth it for a local business?",
       "slug": "tiktok-for-local-businesses",
       "category": "Social Media & Video",
@@ -1748,7 +1757,7 @@
           "license": "original",
           "brief": "Decision guide: three questions (is your audience there, can you film weekly, is your product visual) leading to start, test or skip.",
           "plannedFile": "src/assets/blog/tiktok-for-local-businesses-graphic.webp",
-          "alt": "Decision guide for whether a local business should use TikTok."
+          "alt": "Three questions to decide whether to use TikTok: are your customers there, can you film every week, and is your work visual, with advice for each outcome."
         },
         {
           "role": "inline",
@@ -1763,14 +1772,15 @@
           "plannedFile": "src/assets/blog/tiktok-for-local-businesses-photo.webp",
           "alt": "A phone on a tripod with a ring light films a woman preparing food."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 26,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-07",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-11-10",
+      "publishedDate": "2026-11-10",
+      "file": "src/content/blog/boost-post-vs-ads-manager.md",
       "title": "Boost a post or use Ads Manager: what is the difference?",
       "seoTitle": "Boost a post or use Ads Manager?",
       "slug": "boost-post-vs-ads-manager",
@@ -1814,7 +1824,7 @@
           "license": "original",
           "brief": "Two-column comparison of boosting a post and using Ads Manager across goal, targeting, placements, testing and reporting.",
           "plannedFile": "src/assets/blog/boost-post-vs-ads-manager-graphic.webp",
-          "alt": "Comparison of boosting a post and using Meta Ads Manager."
+          "alt": "A table comparing boosting a post and using Ads Manager across goal, audience, ad, testing and best use."
         },
         {
           "role": "inline",
@@ -1829,14 +1839,15 @@
           "plannedFile": "src/assets/blog/boost-post-vs-ads-manager-photo.webp",
           "alt": "Two colleagues brainstorm with sticky notes on a whiteboard."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 27,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-08",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-11-06",
+      "publishedDate": "2026-11-06",
+      "file": "src/content/blog/choose-brand-fonts.md",
       "title": "How to choose fonts for your brand",
       "slug": "choose-brand-fonts",
       "category": "Branding & Design",
@@ -1880,7 +1891,7 @@
           "license": "original",
           "brief": "Font pairing card showing a heading and body pairing for an illustrative bakery, with notes on licence, weights, minimum size and fallback.",
           "plannedFile": "src/assets/blog/choose-brand-fonts-graphic.webp",
-          "alt": "Example heading and body font pairing with notes on legibility and licensing."
+          "alt": "A font pairing card showing Source Serif 4 for headings and Manrope for body text, with notes on licence, minimum size and fallback."
         },
         {
           "role": "inline",
@@ -1895,14 +1906,15 @@
           "plannedFile": "src/assets/blog/choose-brand-fonts-photo.webp",
           "alt": "Wooden letters spell the word what on a dark background."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 28,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-11",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-11-05",
+      "publishedDate": "2026-11-05",
+      "file": "src/content/blog/ramadan-eid-marketing-ideas.md",
       "title": "Ramadan and Eid marketing ideas for small businesses",
       "slug": "ramadan-eid-marketing-ideas",
       "category": "Local Marketing",
@@ -1945,7 +1957,7 @@
           "license": "original",
           "brief": "Timeline from two weeks before Ramadan to Eid, with marketing tasks at each stage: update special hours, plan iftar and sehri offers, launch gift sets, set delivery cut-offs, thank customers after Eid.",
           "plannedFile": "src/assets/blog/ramadan-eid-marketing-ideas-graphic.webp",
-          "alt": "Timeline of Ramadan and Eid marketing tasks from before Ramadan to after Eid."
+          "alt": "A timeline from two weeks before Ramadan to after Eid with marketing tasks at each stage."
         },
         {
           "role": "inline",
@@ -1960,14 +1972,15 @@
           "plannedFile": "src/assets/blog/ramadan-eid-marketing-ideas-photo.webp",
           "alt": "Dates, salad and a drink served for iftar."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 29,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-12",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-11-04",
+      "publishedDate": "2026-11-04",
+      "file": "src/content/blog/schema-markup-small-business.md",
       "title": "Does a small business website need schema markup?",
       "slug": "schema-markup-small-business",
       "category": "SEO & AI Search",
@@ -2012,7 +2025,7 @@
           "license": "original",
           "brief": "Side-by-side: the visible business details on a page (name, address, hours, phone) and the matching LocalBusiness structured data, with lines connecting each pair.",
           "plannedFile": "src/assets/blog/schema-markup-small-business-graphic.webp",
-          "alt": "How visible business details on a page match LocalBusiness structured data."
+          "alt": "A table for a made-up bakery matching the details visible on the page, such as name, address, hours, phone and website, to the matching LocalBusiness properties."
         },
         {
           "role": "inline",
@@ -2027,14 +2040,15 @@
           "plannedFile": "src/assets/blog/schema-markup-small-business-photo.webp",
           "alt": "A person types code on a laptop with a second laptop beside it."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 30,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-13",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-11-03",
+      "publishedDate": "2026-11-03",
+      "file": "src/content/blog/speed-up-small-business-website.md",
       "title": "How to speed up a slow small business website",
       "slug": "speed-up-small-business-website",
       "category": "Websites & Online Shops",
@@ -2078,7 +2092,7 @@
           "license": "original",
           "brief": "Before-and-after page weight bar chart for an illustrative salon homepage, showing image, script and font savings, with Core Web Vitals targets.",
           "plannedFile": "src/assets/blog/speed-up-small-business-website-graphic.webp",
-          "alt": "Illustrative chart of a homepage before and after speed fixes."
+          "alt": "A bar chart for a made-up salon homepage showing image, script and font sizes before and after fixes, with Core Web Vitals targets."
         },
         {
           "role": "inline",
@@ -2093,14 +2107,15 @@
           "plannedFile": "src/assets/blog/speed-up-small-business-website-photo.webp",
           "alt": "Hands hold a smartphone while a video loads."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 31,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-14",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-11-02",
+      "publishedDate": "2026-11-02",
+      "file": "src/content/blog/instagram-stories-for-business.md",
       "title": "How to use Instagram Stories to get more bookings",
       "seoTitle": "How to use Instagram Stories for bookings",
       "slug": "instagram-stories-for-business",
@@ -2144,7 +2159,7 @@
           "license": "original",
           "brief": "Five-frame story sequence for an illustrative salon: behind the scenes, poll, before and after, today’s free slots, and a booking link.",
           "plannedFile": "src/assets/blog/instagram-stories-for-business-graphic.webp",
-          "alt": "Example five-frame Instagram story sequence that ends with a booking link."
+          "alt": "Five stories for a made-up salon: behind the scenes, a poll, a before-and-after, today’s free slots and a booking link."
         },
         {
           "role": "inline",
@@ -2159,14 +2174,15 @@
           "plannedFile": "src/assets/blog/instagram-stories-for-business-photo.webp",
           "alt": "A hand holds a smartphone open at a social media sign-in screen."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 32,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-15",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-10-30",
+      "publishedDate": "2026-10-30",
+      "file": "src/content/blog/ad-copy-that-gets-clicks.md",
       "title": "How to write ad copy for a small business",
       "slug": "ad-copy-that-gets-clicks",
       "category": "Paid Advertising",
@@ -2209,7 +2225,7 @@
           "license": "original",
           "brief": "Before-and-after ad for an illustrative AC repair business: a generic ad, then a specific ad naming the area, response time, starting price and action.",
           "plannedFile": "src/assets/blog/ad-copy-that-gets-clicks-graphic.webp",
-          "alt": "A generic ad rewritten with a specific offer, area, price and action."
+          "alt": "A generic ad for a made-up AC repair business next to a specific version that names the problem, area, speed, starting price and action."
         },
         {
           "role": "inline",
@@ -2224,14 +2240,15 @@
           "plannedFile": "src/assets/blog/ad-copy-that-gets-clicks-photo.webp",
           "alt": "A tablet and a notebook of handwritten notes on a wooden desk."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 33,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-19",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-10-29",
+      "publishedDate": "2026-10-29",
+      "file": "src/content/blog/shop-sign-design-tips.md",
       "title": "Shop sign design tips that help customers find you",
       "seoTitle": "Shop sign design tips",
       "slug": "shop-sign-design-tips",
@@ -2275,7 +2292,7 @@
           "license": "original",
           "brief": "Sign checklist with a simple storefront illustration: name, what you do, contrast, letter height for the viewing distance, lighting and opening hours on the door.",
           "plannedFile": "src/assets/blog/shop-sign-design-tips-graphic.webp",
-          "alt": "Checklist for a readable shop sign shown on a simple storefront."
+          "alt": "A shop sign checklist: your name, what you do, strong contrast, letters big enough to read, lighting at night and hours on the door."
         },
         {
           "role": "inline",
@@ -2286,18 +2303,19 @@
           "photographerUrl": "https://www.pexels.com/@matreding/",
           "license": "pexels",
           "originalSize": "4108x6162 portrait",
-          "treatment": "Crop portrait to 3:2 around the shopfront. Third-party signage visible; keep it small or crop it out.",
+          "treatment": "Cropped by hand to the shop fascia, window and door (extract 2400x1600 from top 1387) to leave out the fuel brand sign, resized to 1200x800.",
           "plannedFile": "src/assets/blog/shop-sign-design-tips-photo.webp",
-          "alt": "The front of a small boutique with a sign above the door."
+          "alt": "The front of a small boutique with a sign above the window and door."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 34,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-20",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-10-28",
+      "publishedDate": "2026-10-28",
+      "file": "src/content/blog/market-new-local-business.md",
       "title": "How to market a new local business before it opens",
       "slug": "market-new-local-business",
       "category": "Local Marketing",
@@ -2341,7 +2359,7 @@
           "license": "original",
           "brief": "Six-week countdown to opening day with weekly launch tasks, ending with opening day and the first week after.",
           "plannedFile": "src/assets/blog/market-new-local-business-graphic.webp",
-          "alt": "Six-week countdown of marketing tasks before a local business opens."
+          "alt": "A six-week countdown to opening day with weekly launch tasks, ending with opening day and the first week."
         },
         {
           "role": "inline",
@@ -2356,14 +2374,15 @@
           "plannedFile": "src/assets/blog/market-new-local-business-photo.webp",
           "alt": "An open sign hangs in the glass door of a shop."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 35,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-21",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-10-27",
+      "publishedDate": "2026-10-27",
+      "file": "src/content/blog/google-search-console-setup.md",
       "title": "How to set up Google Search Console for your website",
       "seoTitle": "How to set up Google Search Console",
       "slug": "google-search-console-setup",
@@ -2408,7 +2427,7 @@
           "license": "original",
           "brief": "Four-step setup flow (add property, verify, submit sitemap, check reports) followed by four monthly report cards: performance, pages, sitemaps and experience.",
           "plannedFile": "src/assets/blog/google-search-console-setup-graphic.webp",
-          "alt": "Steps to set up Google Search Console and the reports to check each month."
+          "alt": "Four setup steps (add a property, verify ownership, submit your sitemap and check data) and the four reports to check each month: Performance, Pages, Sitemaps and experience."
         },
         {
           "role": "inline",
@@ -2423,14 +2442,15 @@
           "plannedFile": "src/assets/blog/google-search-console-setup-photo.webp",
           "alt": "A person reviews charts on a laptop and printed reports at a desk."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 36,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-22",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-10-26",
+      "publishedDate": "2026-10-26",
+      "file": "src/content/blog/add-online-booking-to-website.md",
       "title": "How to add online booking to your website",
       "slug": "add-online-booking-to-website",
       "category": "Websites & Online Shops",
@@ -2473,7 +2493,7 @@
           "license": "original",
           "brief": "Three booking set-ups compared by effort, cost and best fit: WhatsApp booking link, booking form, and a full booking system with payments and reminders.",
           "plannedFile": "src/assets/blog/add-online-booking-to-website-graphic.webp",
-          "alt": "Three ways to take bookings on a website, compared by effort and fit."
+          "alt": "A table comparing a WhatsApp booking link, a booking form and a booking system by effort, cost, who confirms, extras and best fit."
         },
         {
           "role": "inline",
@@ -2488,14 +2508,15 @@
           "plannedFile": "src/assets/blog/add-online-booking-to-website-photo.webp",
           "alt": "A receptionist checks a tablet at a reception desk."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 37,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-25",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-10-23",
+      "publishedDate": "2026-10-23",
+      "file": "src/content/blog/optimise-instagram-business-profile.md",
       "title": "How to set up an Instagram business profile that converts",
       "seoTitle": "How to set up an Instagram business profile",
       "slug": "optimise-instagram-business-profile",
@@ -2539,7 +2560,7 @@
           "license": "original",
           "brief": "Annotated Instagram profile mock-up for an illustrative bakery, labelling profile picture, name, bio, contact buttons, link, highlights and pinned posts. Do not reproduce Instagram’s logo.",
           "plannedFile": "src/assets/blog/optimise-instagram-business-profile-graphic.webp",
-          "alt": "Annotated business profile showing what to fill in on Instagram."
+          "alt": "A phone mock-up of a made-up bakery profile with seven labelled parts: profile picture, name, bio, contact button, link, Highlights and pinned posts."
         },
         {
           "role": "inline",
@@ -2554,14 +2575,15 @@
           "plannedFile": "src/assets/blog/optimise-instagram-business-profile-photo.webp",
           "alt": "A man looks at a profile page on his phone at a café table."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 38,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-27",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-10-22",
+      "publishedDate": "2026-10-22",
+      "file": "src/content/blog/retargeting-ads-explained.md",
       "title": "What are retargeting ads and are they worth it?",
       "slug": "retargeting-ads-explained",
       "category": "Paid Advertising",
@@ -2593,7 +2615,7 @@
           "photographerUrl": "https://www.pexels.com/@darina-belonogova/",
           "license": "pexels",
           "originalSize": "2333x3500 portrait",
-          "treatment": "Crop portrait to 3:2 around the laptop and card.",
+          "treatment": "Cropped by hand to the face, card and laptop (extract 2333x1555 from top 700), resized to 1500x1000.",
           "plannedFile": "src/assets/blog/retargeting-ads-explained-hero.webp",
           "alt": "A woman shops online on a laptop while holding a bank card."
         },
@@ -2604,7 +2626,7 @@
           "license": "original",
           "brief": "Loop diagram: visitor views a product, leaves, sees a reminder ad, returns and books, with privacy and frequency notes.",
           "plannedFile": "src/assets/blog/retargeting-ads-explained-graphic.webp",
-          "alt": "How retargeting ads bring back people who visited a website."
+          "alt": "A four-step retargeting loop: a visitor views a service, leaves without booking, sees a reminder ad, then comes back and books, with notes on frequency and exclusions."
         },
         {
           "role": "inline",
@@ -2619,14 +2641,15 @@
           "plannedFile": "src/assets/blog/retargeting-ads-explained-photo.webp",
           "alt": "A woman in a floral dress browses an online shop on her laptop."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 39,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-28",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-10-21",
+      "publishedDate": "2026-10-21",
+      "file": "src/content/blog/packaging-design-small-business.md",
       "title": "Packaging design tips for small businesses",
       "slug": "packaging-design-small-business",
       "category": "Branding & Design",
@@ -2669,7 +2692,7 @@
           "license": "original",
           "brief": "Three budget levels of packaging for an illustrative candle brand: plain box with sticker, printed sleeve with tissue, fully printed box, with rough cost labels as low, medium, high.",
           "plannedFile": "src/assets/blog/packaging-design-small-business-graphic.webp",
-          "alt": "Three levels of branded packaging from simple stickers to printed boxes."
+          "alt": "Packaging at three budgets for a made-up candle brand: low with a stock box and sticker, medium with a printed sleeve and tissue, and high with a fully printed box."
         },
         {
           "role": "inline",
@@ -2684,14 +2707,15 @@
           "plannedFile": "src/assets/blog/packaging-design-small-business-photo.webp",
           "alt": "A blank paper tag with string on a dark background."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 40,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-01-29",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-10-20",
+      "publishedDate": "2026-10-20",
+      "file": "src/content/blog/referral-programme-small-business.md",
       "title": "How to set up a customer referral programme",
       "slug": "referral-programme-small-business",
       "category": "Local Marketing",
@@ -2734,7 +2758,7 @@
           "license": "original",
           "brief": "Referral loop diagram: happy customer shares a code or card, friend books and uses it, both receive a reward, business records the referral.",
           "plannedFile": "src/assets/blog/referral-programme-small-business-graphic.webp",
-          "alt": "Diagram of a simple give-and-get customer referral loop."
+          "alt": "A simple referral loop: a happy customer shares a card or code, their friend books, both get a reward and the business records it."
         },
         {
           "role": "inline",
@@ -2747,16 +2771,17 @@
           "originalSize": "4016x6016 portrait",
           "treatment": "Crop portrait to 3:2 around the man and handshake.",
           "plannedFile": "src/assets/blog/referral-programme-small-business-photo.webp",
-          "alt": "A smiling man in a suit shakes hands with a client."
+          "alt": "A smiling man in a blazer stands in a bright room."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 41,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-02-01",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-10-19",
+      "publishedDate": "2026-10-19",
+      "file": "src/content/blog/faq-page-that-answers-questions.md",
       "title": "How to write an FAQ page customers and AI tools can use",
       "seoTitle": "How to write a useful FAQ page",
       "slug": "faq-page-that-answers-questions",
@@ -2801,7 +2826,7 @@
           "license": "original",
           "brief": "Before-and-after FAQ answer for an illustrative clinic: a vague answer, then a direct answer that starts with yes or no and gives the detail.",
           "plannedFile": "src/assets/blog/faq-page-that-answers-questions-graphic.webp",
-          "alt": "A vague FAQ answer rewritten so it answers the question in the first sentence."
+          "alt": "A vague and a direct answer to the question “Do you treat children?” for a made-up dental clinic."
         },
         {
           "role": "inline",
@@ -2816,14 +2841,15 @@
           "plannedFile": "src/assets/blog/faq-page-that-answers-questions-photo.webp",
           "alt": "A customer support agent with a headset works at a laptop."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 42,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-02-02",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-10-16",
+      "publishedDate": "2026-10-16",
+      "file": "src/content/blog/website-maintenance-checklist.md",
       "title": "A monthly website maintenance checklist",
       "slug": "website-maintenance-checklist",
       "category": "Websites & Online Shops",
@@ -2855,7 +2881,7 @@
           "photographerUrl": "https://www.pexels.com/@fotios-photos/",
           "license": "pexels",
           "originalSize": "3888x5184 portrait",
-          "treatment": "Crop portrait to 3:2 around the monitors.",
+          "treatment": "Cropped by hand to the monitors and keyboard (extract 2400x1600 from top 1013), resized to 1500x1000.",
           "plannedFile": "src/assets/blog/website-maintenance-checklist-hero.webp",
           "alt": "A man works on a website across two monitors at a home desk."
         },
@@ -2866,7 +2892,7 @@
           "license": "original",
           "brief": "Three-column checklist: monthly, quarterly and yearly website maintenance tasks.",
           "plannedFile": "src/assets/blog/website-maintenance-checklist-graphic.webp",
-          "alt": "Website maintenance tasks to do monthly, quarterly and yearly."
+          "alt": "A website maintenance checklist in three columns: monthly, quarterly and yearly tasks."
         },
         {
           "role": "inline",
@@ -2881,14 +2907,15 @@
           "plannedFile": "src/assets/blog/website-maintenance-checklist-photo.webp",
           "alt": "A man in glasses works on a desktop computer."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 43,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-02-03",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-10-15",
+      "publishedDate": "2026-10-15",
+      "file": "src/content/blog/product-photos-with-phone.md",
       "title": "How to take product photos with your phone",
       "slug": "product-photos-with-phone",
       "category": "Social Media & Video",
@@ -2932,7 +2959,7 @@
           "license": "original",
           "brief": "Simple home studio diagram: window light from one side, white card reflector opposite, product on a plain background, phone on a stand, with the five standard angles listed.",
           "plannedFile": "src/assets/blog/product-photos-with-phone-graphic.webp",
-          "alt": "Diagram of a simple phone product photo set-up using window light."
+          "alt": "A home photo setup: window light from one side, a white card on the other, a plain background, a phone on a stand and five standard angles."
         },
         {
           "role": "inline",
@@ -2947,14 +2974,15 @@
           "plannedFile": "src/assets/blog/product-photos-with-phone-photo.webp",
           "alt": "A smartphone, smartwatch and earbuds arranged neatly on a white background."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 44,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-02-04",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-10-14",
+      "publishedDate": "2026-10-14",
+      "file": "src/content/blog/track-ad-conversions.md",
       "title": "How to track enquiries and sales from your ads",
       "slug": "track-ad-conversions",
       "category": "Paid Advertising",
@@ -2998,7 +3026,7 @@
           "license": "original",
           "brief": "Tracking sheet for an illustrative clinic: ad spend, clicks, enquiries, bookings, cost per enquiry and cost per booking for two campaigns.",
           "plannedFile": "src/assets/blog/track-ad-conversions-graphic.webp",
-          "alt": "Example monthly sheet tracking ad spend, enquiries and bookings."
+          "alt": "A monthly ad results sheet for a made-up clinic comparing a Google search campaign and a Meta lead ad by spend, clicks, enquiries, bookings, cost per enquiry and cost per booking."
         },
         {
           "role": "inline",
@@ -3013,14 +3041,15 @@
           "plannedFile": "src/assets/blog/track-ad-conversions-photo.webp",
           "alt": "A woman in a blazer works on a laptop in an office with charts on the wall."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 45,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-02-08",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-10-13",
+      "publishedDate": "2026-10-13",
+      "file": "src/content/blog/rebrand-without-losing-customers.md",
       "title": "How to rebrand without losing your customers",
       "slug": "rebrand-without-losing-customers",
       "category": "Branding & Design",
@@ -3064,7 +3093,7 @@
           "license": "original",
           "brief": "Rebrand update checklist grouped into online (website, Business Profile, social, email), print (signs, cards, packaging) and admin (invoices, domain, listings).",
           "plannedFile": "src/assets/blog/rebrand-without-losing-customers-graphic.webp",
-          "alt": "Checklist of everything to update during a rebrand."
+          "alt": "A rebrand checklist grouped into online, print and admin, covering website, Business Profile, social profiles, signs, packaging, invoices, domain and listings."
         },
         {
           "role": "inline",
@@ -3079,14 +3108,15 @@
           "plannedFile": "src/assets/blog/rebrand-without-losing-customers-photo.webp",
           "alt": "A graphic designer draws on a tablet at a desk."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 46,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-02-09",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-10-09",
+      "publishedDate": "2026-10-09",
+      "file": "src/content/blog/qr-codes-for-small-business.md",
       "title": "How to use QR codes in your shop and print marketing",
       "seoTitle": "How to use QR codes in shop and print marketing",
       "slug": "qr-codes-for-small-business",
@@ -3130,7 +3160,7 @@
           "license": "original",
           "brief": "Five QR code placements (counter card, menu, packaging, flyer, shop window), each with its destination and a one-line call to action shown under the code.",
           "plannedFile": "src/assets/blog/qr-codes-for-small-business-graphic.webp",
-          "alt": "Five places to use QR codes in a small business and where each should link."
+          "alt": "A table of five QR code placements (counter card, menu, packaging, flyer and shop window) with where each links and the words to put under the code."
         },
         {
           "role": "inline",
@@ -3145,14 +3175,15 @@
           "plannedFile": "src/assets/blog/qr-codes-for-small-business-photo.webp",
           "alt": "A person scans a QR code on a parcel with a smartphone."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 47,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-02-10",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-10-08",
+      "publishedDate": "2026-10-08",
+      "file": "src/content/blog/location-pages-without-duplicate-content.md",
       "title": "How to create location pages that are not duplicates",
       "seoTitle": "How to create useful location pages",
       "slug": "location-pages-without-duplicate-content",
@@ -3196,7 +3227,7 @@
           "license": "original",
           "brief": "Comparison of a copy-and-paste town page and a useful location page for an illustrative plumber, highlighting the unique local details on the second.",
           "plannedFile": "src/assets/blog/location-pages-without-duplicate-content-graphic.webp",
-          "alt": "A duplicated town page compared with a useful location page."
+          "alt": "A copied town page compared with a useful location page for a made-up plumber, with the unique local details highlighted."
         },
         {
           "role": "inline",
@@ -3211,14 +3242,15 @@
           "plannedFile": "src/assets/blog/location-pages-without-duplicate-content-photo.webp",
           "alt": "An aerial view of a busy city crossroads."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 48,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-02-11",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-10-07",
+      "publishedDate": "2026-10-07",
+      "file": "src/content/blog/website-builder-vs-wordpress-vs-shopify.md",
       "title": "Website builder, WordPress or Shopify: which to choose?",
       "seoTitle": "Website builder, WordPress or Shopify?",
       "slug": "website-builder-vs-wordpress-vs-shopify",
@@ -3262,7 +3294,7 @@
           "license": "original",
           "brief": "Comparison table of website builder, WordPress and Shopify across ease of use, cost, flexibility, online selling and maintenance.",
           "plannedFile": "src/assets/blog/website-builder-vs-wordpress-vs-shopify-graphic.webp",
-          "alt": "Comparison of website builders, WordPress and Shopify for small businesses."
+          "alt": "A comparison table of website builders, WordPress and Shopify across ease of use, cost, flexibility, online selling and maintenance."
         },
         {
           "role": "inline",
@@ -3277,14 +3309,15 @@
           "plannedFile": "src/assets/blog/website-builder-vs-wordpress-vs-shopify-photo.webp",
           "alt": "A woman works on a laptop in an office while colleagues talk behind her."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 49,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-02-12",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-10-06",
+      "publishedDate": "2026-10-06",
+      "file": "src/content/blog/user-generated-content-small-business.md",
       "title": "How to use customer photos and videos in your marketing",
       "seoTitle": "How to use customer photos in your marketing",
       "slug": "user-generated-content-small-business",
@@ -3328,7 +3361,7 @@
           "license": "original",
           "brief": "Four-step permission flow: spot a customer post, ask permission with a template message, save the written yes, share with credit.",
           "plannedFile": "src/assets/blog/user-generated-content-small-business-graphic.webp",
-          "alt": "Steps for getting permission before reusing a customer’s photo or video."
+          "alt": "A four-step permission flow: spot a customer post, ask permission with a template message, save the written yes, and share with credit."
         },
         {
           "role": "inline",
@@ -3341,16 +3374,17 @@
           "originalSize": "5304x7952 portrait",
           "treatment": "Crop portrait to 3:2 around the two women.",
           "plannedFile": "src/assets/blog/user-generated-content-small-business-photo.webp",
-          "alt": "Two women unbox a delivery together at home."
+          "alt": "Two women laugh together beside shopping bags at home."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     },
     {
       "order": 50,
-      "status": "unpublished",
-      "plannedPublishDate": "2027-02-16",
-      "publishedDate": null,
-      "file": null,
+      "status": "drafted",
+      "plannedPublishDate": "2026-10-05",
+      "publishedDate": "2026-10-05",
+      "file": "src/content/blog/google-ads-keywords-negative-keywords.md",
       "title": "How to choose keywords and negative keywords in Google Ads",
       "seoTitle": "How to choose Google Ads keywords",
       "slug": "google-ads-keywords-negative-keywords",
@@ -3395,7 +3429,7 @@
           "license": "original",
           "brief": "Keyword sorting board for an illustrative plumber: keep (buying intent), test (research intent) and exclude (jobs, DIY, free) columns.",
           "plannedFile": "src/assets/blog/google-ads-keywords-negative-keywords-graphic.webp",
-          "alt": "Example Google Ads keywords sorted into keep, test and exclude."
+          "alt": "Keywords for a made-up plumber sorted into keep (ready to buy), test (researching) and exclude (negative keywords) columns."
         },
         {
           "role": "inline",
@@ -3410,7 +3444,8 @@
           "plannedFile": "src/assets/blog/google-ads-keywords-negative-keywords-photo.webp",
           "alt": "A person writes notes beside a laptop and sticky notes."
         }
-      ]
+      ],
+      "statusNote": "Written and built locally on 2026-12-19 with a backdated weekday pubDate. Set status to published once it is committed and pushed."
     }
   ]
 }
