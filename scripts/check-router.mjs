@@ -27,6 +27,7 @@ const qualityProfiles = new Map([
 ]);
 
 function normalizeRoute(route) {
+  if (['/404', '/404/', '/404.html'].includes(route)) return '/404.html';
   if (route !== '/' && !/^\/[a-z\d_-]+(?:\/[a-z\d_-]+)*\/?$/i.test(route)) {
     throw new Error(`Invalid route ${JSON.stringify(route)}. Use a pathname such as /services/.`);
   }
@@ -34,7 +35,7 @@ function normalizeRoute(route) {
 }
 
 function qualityGrep(routes, { tags, homeTag, packagesTag, contactTag }) {
-  const selectedRoutes = `(?:^|\\s)(?:${routes.join('|')}) at \\d+px\\s`;
+  const selectedRoutes = `(?:^|\\s)(?:${routes.map((route) => route.replaceAll('.', '\\.')).join('|')}) at \\d+px\\s`;
   const patterns = [`${selectedRoutes}.*\\s@(?:${tags.join('|')})(?:\\s|$)`];
   if (homeTag && routes.includes('/')) {
     patterns.push(`(?:^|\\s)@${homeTag}(?:\\s|$)`);
@@ -78,6 +79,7 @@ export function checkPlan(command, args = [], siteURL = process.env.SITE_URL) {
   if (command === 'design-check') {
     const journeys = [];
     if (routes.includes('/')) journeys.push('header', 'hero', 'theme');
+    if (routes.includes('/404.html')) journeys.push('not-found');
     if (routes.some((route) => route.startsWith('/services/')))
       journeys.push('services', 'service-pages');
     if (routes.includes('/packages/')) journeys.push('packages');

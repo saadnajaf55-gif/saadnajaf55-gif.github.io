@@ -1,15 +1,16 @@
 ---
 import '@fontsource/manrope/latin-400.css';
-import { serviceHref } from '../data/navigation.js';
+import { serviceHref, serviceLocationHref } from '../data/navigation.js';
 
 interface Props {
   services: ReadonlyArray<{ id: string; name: string; description: string; expandedName?: string }>;
   heading: 'h2' | 'h3';
   equalHeight?: boolean;
   linkToServices?: boolean;
+  location?: { name: string; slug: string };
 }
 
-const { services, heading: Heading, equalHeight, linkToServices } = Astro.props;
+const { services, heading: Heading, equalHeight, linkToServices, location } = Astro.props;
 ---
 
 <ul
@@ -30,7 +31,8 @@ const { services, heading: Heading, equalHeight, linkToServices } = Astro.props;
         <Heading id={id} class="scroll-mt-8 text-xl leading-tight font-bold text-balance">
           {linkToServices ? (
             <a
-              href={serviceHref(id)}
+              href={location ? serviceLocationHref(id, location.slug) : serviceHref(id)}
+              aria-label={location ? `${name} in ${location.name}` : undefined}
               class="after:absolute after:inset-0 after:rounded-2xl underline decoration-current/40 underline-offset-4 hover:decoration-current focus-visible:decoration-current"
             >
               {expandedName ? (

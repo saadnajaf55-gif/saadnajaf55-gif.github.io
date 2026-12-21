@@ -4,8 +4,9 @@ import { load } from 'cheerio';
 import { metadata, siteName } from '../src/lib/search.js';
 import { formatPostDate } from '../src/lib/blog-posts.js';
 import { services } from '../src/data/services.js';
-import { marketAvailability, serviceLocationEntries } from '../src/data/service-locations.js';
-import { publishedLocationPages } from '../src/lib/service-pages.js';
+import { marketAvailability } from '../src/data/service-locations.js';
+import { serviceLocations, serviceLocationPage } from '../src/lib/service-markets.ts';
+import { locationHref } from '../src/data/location.ts';
 import { serviceHref, serviceLocationHref } from '../src/data/navigation.js';
 
 const clean = (text) => text.replace(/\s+/g, ' ').trim();
@@ -28,6 +29,8 @@ export function auditPage(site, pathname, html) {
   );
   const robots = one('meta[name="robots"]').attr('content');
   const indexable = robots === 'index, follow';
+  if (pathname === '/404.html')
+    check(robots === 'noindex, follow', 'The 404 error page must be noindex');
   const description = indexable ? one('meta[name="description"]').attr('content') : undefined;
   const isBlog = pathname.startsWith('/blog/');
   const isArticle = isBlog && pathname !== '/blog/';
@@ -62,13 +65,9 @@ export function auditPage(site, pathname, html) {
     const areas = $('main [data-service-area]')
       .map((_, node) => ({ name: clean($(node).text()), type: $(node).attr('data-service-area') }))
       .get();
-    const local =
-      servicePath[2] &&
-      publishedLocationPages(serviceLocationEntries).find(
-        (entry) => serviceLocationHref(entry.service, entry.location) === pathname,
-      );
+    const local = servicePath[2] && serviceLocationPage(pathname);
     if (servicePath[2]) {
-      check(local, 'Location-specific service page must have approved local content');
+      check(local, 'Location-specific service page must match the location catalogue');
       check(
         areas.length === 1 && ['City', 'Country', 'AdministrativeArea'].includes(areas[0].type),
         'Service location needs one accurate visible area',
@@ -76,15 +75,17 @@ export function auditPage(site, pathname, html) {
       if (areas[0].type !== 'Country')
         areas[0].country = clean(one('[data-service-country]').text());
       check(
-        (areas[0].country ?? areas[0].name).toLowerCase() === local.market,
-        'Service country must match the approved market',
+        areas[0].name === local.area.name &&
+          areas[0].type === local.type &&
+          (areas[0].country ?? areas[0].name) === local.market.name,
+        'Service area and country must match the location catalogue',
       );
       check(
-        summary === local.description &&
-          clean(one('main h1').text()) === local.headline &&
-          title === local.title &&
-          description === local.description,
-        'Local service metadata must match approved copy',
+        summary === local.entry.description &&
+          clean(one('main h1').text()) === local.entry.headline &&
+          title === local.entry.title &&
+          description === local.entry.description,
+        'Local service metadata must match the published content',
       );
     } else {
       const expected = Object.entries(marketAvailability)
@@ -255,17 +256,22 @@ export function discoveryFiles(site, results) {
   if (!pages.length) return { 'robots.txt': robots };
 
   if (results.some(({ pathname, marketOverview }) => pathname === '/services/' && marketOverview)) {
+    const pagesByPath = new Map(pages.map((page) => [page.pathname, page]));
     const required = [
       ...services.map(({ id }) => serviceHref(id)),
-      ...publishedLocationPages().map(({ service, location }) =>
-        serviceLocationHref(service, location),
-      ),
+      ...serviceLocations.map(({ entry }) => serviceLocationHref(entry.service, entry.location)),
     ];
     for (const path of required)
+      assert(pagesByPath.has(path), `Missing public service page ${path}`);
+    for (const { entry } of serviceLocations) {
+      const overviewPath = locationHref(entry.location);
+      const overview = pagesByPath.get(overviewPath);
+      const path = serviceLocationHref(entry.service, entry.location);
       assert(
-        pages.some(({ pathname }) => pathname === path),
-        `Missing public service page ${path}`,
+        overview?.marketOverview && overview.links.has(path),
+        `${overviewPath} must link to ${path}`,
       );
+    }
   }
 
   for (const field of ['title', 'description', 'canonical']) {

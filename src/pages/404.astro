@@ -1,0 +1,63 @@
+---
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/source-serif-4/latin-600.css';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { siteName } from '../data/brand.js';
+import { servicesHref, contactHref } from '../data/navigation.js';
+
+const page = {
+  title: `Page not found | ${siteName}`,
+  indexable: false as const,
+  canonicalPath: '/404.html',
+};
+---
+
+<SiteLayout page={page}>
+  <section
+    aria-labelledby="not-found-title"
+    class="mx-auto grid max-w-300 items-center gap-[clamp(1.75rem,5vw,5rem)] px-[clamp(1rem,4vw,3.5rem)] py-[clamp(2.25rem,7vw,7rem)] md:grid-cols-[0.9fr_1.1fr]"
+  >
+    <div
+      class="relative grid min-h-[clamp(10rem,28vw,22rem)] min-w-0 place-items-center overflow-hidden rounded-2xl bg-paper p-8 dark:bg-white/5"
+    >
+      <span
+        class="absolute top-6 right-6 size-4 bg-coral sm:top-8 sm:right-8 sm:size-5"
+        aria-hidden="true"></span>
+      <p
+        class="font-serif text-[clamp(5.5rem,13vw,12rem)] leading-none font-semibold tracking-tight"
+      >
+        404
+      </p>
+    </div>
+    <div class="min-w-0 font-sans">
+      <h1
+        id="not-found-title"
+        class="font-serif text-[clamp(2.75rem,5vw,4.5rem)] leading-[1.08] font-semibold tracking-tight text-balance"
+      >
+        Page not found
+      </h1>
+      <p class="mt-5 max-w-[44ch] text-base leading-relaxed sm:text-lg">
+        The page you’re looking for may have moved or no longer exists. Explore our website to find
+        what you need.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <a
+          href="/"
+          class="inline-flex min-h-12 max-w-full items-center justify-center rounded-md bg-midnight px-5 py-3 text-center font-bold text-white hover:opacity-90 dark:bg-white dark:text-midnight"
+          >Back to homepage</a
+        >
+        <a
+          href={servicesHref}
+          class="inline-flex min-h-12 items-center rounded-sm font-bold underline underline-offset-4 hover:decoration-2"
+          >Explore our services</a
+        >
+      </div>
+      <p class="mt-5 flex flex-wrap items-baseline gap-x-2 leading-relaxed">
+        Need a hand? <a
+          href={contactHref}
+          class="inline-flex min-h-11 items-center rounded-sm font-bold underline underline-offset-4 hover:decoration-2"
+          >Contact us</a>
+      </p>
+    </div>
+  </section>
+</SiteLayout>

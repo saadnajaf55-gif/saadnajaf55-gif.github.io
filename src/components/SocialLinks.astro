@@ -1,0 +1,57 @@
+---
+import facebookIcon from '../assets/social/facebook.svg?no-inline';
+import instagramIcon from '../assets/social/instagram.svg?no-inline';
+import youtubeIcon from '../assets/social/youtube.svg?no-inline';
+import tiktokIcon from '../assets/social/tiktok.svg?no-inline';
+import { siteName, socialProfiles } from '../data/brand.js';
+
+const icons = {
+  Facebook: facebookIcon,
+  Instagram: instagramIcon,
+  YouTube: youtubeIcon,
+  TikTok: tiktokIcon,
+};
+---
+
+<nav aria-label="Social media" class="sm:ml-auto">
+  <span id="footer-social-note" class="sr-only">Opens in a new tab.</span>
+  <ul role="list" class="flex flex-wrap gap-2">
+    {
+      socialProfiles.map(({ platform, href }) => {
+        return (
+          <li>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${siteName} on ${platform}`}
+              aria-describedby="footer-social-note"
+              title={platform}
+              class="grid size-11 place-items-center rounded-full border border-current/30 hover:border-coral hover:bg-midnight hover:text-white dark:hover:bg-white dark:hover:text-midnight"
+            >
+              <span
+                class="social-icon size-5"
+                style={`--social-icon: url('${icons[platform]}')`}
+                aria-hidden="true"
+              />
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>
+
+<style>
+  .social-icon {
+    background-color: currentColor;
+    mask: var(--social-icon) center / contain no-repeat;
+  }
+
+  @media (forced-colors: active) {
+    .social-icon {
+      forced-color-adjust: none;
+      background-color: LinkText;
+    }
+  }
+</style>

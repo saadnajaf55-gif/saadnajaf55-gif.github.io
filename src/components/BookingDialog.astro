@@ -1,0 +1,213 @@
+---
+const fields = [
+  { name: 'name', label: 'Name', type: 'text', autocomplete: 'name', maxlength: 120 },
+  { name: 'email', label: 'Email', type: 'email', autocomplete: 'email', maxlength: 254 },
+  { name: 'phone', label: 'Phone number', type: 'tel', autocomplete: 'tel', maxlength: 40 },
+  {
+    name: 'preferredTime',
+    label: 'Preferred time to contact',
+    type: 'text',
+    placeholder: 'e.g. Tuesday, 3 pm GMT',
+    maxlength: 120,
+  },
+] as const;
+---
+
+<template id="booking-template">
+  <dialog
+    class="booking-dialog bg-paper text-midnight dark:bg-midnight dark:text-white"
+    aria-labelledby="booking-title"
+    aria-describedby="booking-intro"
+  >
+    <div class="booking-heading">
+      <h2 id="booking-title">Book a meeting</h2>
+      <button type="button" data-booking-close>Close</button>
+    </div>
+    <p id="booking-intro">All fields are required. Include your time zone.</p>
+    <form method="dialog" class="booking-fields">
+      {
+        fields.map(({ label, ...attributes }) => (
+          <label>
+            {label}
+            <input {...attributes} required autofocus={attributes.name === 'name'} />
+          </label>
+        ))
+      }
+      <button
+        type="submit"
+        class="booking-submit bg-midnight text-white dark:bg-white dark:text-midnight"
+        >Continue to WhatsApp</button
+      >
+      <p class="booking-help">
+        Your details open in a WhatsApp message for you to review and send.
+      </p>
+      <p data-booking-status role="status"></p>
+      <a data-booking-draft hidden target="_blank" rel="noopener noreferrer"
+        >Open WhatsApp to send</a
+      >
+    </form>
+  </dialog>
+</template>
+
+<script>
+  import { whatsappBusinessNumber } from '../data/booking.js';
+  import { bookingFieldError, buildBookingMessage } from '../lib/booking.js';
+  import { whatsappDraftHref } from '../lib/contact.js';
+
+  const template = document.querySelector<HTMLTemplateElement>('#booking-template');
+  if (
+    template &&
+    typeof HTMLDialogElement !== 'undefined' &&
+    typeof HTMLDialogElement.prototype.showModal === 'function'
+  ) {
+    for (const trigger of document.querySelectorAll<HTMLAnchorElement>('[data-booking-trigger]')) {
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.removeAttribute('aria-describedby');
+      trigger.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+          return;
+        event.preventDefault();
+        const dialog = template.content
+          .querySelector('dialog')!
+          .cloneNode(true) as HTMLDialogElement;
+        const form = dialog.querySelector('form')!;
+        const status = dialog.querySelector<HTMLElement>('[data-booking-status]')!;
+        const draft = dialog.querySelector<HTMLAnchorElement>('[data-booking-draft]')!;
+        const inputs = [...form.querySelectorAll('input')];
+        dialog
+          .querySelector('[data-booking-close]')!
+          .addEventListener('click', () => dialog.close());
+        dialog.addEventListener('close', () => {
+          dialog.remove();
+          trigger.focus();
+        });
+        form.addEventListener('input', (event) => {
+          if (event.target instanceof HTMLInputElement) event.target.setCustomValidity('');
+          status.textContent = '';
+          draft.hidden = true;
+          draft.removeAttribute('href');
+        });
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          for (const input of inputs) {
+            const error = bookingFieldError(input.name, input.value);
+            input.setCustomValidity(error);
+            if (error) {
+              input.reportValidity();
+              return;
+            }
+          }
+          const data = new FormData(form);
+          const message = buildBookingMessage(
+            {
+              name: String(data.get('name') ?? ''),
+              email: String(data.get('email') ?? ''),
+              phone: String(data.get('phone') ?? ''),
+              preferredTime: String(data.get('preferredTime') ?? ''),
+            },
+            trigger.dataset.bookingContext,
+          );
+          const href = whatsappDraftHref(whatsappBusinessNumber, message);
+          if (!href) {
+            status.textContent = 'The WhatsApp link is unavailable. Please contact us directly.';
+            return;
+          }
+          draft.href = href;
+          draft.hidden = false;
+          status.textContent = 'Your message is ready. Review and send it in WhatsApp.';
+          draft.click();
+        });
+        document.body.append(dialog);
+        dialog.showModal();
+        inputs[0].focus();
+      });
+    }
+  }
+</script>
+
+<style is:global>
+  .booking-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(28rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    padding: clamp(1rem, 4vw, 1.5rem);
+    border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    border-radius: 1rem;
+    font-family: var(--font-sans);
+  }
+  .booking-dialog::backdrop {
+    background: rgb(23 39 61 / 65%);
+  }
+  .booking-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .booking-heading h2 {
+    font-size: clamp(1.2rem, 4vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .booking-heading button {
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    border-radius: 0.375rem;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  #booking-intro,
+  .booking-help,
+  .booking-dialog [role='status'] {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .booking-fields {
+    display: grid;
+    gap: 0.8rem;
+    margin-top: 1rem;
+  }
+  .booking-fields label {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  .booking-fields input {
+    min-width: 0;
+    min-height: 2.75rem;
+    width: 100%;
+    border: 1px solid color-mix(in srgb, currentColor 60%, transparent);
+    border-radius: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    font-weight: 400;
+    background: transparent;
+    color: inherit;
+  }
+  .booking-fields input::placeholder {
+    color: color-mix(in srgb, currentColor 80%, transparent);
+    opacity: 1;
+  }
+  .booking-submit {
+    min-height: 3rem;
+    border-radius: 0.375rem;
+    padding: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .booking-dialog [role='status']:empty {
+    position: absolute;
+  }
+  .booking-dialog [data-booking-draft]:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+</style>

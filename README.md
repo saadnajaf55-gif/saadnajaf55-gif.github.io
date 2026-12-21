@@ -1,6 +1,6 @@
 # SK Visual Studio
 
-A static Astro site built with JavaScript and Tailwind CSS. The shared header links home through the studio symbol and includes Services, Packages, Blog, Contact and the theme control. The site follows the device setting on first visit and remembers a manual selection in this browser.
+A static Astro site built with JavaScript and Tailwind CSS. The shared header links home through the studio symbol and includes Services, Packages, Blog, Contact and the theme control. The shared footer provides navigation, the service catalogue and business contact links on every page. The site follows the device setting on first visit and remembers a manual selection in this browser.
 
 ## Run locally
 
@@ -58,6 +58,9 @@ The layout and testing conventions follow the FinTaxTech website. This project h
 | `src/pages/`                       | Map URLs to pages and compose layouts                                |
 | `src/layouts/SiteLayout.astro`     | Own the HTML document and restore saved preferences before paint     |
 | `src/components/SiteHeader.astro`  | Render the themed logo and responsive navigation                     |
+| `src/components/SiteFooter.astro`  | Render shared branding, navigation, service and contact information  |
+| `src/data/brand.js`                | Define the studio name, business-growth tagline and social profiles  |
+| `src/data/footer.js`               | Resolve available legal page links                                   |
 | `src/data/navigation.js`           | Define menu labels, order and routes                                 |
 | `src/components/ThemeToggle.astro` | Render the button, handle input and synchronise its accessible state |
 | `src/lib/theme.js`                 | Resolve a selection against the system preference                    |
@@ -66,6 +69,21 @@ The layout and testing conventions follow the FinTaxTech website. This project h
 | `tests/unit/` and `tests/browser/` | Test logic and production browser behaviour                          |
 
 The absence of `data-theme` on the root element means the browser follows the system, including live changes. An explicit selection sets the attribute to `light` or `dark` and saves it under `sk-visual-studio:theme`. If storage is blocked, the selection lasts for the current page. Use Tailwind's `dark:` variant for theme-specific styling.
+
+### Shared footer
+
+`SiteLayout.astro` renders `SiteFooter.astro` immediately after the main landmark. The document uses a flexible main area to keep the footer at the bottom of short pages. All templates using the layout receive the same static footer in both themes, including when JavaScript is disabled.
+
+- Edit the footer component for layout and presentation. It uses the approved compact symbol and the shared brand name and tagline in `src/data/brand.js`.
+- Update `src/data/navigation.js` for shared navigation links, `src/data/services.js` for service names and `src/data/booking.js` for verified WhatsApp details. The footer derives its links from these definitions and uses the existing service URL helper.
+- Update social profile URLs in `src/data/brand.js`. `SocialLinks.astro` displays the original vector marks from [Simple Icons 16.38.0](https://github.com/simple-icons/simple-icons) stored locally in `src/assets/social/`, using the active theme colour through CSS masks.
+- Maintain confirmed international partner names and website URLs in `src/data/brand.js`.
+- Legal links appear automatically when a dedicated Privacy Policy or Terms page exists at `/privacy-policy/`, `/terms/` or `/terms-and-conditions/`. Use `SiteLayout`, accurate metadata and the publication checklist for new legal pages. The copyright year is calculated at build time.
+- Run `pnpm test`, the footer browser test (`pnpm exec playwright test --project=chromium tests/browser/footer.spec.js` after a build), the focused design, accessibility and performance checks for representative templates, `pnpm fixture-check` and `pnpm deployment-check` after changing shared footer content or layout.
+
+### Meeting requests
+
+`BookingDialog.astro`, rendered by `SiteLayout`, provides one accessible booking form for meeting and consultation links. Add `data-booking-trigger` to a link that opens this dialog and optionally set `data-booking-context` to include its service or package context in the enquiry. Retain the direct WhatsApp destination as a fallback when JavaScript is unavailable. The form validates all four fields and uses the configured business number to open a prefilled WhatsApp draft for the visitor to review and send. The preferred contact time accepts local-language scheduling details and a time zone. The website does not store the submitted information.
 
 ## Brand guidance
 
@@ -119,13 +137,19 @@ These are synthetic regression checks. After launch, review field data for each 
 
 ## Search and answer visibility
 
+### Missing pages
+
+`src/pages/404.astro` is the shared branded error page. Astro generates `dist/404.html`, which GitHub Pages serves for missing URLs. Its canonical URL is fixed to `/404.html` and its indexing setting excludes it from discovery files. Keep its recovery links functional without JavaScript. Check the page with `pnpm design-check /404.html`, `pnpm accessibility-check /404.html`, `pnpm performance-check /404.html` and `pnpm deployment-check`.
+
 ### Service and location pages
 
-The shared service catalogue provides the six service names, IDs and descriptions. `src/data/service-details.js` supplies the individual page content and references to existing package tiers. `src/data/service-locations.js` specifies the service offering by country and stores individually written, explicitly approved service-location entries. `src/lib/service-markets.ts` resolves each eligible entry against the existing country, city and state catalogue. The service layout reuses the existing package prices, location navigation and WhatsApp contact configuration.
+The shared service catalogue provides the six service names, IDs and descriptions. `src/data/service-details.js` supplies the individual page content and package references. `src/data/location.ts` and `src/data/us-states.ts` define the supported country, city and state routes and their local business guidance. `src/data/service-locations.js` records remote service availability and individually reviewed service-location articles.
 
-To add a service-location page, verify the service is available in the market, use the existing service and location IDs, and prepare a unique title, summary, useful local context, practical priorities, illustrative industry examples, locally relevant FAQs and credible source references. Only set `published: true` after content and availability have been reviewed. The build rejects duplicate paths and missing local content. Service-location routes appear only for approved entries, while the existing market overview URLs remain available. Avoid mass-producing city-name variations, following Google's [doorway abuse guidance](https://developers.google.com/search/docs/essentials/spam-policies) and [structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies). Market coverage describes remote digital service delivery and does not establish a local office or Google Business Profile eligibility.
+`src/lib/service-markets.ts` generates a static page for every available combination of service and supported location, including the USA country pages. It uses the reviewed entry when one exists and otherwise combines the location's existing practical guidance with service-specific advice from `src/data/service-location-guidance.js`. The shared service layout supplies deliverables, packages, FAQs and contact actions. The country-specific service pages link to the relevant city and state service pages, and the location overviews link directly to all available services. State city names without independent overview routes remain informational listings.
 
-Review every new service-location page with `pnpm design-check`, `pnpm accessibility-check` and `pnpm performance-check` for the route. Run `pnpm deployment-check` to check discovery and metadata. Use the fixture suite for shared header or navigation changes. Prices, scope, local context and business claims require human review before publication.
+When adding a location, supply actual local customer needs and useful guidance in the location catalogue. When adding a service, keep the market availability, service details and location guidance aligned. To refine a service-location page, add an individually reviewed entry with its unique description, practical priorities, examples, FAQs and credible external sources where factual claims need support. Set `published: true` after reviewing the content and availability. Generated pages provide practical advice about remote services without creating unverified local business addresses or claims. Review their usefulness and follow Google's [doorway abuse guidance](https://developers.google.com/search/docs/essentials/spam-policies) and [structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies).
+
+The build checks every required route, correct metadata and schema, direct links from location overviews, unique indexable titles and descriptions, and reachability. It generates the sitemap and supplementary text index from the audited pages. Run `pnpm deployment-check` for publication and discovery changes, and use the focused design, accessibility and performance checks for representative country, state and city templates. Market coverage describes remote digital service delivery. Indexing decisions remain with search engines.
 
 ### Blog publication
 

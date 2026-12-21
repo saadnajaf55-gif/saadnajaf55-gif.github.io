@@ -1,6 +1,8 @@
 ---
 import SearchHead from '../components/SearchHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import BookingDialog from '../components/BookingDialog.astro';
 import favicon from '../assets/brand/sk-visual-studio-favicon.svg?url';
 import fallbackIcon from '../assets/brand/sk-visual-studio-favicon.ico?no-inline';
 import { themeKey } from '../lib/theme.js';
@@ -29,7 +31,7 @@ const { page } = Astro.props;
       }
     </script>
   </head>
-  <body class="min-h-dvh">
+  <body class="flex min-h-dvh flex-col">
     {
       Astro.slots.has('default') && (
         <a class="skip-link" href="#main-content">
@@ -38,6 +40,8 @@ const { page } = Astro.props;
       )
     }
     <SiteHeader />
-    <main id="main-content" tabindex="-1"><slot /></main>
+    <main id="main-content" tabindex="-1" class="flex-1"><slot /></main>
+    <SiteFooter />
+    <BookingDialog />
   </body>
 </html>

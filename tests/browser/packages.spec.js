@@ -142,7 +142,10 @@ test('all ten plans and their comparison are available with JavaScript disabled'
     }
   }
   const generic = new URL(
-    await page.getByRole('link', { name: 'Book a meeting on WhatsApp' }).getAttribute('href'),
+    await page
+      .getByRole('main')
+      .getByRole('link', { name: 'Book a meeting on WhatsApp' })
+      .getAttribute('href'),
   );
   expect(generic.pathname).toBe(`/${whatsappNumber}`);
   expect(generic.searchParams.get('text')).toContain('help choosing a package');

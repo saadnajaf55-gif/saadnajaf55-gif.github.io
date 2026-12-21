@@ -39,7 +39,10 @@ test('all services have dedicated indexable pages with package and location link
     { '@type': 'City', name: 'London' },
   ]);
   await expect(
-    page.getByRole('link', { name: 'Websites & Online Shops', exact: true }).last(),
+    page
+      .getByRole('main')
+      .getByRole('link', { name: 'Websites & Online Shops', exact: true })
+      .last(),
   ).toHaveAttribute('href', '/services/websites-online-shops/');
   await page.close();
 });
@@ -82,10 +85,19 @@ test('each expanded city overview links to all six locally relevant service page
     ['new-york', 'New York', 'USA'],
     ['toronto', 'Toronto', 'Canada'],
     ['sydney', 'Sydney', 'Australia'],
+    ['perth', 'Perth', 'Australia'],
+    ['glasgow', 'Glasgow', 'UK'],
   ]) {
     await page.goto(`/services/${city}/`);
     const links = page.getByRole('region', { name: 'Explore services by location' });
     await expect(links.getByRole('link')).toHaveCount(6);
+    await expect(
+      page
+        .getByRole('main')
+        .getByRole('list')
+        .first()
+        .locator(`a[href="/services/branding-design/${city}/"]`),
+    ).toBeVisible();
     for (const id of ids)
       await expect(links.locator(`a[href="/services/${id}/${city}/"]`)).toBeVisible();
     await links.locator(`a[href="/services/seo-ai-search/${city}/"]`).click();

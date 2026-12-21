@@ -20,6 +20,17 @@ it('requires explicit indexing and non-empty metadata', () => {
   expect(() => metadata(site, '/', { ...page, title: '' })).toThrow(/title/);
 });
 
+it('uses the stable canonical error document for an excluded 404 response', () => {
+  const result = metadata(site, '/missing/page/', {
+    title: 'Page not found',
+    indexable: false,
+    canonicalPath: '/404.html',
+  });
+  expect(result.canonical).toBe(`${site}/404.html`);
+  expect(result.meta.robots).toBe('noindex, follow');
+  expect(result.jsonLd).toBeNull();
+});
+
 it('connects a canonical page to its site and publisher and safely embeds JSON-LD', () => {
   const title = 'Design </script><script>alert(1)</script>';
   const { canonical, jsonLd } = metadata(site, '/work/', { ...page, title });
@@ -92,6 +103,18 @@ it('omits excluded routes and waits for public pages before announcing a sitemap
   expect(files['sitemap.xml']).toContain('<loc>https://studio.example/</loc>');
   expect(files['llms.txt']).toContain('We design websites for small businesses.');
   expect(JSON.stringify(files)).not.toContain('draft');
+});
+
+it('rejects an indexable error document and keeps excluded errors out of discovery files', () => {
+  expect(() => auditPage(site, '/404.html', documentFor('/404.html'))).toThrow(/404.*noindex/i);
+  const error = auditPage(
+    site,
+    '/404.html',
+    documentFor('/404.html', { title: 'Page not found', indexable: false }),
+  );
+  const files = discoveryFiles(site, [auditPage(site, '/', documentFor('/')), error]);
+  expect(files['sitemap.xml']).not.toContain('/404.html');
+  expect(files['llms.txt']).not.toContain('/404.html');
 });
 
 it('rejects duplicated metadata and pages unreachable from the public home page', () => {

@@ -4,7 +4,7 @@ import MarketLinks from './MarketLinks.astro';
 import ServiceCards from './ServiceCards.astro';
 import StarterPackages from './StarterPackages.astro';
 import { bookingHref } from '../data/booking.js';
-import { marketAlternates, type LocalArea, type Market } from '../data/location';
+import { defaultMarket, marketAlternates, type LocalArea, type Market } from '../data/location';
 import { searchService, services } from '../data/services.js';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { siteName } from '../lib/search.js';
@@ -29,14 +29,12 @@ const page = {
   alternates: area ? undefined : marketAlternates,
 };
 const relatedLocations = serviceLocations.filter(
-  ({ entry }) =>
-    entry.market === market.slug &&
-    (!area ||
-      entry.location === area.slug ||
-      market.regions
-        ?.find(({ slug }) => slug === area.slug)
-        ?.cities.some(({ slug }) => slug === entry.location)),
+  ({ entry }) => entry.market === market.slug && entry.location === place.slug,
 );
+const localServices = services.filter(({ id }) =>
+  relatedLocations.some(({ entry }) => entry.service === id),
+);
+const generalOverview = !area && market.slug === defaultMarket.slug;
 ---
 
 <SiteLayout page={page}>
@@ -58,9 +56,26 @@ const relatedLocations = serviceLocations.filter(
     >
       View service locations
     </a>
-    <ServiceCards services={services} heading="h2" equalHeight linkToServices />
     {
-      relatedLocations.length > 0 && (
+      generalOverview ? (
+        <ServiceCards services={services} heading="h2" equalHeight linkToServices />
+      ) : (
+        <section aria-labelledby="market-specific-services">
+          <h2 id="market-specific-services" class="sr-only">
+            Explore services by location
+          </h2>
+          <ServiceCards
+            services={localServices}
+            heading="h3"
+            equalHeight
+            linkToServices
+            location={place}
+          />
+        </section>
+      )
+    }
+    {
+      generalOverview && relatedLocations.length > 0 && (
         <section
           aria-labelledby="market-specific-services"
           class="mt-8 border-t border-current/20 pt-6"
@@ -103,6 +118,8 @@ const relatedLocations = serviceLocations.filter(
       <p class="mt-3 leading-relaxed">{place.guidance}</p>
       <a
         href={bookingHref}
+        data-booking-trigger
+        data-booking-context={`Digital marketing in ${place.name}`}
         target="_blank"
         rel="noopener"
         aria-describedby="market-booking-target"

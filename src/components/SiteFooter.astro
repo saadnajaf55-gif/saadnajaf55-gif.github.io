@@ -1,0 +1,148 @@
+---
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/manrope/latin-700.css';
+import lightMark from '../assets/brand/sk-visual-studio-symbol-for-light.svg?url';
+import darkMark from '../assets/brand/sk-visual-studio-symbol-for-dark.svg?url';
+import { siteName, brandTagline, internationalPartners } from '../data/brand.js';
+import { bookingHref, whatsappBusinessNumber } from '../data/booking.js';
+import { navigation, contactHref, serviceHref } from '../data/navigation.js';
+import { services } from '../data/services.js';
+import { legalFooterLinks } from '../data/footer.js';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import SocialLinks from './SocialLinks.astro';
+
+const quickLinks = [{ label: 'Home', href: '/' }, ...navigation];
+const legalLinks = legalFooterLinks(
+  Object.keys(
+    import.meta.glob(
+      '/src/pages/{privacy-policy,terms,terms-and-conditions}{.astro,.md,.mdx,/index.astro,/index.md,/index.mdx}',
+    ),
+  ),
+);
+const year = new Date().getFullYear();
+---
+
+<footer
+  class="border-t border-midnight/15 bg-paper font-sans text-midnight dark:border-white/20 dark:bg-midnight dark:text-white"
+>
+  <div class="mx-auto max-w-360 px-[clamp(1rem,4vw,3.5rem)] pt-[clamp(2rem,4vw,3.5rem)]">
+    <div class="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-[1.15fr_0.85fr_1.15fr_1.25fr]">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <img
+            class="size-14 shrink-0 dark:hidden"
+            src={lightMark}
+            width="56"
+            height="56"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            class="hidden size-14 shrink-0 dark:block"
+            src={darkMark}
+            width="56"
+            height="56"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          <p class="text-xl leading-tight font-bold tracking-tight">{siteName}</p>
+        </div>
+        <p class="mt-3 max-w-[24ch] leading-relaxed">{brandTagline}</p>
+        <h2 class="mt-6 text-lg font-bold">International partners</h2>
+        {
+          internationalPartners.map(({ name, href }) => (
+            <a class="footer-link underline" href={href} target="_blank" rel="noopener noreferrer">
+              {name}
+            </a>
+          ))
+        }
+      </div>
+      <nav aria-label="Quick links" class="min-w-0">
+        <h2 class="text-lg font-bold">Quick links</h2>
+        <ul role="list" class="mt-2">
+          {
+            quickLinks.map(({ label, href }) => (
+              <li>
+                <a class="footer-link" href={href}>
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <nav aria-label="Our services" class="min-w-0">
+        <h2 class="text-lg font-bold">Our services</h2>
+        <ul role="list" class="mt-2">
+          {
+            services.map(({ id, name }) => (
+              <li>
+                <a class="footer-link" href={serviceHref(id)}>
+                  {name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class="min-w-0">
+        <h2 class="text-lg font-bold">Contact</h2>
+        <a
+          href={bookingHref}
+          data-booking-trigger
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-describedby="footer-whatsapp-note"
+          class="mt-4 inline-flex min-h-12 max-w-full items-center gap-2 rounded-md bg-midnight px-4 py-3 text-sm font-bold text-white hover:opacity-90 dark:bg-white dark:text-midnight"
+        >
+          <WhatsAppIcon />
+          <span class="min-w-0 wrap-anywhere">Book a meeting on WhatsApp</span>
+        </a>
+        <span id="footer-whatsapp-note" class="sr-only">Opens WhatsApp in a new tab.</span>
+        <p class="mt-3 text-sm leading-relaxed wrap-anywhere">WhatsApp +{whatsappBusinessNumber}</p>
+        <a class="footer-link mt-1" href={contactHref}>Contact page</a>
+      </div>
+    </div>
+    <div
+      class="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-1 border-t border-midnight/15 py-4 text-sm dark:border-white/20"
+    >
+      <p>© {year} {siteName}</p>
+      {
+        legalLinks.length > 0 && (
+          <nav aria-label="Legal">
+            <ul role="list" class="flex flex-wrap gap-x-5">
+              {legalLinks.map(({ label, href }) => (
+                <li>
+                  <a class="footer-link" href={href}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+      <SocialLinks />
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    max-width: 100%;
+    padding-block: 0.25rem;
+    overflow-wrap: anywhere;
+    border-radius: 0.125rem;
+    text-underline-offset: 0.3em;
+  }
+  .footer-link:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-decoration-color: var(--color-coral);
+    text-decoration-thickness: 2px;
+  }
+</style>

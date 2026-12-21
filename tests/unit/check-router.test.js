@@ -26,6 +26,22 @@ describe('focused verification', () => {
     expect(pattern.test(title('/services/', '@performance'))).toBe(false);
   });
 
+  it('supports the static error page and limits checks to its exact path', () => {
+    const plan = checkPlan('design-check', ['/404', '/404.html']);
+    expect(plan.routes).toEqual(['/404.html']);
+    expect(plan.commands.some((args) => args.includes('tests/browser/not-found.spec.js'))).toBe(
+      true,
+    );
+    const pattern = qualityPattern(plan);
+    expect(pattern.test(title('/404.html', '@reflow'))).toBe(true);
+    expect(pattern.test(title('/404xhtml', '@reflow'))).toBe(false);
+    expect(
+      qualityPattern(checkPlan('accessibility-check', ['/404/'])).test(
+        title('/404.html', '@keyboard'),
+      ),
+    ).toBe(true);
+  });
+
   it('selects axe, reflow and keyboard checks and includes home states when selected', () => {
     const pattern = qualityPattern(checkPlan('accessibility-check'));
     expect(pattern.test(title('/', '@reflow'))).toBe(true);

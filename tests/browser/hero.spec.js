@@ -89,13 +89,14 @@ for (const colorScheme of ['light', 'dark']) {
     await expect(booking).toBeFocused();
     await expect(booking).toHaveCSS('outline-style', 'solid');
     const homepage = page.url();
-    const [whatsAppTab] = await Promise.all([
-      page.context().waitForEvent('page'),
-      colorScheme === 'light' ? booking.click() : page.keyboard.press('Enter'),
-    ]);
-    await expect(whatsAppTab).toHaveURL(bookingUrl);
+    await (colorScheme === 'light' ? booking.click() : page.keyboard.press('Enter'));
+    const dialog = page.getByRole('dialog', { name: 'Book a meeting' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByLabel('Name', { exact: true })).toBeFocused();
     await expect(page).toHaveURL(homepage);
-    await whatsAppTab.close();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(booking).toBeFocused();
   });
 }
 
