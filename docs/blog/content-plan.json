@@ -3549,10 +3549,10 @@
     },
     {
       "order": 52,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2026-12-22",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2026-12-22",
+      "file": "src/content/blog/google-analytics-4-small-business.md",
       "title": "Google Analytics 4 for small businesses: the basics",
       "seoTitle": "Google Analytics 4 basics for small businesses",
       "slug": "google-analytics-4-small-business",
@@ -3576,46 +3576,54 @@
       ],
       "primarySourcesToVerify": [
         "https://support.google.com/analytics/answer/9304153",
-        "https://support.google.com/analytics/answer/10110290"
+        "https://support.google.com/analytics/answer/9267568",
+        "https://support.google.com/analytics/answer/12844695",
+        "https://support.google.com/analytics/answer/9216061",
+        "https://support.google.com/analytics/answer/12923437",
+        "https://support.google.com/analytics/answer/12931766",
+        "https://support.google.com/analytics/answer/12926732",
+        "https://support.google.com/analytics/answer/10737381",
+        "https://support.google.com/analytics/answer/9976101",
+        "https://support.google.com/analytics/answer/6366371"
       ],
       "media": [
         {
           "role": "hero",
           "type": "stock-photo",
           "source": "Pexels",
-          "pageUrl": "https://www.pexels.com/photo/close-up-shot-of-a-laptop-computer-12969403/",
-          "photographer": "Atlantic Ambience",
-          "photographerUrl": "https://www.pexels.com/@freestockpro/",
+          "pageUrl": "https://www.pexels.com/photo/man-sitting-at-the-desk-with-a-laptop-in-a-store-selling-leather-briefcases-and-bags-6648402/",
+          "photographer": "cottonbro studio",
+          "photographerUrl": "https://www.pexels.com/@cottonbro/",
           "license": "pexels",
-          "originalSize": "6000x4000 landscape",
-          "treatment": "Use as is, resized. Check the screen shows no third-party branding after cropping.",
+          "originalSize": "3945x5917 portrait",
+          "treatment": "Cropped by hand to the laptop, desk and shelves (extract 2400x1600 from top 1646 of the 2400px download). Replaced photo 12969403, which shows the retired version of Google Analytics.",
           "plannedFile": "src/assets/blog/google-analytics-4-small-business-hero.webp",
-          "alt": "A laptop shows an analytics dashboard with live data."
+          "alt": "A shop owner works on a laptop at a desk in front of shelves of leather bags."
         },
         {
           "role": "inline",
           "type": "branded-graphic",
           "source": "Generated locally",
           "license": "original",
-          "brief": "Three-step GA4 starter path: install the tag, mark key events (form sent, call click, WhatsApp click), read three monthly reports (traffic acquisition, pages, key events by source).",
+          "brief": "Three-step GA4 starter path: install the tag, mark key events (form sent, booking or order, WhatsApp or call tap), read three monthly reports (Traffic acquisition, Landing page, Pages and screens).",
           "plannedFile": "src/assets/blog/google-analytics-4-small-business-graphic.webp",
-          "alt": "A three-step Google Analytics 4 starter path: install the tag, mark key events and read three reports each month."
+          "alt": "Google Analytics 4 in three steps: install the Google tag, mark your key events and read three reports each month."
         },
         {
           "role": "inline",
           "type": "stock-photo",
           "source": "Pexels",
-          "pageUrl": "https://www.pexels.com/photo/close-up-photo-of-black-digital-tablet-on-brown-surface-10020092/",
-          "photographer": "weCare Media",
-          "photographerUrl": "https://www.pexels.com/@wecare-media-123880473/",
+          "pageUrl": "https://www.pexels.com/photo/african-american-entrepreneur-working-in-cafe-5647660/",
+          "photographer": "Ono Kosuki",
+          "photographerUrl": "https://www.pexels.com/@ono-kosuki/",
           "license": "pexels",
           "originalSize": "6000x4000 landscape",
-          "treatment": "Use as is, resized. Check the screen shows no third-party branding after cropping.",
+          "treatment": "Use as is, resized. Replaced photo 10020092, which shows a 2013 version of Google Analytics.",
           "plannedFile": "src/assets/blog/google-analytics-4-small-business-photo.webp",
-          "alt": "A tablet on a wooden surface shows a web analytics dashboard."
+          "alt": "A man writes notes beside an open laptop and a coffee at a café table."
         }
       ],
-      "statusNote": "Planned on 2026-12-19. Verify primary sources and photo pages again before writing."
+      "statusNote": "Published with the planned pubDate of 2026-12-22. Sources checked and committed on 2026-12-23."
     },
     {
       "order": 53,
