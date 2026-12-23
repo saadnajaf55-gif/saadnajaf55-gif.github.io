@@ -3627,10 +3627,10 @@
     },
     {
       "order": 53,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2026-12-23",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2026-12-23",
+      "file": "src/content/blog/landing-page-for-ads.md",
       "title": "How to build a landing page for your ads",
       "slug": "landing-page-for-ads",
       "category": "Websites & Online Shops",
@@ -3653,7 +3653,8 @@
       ],
       "primarySourcesToVerify": [
         "https://support.google.com/google-ads/answer/11776459",
-        "https://support.google.com/google-ads/answer/2404197"
+        "https://support.google.com/google-ads/answer/6167118",
+        "https://support.google.com/adspolicy/answer/6368661"
       ],
       "media": [
         {
@@ -3667,7 +3668,7 @@
           "originalSize": "5184x3456 landscape",
           "treatment": "Use as is, resized. Check the screen shows no third-party branding after cropping.",
           "plannedFile": "src/assets/blog/landing-page-for-ads-hero.webp",
-          "alt": "A computer monitor shows web design work in a studio."
+          "alt": "A computer monitor shows web page designs in progress."
         },
         {
           "role": "inline",
@@ -3676,7 +3677,7 @@
           "license": "original",
           "brief": "Annotated phone wireframe of a landing page for a made-up boiler or AC service: matching headline, one offer, proof, single button, short form, contact details. Labels explain each part.",
           "plannedFile": "src/assets/blog/landing-page-for-ads-graphic.webp",
-          "alt": "An annotated phone wireframe of a landing page for a made-up service, from headline to short form."
+          "alt": "A phone layout of a landing page for a made-up AC repair service, with six parts: a headline that repeats the ad, one clear offer, one main button, proof, a short form and contact details."
         },
         {
           "role": "inline",
@@ -3689,17 +3690,17 @@
           "originalSize": "4482x2992 landscape",
           "treatment": "Use as is, resized. Check the screen shows no third-party branding after cropping.",
           "plannedFile": "src/assets/blog/landing-page-for-ads-photo.webp",
-          "alt": "A laptop screen shows an online form ready to fill in."
+          "alt": "An order form is open on a laptop screen."
         }
       ],
-      "statusNote": "Planned on 2026-12-19. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-23 with a pubDate of 2026-12-23."
     },
     {
       "order": 54,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2026-12-24",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2026-12-24",
+      "file": "src/content/blog/meta-lead-ads-instant-forms.md",
       "title": "Meta lead ads: how to get enquiries with instant forms",
       "seoTitle": "Meta lead ads and instant forms explained",
       "slug": "meta-lead-ads-instant-forms",
@@ -3722,8 +3723,10 @@
         "https://www.jonloomer.com/instant-forms/"
       ],
       "primarySourcesToVerify": [
-        "https://developers.facebook.com/docs/marketing-api/guides/lead-ads/",
-        "https://www.facebook.com/business/ads/lead-ads"
+        "https://www.facebook.com/business/ads/ad-objectives/lead-generation/lead-ads-with-forms",
+        "https://www.facebook.com/business/help/179258984144385",
+        "https://en-gb.facebook.com/business/help/977482022303376",
+        "https://www.facebook.com/legal/leadgen/tos"
       ],
       "media": [
         {
@@ -3737,7 +3740,7 @@
           "originalSize": "6720x4480 landscape",
           "treatment": "Use as is, resized.",
           "plannedFile": "src/assets/blog/meta-lead-ads-instant-forms-hero.webp",
-          "alt": "A woman types on her smartphone indoors."
+          "alt": "A woman types on her smartphone."
         },
         {
           "role": "inline",
@@ -3746,7 +3749,7 @@
           "license": "original",
           "brief": "Phone mock-up of an instant form for a made-up cleaning company: intro, pre-filled name and phone, one qualifying question, privacy link, thank-you screen with a call button. Side note on calling back fast.",
           "plannedFile": "src/assets/blog/meta-lead-ads-instant-forms-graphic.webp",
-          "alt": "A phone mock-up of an instant form for a made-up cleaning company, from intro screen to thank-you screen."
+          "alt": "A phone layout of an instant form for a made-up cleaning company, with six parts: intro, contact details, one qualifying question, privacy policy, review step and thank-you screen."
         },
         {
           "role": "inline",
@@ -3759,17 +3762,17 @@
           "originalSize": "6000x4000 landscape",
           "treatment": "Use as is, resized.",
           "plannedFile": "src/assets/blog/meta-lead-ads-instant-forms-photo.webp",
-          "alt": "A businesswoman talks on the phone at her office desk."
+          "alt": "A businesswoman takes a phone call at her desk."
         }
       ],
-      "statusNote": "Planned on 2026-12-19. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-23 with a pubDate of 2026-12-24. The site shows it from the first build on or after that date."
     },
     {
       "order": 55,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2026-12-29",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2026-12-29",
+      "file": "src/content/blog/youtube-shorts-small-business.md",
       "title": "YouTube Shorts for small businesses: a starter guide",
       "seoTitle": "YouTube Shorts for small businesses",
       "slug": "youtube-shorts-small-business",
@@ -3792,7 +3795,10 @@
         "https://hibu.com/blog/marketing-tips/the-ins-and-outs-of-youtube-shorts-for-local-businesses"
       ],
       "primarySourcesToVerify": [
-        "https://support.google.com/youtube/answer/10059070"
+        "https://support.google.com/youtube/answer/10059070",
+        "https://support.google.com/youtube/answer/15424877",
+        "https://support.google.com/youtube/answer/13748639",
+        "https://support.google.com/youtube/answer/14075157"
       ],
       "media": [
         {
@@ -3806,7 +3812,7 @@
           "originalSize": "2258x3000 portrait",
           "treatment": "Crop to 3:2 landscape around the woman, phone and tripod.",
           "plannedFile": "src/assets/blog/youtube-shorts-small-business-hero.webp",
-          "alt": "A woman sets up a smartphone on a tripod to film in her kitchen."
+          "alt": "A person sets up a smartphone on a small tripod beside baking bowls."
         },
         {
           "role": "inline",
@@ -3815,30 +3821,30 @@
           "license": "original",
           "brief": "Three content pillars (teach, show, behind the scenes) with two illustrative Shorts ideas each for a made-up bakery, plus a 3-part structure strip: hook, value, next step.",
           "plannedFile": "src/assets/blog/youtube-shorts-small-business-graphic.webp",
-          "alt": "Three content pillars with Shorts ideas for a made-up bakery, and a hook, value and next-step structure."
+          "alt": "Three types of Shorts for a made-up bakery: teach, show and behind the scenes, with two ideas each. A panel explains how to build each one with a hook, value and a next step."
         },
         {
           "role": "inline",
           "type": "stock-photo",
           "source": "Pexels",
-          "pageUrl": "https://www.pexels.com/photo/close-up-of-a-smartphone-filming-a-man-in-studio-unboxing-a-package-17094502/",
-          "photographer": "Amar Preciado",
-          "photographerUrl": "https://www.pexels.com/@amar/",
+          "pageUrl": "https://www.pexels.com/photo/person-using-black-smartphone-8371391/",
+          "photographer": "Ron Lach",
+          "photographerUrl": "https://www.pexels.com/@ron-lach/",
           "license": "pexels",
-          "originalSize": "4000x6000 portrait",
-          "treatment": "Crop to 3:2 landscape around the phone screen and the man.",
+          "originalSize": "3324x4929 portrait",
+          "treatment": "Cropped by hand to the phone and hand (extract from top 530 of the 2400px download). Replaced photo 17094502, which shows a lighting brand logo.",
           "plannedFile": "src/assets/blog/youtube-shorts-small-business-photo.webp",
-          "alt": "A smartphone films a man unboxing a package in a studio."
+          "alt": "A person records a vertical video on a smartphone fixed to a stand."
         }
       ],
-      "statusNote": "Planned on 2026-12-19. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-23 with a pubDate of 2026-12-29. The site shows it from the first build on or after that date."
     },
     {
       "order": 56,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2026-12-30",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2026-12-30",
+      "file": "src/content/blog/logo-file-formats.md",
       "title": "Logo file formats explained: which ones you need",
       "seoTitle": "Logo file formats: SVG, PNG, PDF and more",
       "slug": "logo-file-formats",
@@ -3862,7 +3868,11 @@
       ],
       "primarySourcesToVerify": [
         "https://developer.mozilla.org/en-US/docs/Web/SVG",
-        "https://www.w3.org/Graphics/SVG/"
+        "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types",
+        "https://www.adobe.com/creativecloud/file-types/image/comparison/raster-vs-vector.html",
+        "https://www.adobe.com/creativecloud/file-types/image/vector/eps-file.html",
+        "https://support.google.com/business/answer/6103862",
+        "https://developers.google.com/search/docs/appearance/favicon-in-search"
       ],
       "media": [
         {
@@ -3874,9 +3884,9 @@
           "photographerUrl": "https://www.pexels.com/@nathanjhilton/",
           "license": "pexels",
           "originalSize": "4672x7008 portrait",
-          "treatment": "Crop to 3:2 landscape around the designer and tablet.",
+          "treatment": "Cropped by hand to the tablet and hands (extract from top 950 of the 2400px download).",
           "plannedFile": "src/assets/blog/logo-file-formats-hero.webp",
-          "alt": "A designer reviews a logo design on a tablet in a studio."
+          "alt": "A designer reviews a logo at several sizes on a tablet."
         },
         {
           "role": "inline",
@@ -3885,30 +3895,30 @@
           "license": "original",
           "brief": "Logo kit table as cards: SVG (website), PNG transparent (social, documents), PDF vector (print, signs), JPG (avoid for logos). Each card shows where it is used and whether it scales. Uses a neutral made-up mark, not a real logo.",
           "plannedFile": "src/assets/blog/logo-file-formats-graphic.webp",
-          "alt": "Cards comparing SVG, PNG, PDF and JPG logo files, with where each is used and whether it scales."
+          "alt": "Four logo formats and their uses: SVG for websites and design tools, PDF or EPS for printers and sign makers, PNG for social media and documents, and JPG only where other formats are not accepted."
         },
         {
           "role": "inline",
           "type": "stock-photo",
           "source": "Pexels",
-          "pageUrl": "https://www.pexels.com/photo/close-up-of-a-printed-photo-5727002/",
-          "photographer": "Deybson Mallony",
-          "photographerUrl": "https://www.pexels.com/@mallonymedia/",
+          "pageUrl": "https://www.pexels.com/photo/view-of-graphic-designers-studio-with-a-press-and-posters-6620972/",
+          "photographer": "Antoni Shkraba",
+          "photographerUrl": "https://www.pexels.com/@shkrabaanthony/",
           "license": "pexels",
-          "originalSize": "3260x2173 landscape",
-          "treatment": "Use as is, resized.",
+          "originalSize": "4000x6000 portrait",
+          "treatment": "Cropped by hand to the press (extract from top 1150 of the 2400px download). Replaced photo 5727002, which shows a printer brand logo.",
           "plannedFile": "src/assets/blog/logo-file-formats-photo.webp",
-          "alt": "A large-format printer prints artwork in a print studio."
+          "alt": "A vintage printing press in a print studio with posters on the wall."
         }
       ],
-      "statusNote": "Planned on 2026-12-19. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-23 with a pubDate of 2026-12-30. The site shows it from the first build on or after that date."
     },
     {
       "order": 57,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2026-12-31",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2026-12-31",
+      "file": "src/content/blog/apple-maps-bing-places-listings.md",
       "title": "How to get your business on Apple Maps and Bing",
       "seoTitle": "Get your business on Apple Maps and Bing Places",
       "slug": "apple-maps-bing-places-listings",
@@ -3919,7 +3929,7 @@
         "bing places for business",
         "add business to apple maps"
       ],
-      "angle": "Why listings outside Google matter (iPhone Maps, Siri, Bing-powered answers), claim on Apple Business Connect and Bing Places, import from Google where offered, keep name, address and phone identical, and note eligibility limits for service-area businesses.",
+      "angle": "Why listings outside Google matter (iPhone Maps, Siri, Bing-powered answers), claim on Apple Business (which replaced Apple Business Connect in April 2026) and Bing Places, import from Google where offered, keep name, address and phone identical, and note eligibility limits for service-area businesses.",
       "internalLinks": [
         "/blog/google-business-profile-setup-guide/",
         "/blog/local-seo-checklist/",
@@ -3931,9 +3941,12 @@
         "https://birdeye.com/blog/apple-business-connect/"
       ],
       "primarySourcesToVerify": [
-        "https://www.apple.com/newsroom/2023/01/introducing-apple-business-connect/",
-        "https://businessconnect.apple.com/",
-        "https://www.bingplaces.com/"
+        "https://www.apple.com/ci/newsroom/2026/03/introducing-apple-business/",
+        "https://support.apple.com/126603",
+        "https://support.apple.com/guide/business/add-a-single-location-abcb98816a34/web",
+        "https://support.apple.com/guide/business/sign-up-and-verify-your-organization-axm402206497/web",
+        "https://blogs.bing.com/search/October-2025/Introducing-the-New-Bing-Places-for-Business-Built-for-Business-Owners,-Powered-by-Research",
+        "https://whitespark.ca/guides/the-ultimate-guide-to-your-bing-places-listing/"
       ],
       "media": [
         {
@@ -3945,18 +3958,18 @@
           "photographerUrl": "https://www.pexels.com/@william-fortunato/",
           "license": "pexels",
           "originalSize": "4000x6000 portrait",
-          "treatment": "Crop to 3:2 landscape around the two men and the phone.",
+          "treatment": "Cropped by hand to the two men and the phone (extract from top 880 of the 2400px download).",
           "plannedFile": "src/assets/blog/apple-maps-bing-places-listings-hero.webp",
-          "alt": "Two young men with a bicycle check directions on a smartphone on a city street."
+          "alt": "Two men on a city street look up from a smartphone while finding their way."
         },
         {
           "role": "inline",
           "type": "branded-graphic",
           "source": "Generated locally",
           "license": "original",
-          "brief": "Listing consistency checklist across Google Business Profile, Apple Business Connect and Bing Places: name, address, phone, hours, category, website, photos. Ticks show the same details everywhere for a made-up shop.",
+          "brief": "Table of master listing details for a made-up florist: what to use on Google, Apple Maps and Bing, and what to avoid.",
           "plannedFile": "src/assets/blog/apple-maps-bing-places-listings-graphic.webp",
-          "alt": "A checklist showing the same name, address, phone and hours on Google, Apple Maps and Bing listings for a made-up shop."
+          "alt": "A table for a made-up florist showing which details to use on every listing, such as one exact business name and one main phone number, and what to avoid, such as adding keywords to the name."
         },
         {
           "role": "inline",
@@ -3967,12 +3980,12 @@
           "photographerUrl": "https://www.pexels.com/@cottonbro/",
           "license": "pexels",
           "originalSize": "2333x3500 portrait",
-          "treatment": "Crop to 3:2 landscape around the open sign.",
+          "treatment": "Cropped by hand to the open sign (extract from top 1200 of the 2333px download).",
           "plannedFile": "src/assets/blog/apple-maps-bing-places-listings-photo.webp",
-          "alt": "An open sign hangs in a shop’s glass door."
+          "alt": "An open sign hangs in a shop's glass door."
         }
       ],
-      "statusNote": "Planned on 2026-12-19. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-23 with a pubDate of 2026-12-31. The site shows it from the first build on or after that date."
     },
     {
       "order": 58,
