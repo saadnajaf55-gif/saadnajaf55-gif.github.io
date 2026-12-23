@@ -94,3 +94,35 @@ test('direct WhatsApp contact remains available without JavaScript', async ({ br
   await expect(page.getByRole('button', { name: 'Send' })).toBeDisabled();
   await page.close();
 });
+
+for (const colorScheme of ['light', 'dark']) {
+  test(`business details links stay readable and keyboard accessible in ${colorScheme} mode`, async ({
+    page,
+    browserName,
+  }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    const tabNext = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
+    for (const path of ['/', '/contact/']) {
+      await page.goto(path);
+      const contact = page.getByRole('region', { name: 'Contact SK Visual Studio' });
+      const links = [
+        contact.getByRole('link', { name: /Call \+92/ }),
+        contact.getByRole('link', { name: 'View SK Visual Studio on Google Maps' }),
+        contact.getByRole('link', { name: 'Leave a Google review' }),
+      ];
+      for (const width of [320, 639, 640, 768, 1023, 1024, 1280]) {
+        await page.setViewportSize({ width, height: 850 });
+        await expect(contact).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+        await contact.getByRole('link', { name: 'Chat on WhatsApp' }).focus();
+        for (const link of links) {
+          await page.keyboard.press(tabNext);
+          await expect(link).toBeFocused();
+          await expect(link).toHaveCSS('outline-style', 'solid');
+          await expect(link).toBeInViewport();
+          expect((await link.boundingBox()).height).toBeGreaterThanOrEqual(44);
+        }
+      }
+    }
+  });
+}

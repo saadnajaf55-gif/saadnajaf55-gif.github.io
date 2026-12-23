@@ -1,18 +1,17 @@
 import {
   brandDescription,
   brandLogo,
+  businessProfile,
   siteName,
   socialCard,
   socialProfiles,
 } from '../data/brand.js';
-import { whatsappBusinessNumber } from '../data/booking.js';
-import { locations } from '../data/location.ts';
 
 export { siteName };
 
 export const indexDirective = 'index, follow, max-image-preview:large';
 
-export function siteOrigin(value = 'https://saadnajaf55-gif.github.io') {
+export function siteOrigin(value = 'https://skvisualstudio.com') {
   const url = new URL(value);
   if (url.protocol !== 'https:' || url.href !== url.origin + '/') {
     throw new Error(
@@ -61,6 +60,9 @@ export function metadata(site, pathname, page) {
   const image = article?.image && new URL(article.image.src, site).href;
   const preview = article?.image ?? socialCard;
   const previewUrl = new URL(preview.src, site).href;
+  const { telephone, hours } = businessProfile;
+  const contactPage = pathname === '/contact/';
+  const businessDetailsPage = pathname === '/' || contactPage;
   const author =
     article?.author === siteName ? publisher : { '@type': 'Person', name: article?.author };
   const graph = {
@@ -78,13 +80,22 @@ export function metadata(site, pathname, page) {
           width: brandLogo.width,
           height: brandLogo.height,
         },
-        sameAs: socialProfiles.map(({ href }) => href),
+        sameAs: [...socialProfiles.map(({ href }) => href), businessProfile.mapsHref],
+        ...(businessDetailsPage && { telephone, image: new URL(socialCard.src, site).href }),
         contactPoint: {
           '@type': 'ContactPoint',
           contactType: 'customer service',
-          telephone: `+${whatsappBusinessNumber}`,
+          telephone,
+          ...(businessDetailsPage && {
+            hoursAvailable: {
+              '@type': 'OpeningHoursSpecification',
+              dayOfWeek: hours.dayOfWeek,
+              opens: hours.opens,
+              closes: hours.closes,
+            },
+          }),
         },
-        areaServed: locations.map(({ name }) => ({ '@type': 'Country', name })),
+        areaServed: businessProfile.serviceAreas.map((name) => ({ '@type': 'Country', name })),
       },
       {
         '@type': 'WebSite',
@@ -95,13 +106,15 @@ export function metadata(site, pathname, page) {
         inLanguage: 'en',
       },
       {
-        '@type': 'WebPage',
+        '@type': contactPage ? 'ContactPage' : 'WebPage',
         '@id': canonical + '#webpage',
         url: canonical,
         name: title,
         description,
         inLanguage: 'en',
         isPartOf: website,
+        ...(pathname === '/' && { mainEntity: publisher }),
+        ...(contactPage && { about: publisher }),
         ...(article && { mainEntity: articleId, breadcrumb: breadcrumbsId }),
         ...(service && { mainEntity: serviceId, breadcrumb: breadcrumbsId }),
       },

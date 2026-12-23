@@ -3,12 +3,12 @@ import HomeHero from '../components/HomeHero.astro';
 import ServiceCards from '../components/ServiceCards.astro';
 import StarterPackages from '../components/StarterPackages.astro';
 import ContactSection from '../components/ContactSection.astro';
+import { businessServiceAreaLabel, siteName } from '../data/brand.js';
 import { servicesHref } from '../data/navigation.js';
 import { services } from '../data/services.js';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
-const description =
-  'We’re a digital agency that helps you attract the right customers and turn their interest into enquiries and sales.';
+const description = `${siteName} is a digital marketing agency helping small businesses grow across the ${businessServiceAreaLabel}.`;
 const page = {
   indexable: true,
   title: 'Digital marketing, branding and websites | SK Visual Studio',

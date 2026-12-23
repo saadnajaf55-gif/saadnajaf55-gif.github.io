@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { load } from 'cheerio';
 import { services } from '../../src/data/services.js';
 import { locations } from '../../src/data/location';
+import { siteOrigin } from '../../src/lib/search.js';
 
 test.use({ javaScriptEnabled: false });
 
@@ -10,7 +11,7 @@ test('search engines can read indexing decisions and public answers without Java
   request,
 }) => {
   test.setTimeout(120_000);
-  const origin = new URL(process.env.SITE_URL ?? 'https://saadnajaf55-gif.github.io').origin;
+  const origin = siteOrigin(process.env.SITE_URL);
   const response = await request.get('/robots.txt');
   expect(response.ok()).toBe(true);
   const robots = await response.text();
@@ -149,10 +150,51 @@ test('search engines can read indexing decisions and public answers without Java
   }
 });
 
+test('the website exposes the Business Profile details and official listing without JavaScript', async ({
+  page,
+  request,
+}) => {
+  const map =
+    'https://www.google.com/maps/place/SK+Visual+Studio/data=!4m2!3m1!1s0x0:0x17e507ed710c3223';
+  const review = 'https://g.page/r/CSMyDHHtB-UXECE/review';
+  const countries = ['United States', 'United Kingdom', 'Canada', 'Australia', 'Pakistan'];
+  for (const path of ['/', '/contact/']) {
+    await page.goto(path);
+    const contact = page.getByRole('region', { name: 'Contact SK Visual Studio' });
+    for (const country of countries) await expect(contact).toContainText(country);
+    await expect(contact).toContainText('Open 24 hours every day');
+    await expect(contact.getByRole('link', { name: /\+92/ })).toHaveAttribute(
+      'href',
+      'tel:+923144245331',
+    );
+    await expect(
+      contact.getByRole('link', { name: 'View SK Visual Studio on Google Maps' }),
+    ).toHaveAttribute('href', map);
+    await expect(contact.getByRole('link', { name: 'Leave a Google review' })).toHaveAttribute(
+      'href',
+      review,
+    );
+    const answer = page.locator('main p[data-answer]');
+    await expect(answer).toContainText('SK Visual Studio');
+    const graph = JSON.parse(
+      await page.locator('script[type="application/ld+json"]').textContent(),
+    )['@graph'];
+    expect(graph.find((node) => node['@type'] === 'Organization')).toMatchObject({
+      sameAs: expect.arrayContaining([map]),
+      telephone: '+923144245331',
+      areaServed: countries.map((name) => ({ '@type': 'Country', name })),
+    });
+  }
+  const llms = await (await request.get('/llms.txt')).text();
+  expect(llms).toContain(map);
+  expect(llms).toContain('Open 24 hours every day');
+  expect(llms).toContain('+923144245331');
+});
+
 test('country pages declare reciprocal English alternates and USA is the fallback', async ({
   page,
 }) => {
-  const origin = new URL(process.env.SITE_URL ?? 'https://saadnajaf55-gif.github.io').origin;
+  const origin = siteOrigin(process.env.SITE_URL);
   const markets = {
     'en-US': '/services/',
     'en-GB': '/services/uk/',

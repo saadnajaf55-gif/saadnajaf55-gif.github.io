@@ -19,7 +19,7 @@ test('server-rendered hero shows the video still and WhatsApp booking link', asy
     'Your partner in business growth',
   );
   await expect(page.locator('[data-answer]')).toHaveText(
-    'We’re a digital agency that helps you attract the right customers and turn their interest into enquiries and sales.',
+    'SK Visual Studio is a digital marketing agency helping small businesses grow across the United States, United Kingdom, Canada, Australia and Pakistan.',
   );
   await expect(page.getByText('Packages from $99/month + VAT')).toBeVisible();
   await expect(page.getByText('One-time setup fee from $249 + VAT.')).toBeVisible();

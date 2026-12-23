@@ -2,7 +2,6 @@ import { expect, it } from 'vitest';
 import { metadata, siteOrigin } from '../../src/lib/search.js';
 import { auditPage, discoveryFiles } from '../../scripts/discovery.mjs';
 import { socialProfiles } from '../../src/data/brand.js';
-import { locations } from '../../src/data/location.ts';
 
 const site = 'https://studio.example';
 const page = {
@@ -10,6 +9,14 @@ const page = {
   description: 'SK Visual Studio designs websites for small businesses.',
   indexable: true,
 };
+const googleMapsHref =
+  'https://www.google.com/maps/place/SK+Visual+Studio/data=!4m2!3m1!1s0x0:0x17e507ed710c3223';
+const googleReviewHref = 'https://g.page/r/CSMyDHHtB-UXECE/review';
+
+it('defaults to the website listed on the Business Profile and supports an alternate origin', () => {
+  expect(siteOrigin()).toBe('https://skvisualstudio.com');
+  expect(siteOrigin(site)).toBe(site);
+});
 
 it.each(['http://localhost:4321', 'https://host/path', 'https://user@host', 'https://host?q=1'])(
   'rejects an invalid production origin %s',
@@ -62,15 +69,47 @@ it('connects a canonical page to its site and publisher and safely embeds JSON-L
   );
 });
 
-it('identifies the organisation with its logo, profiles, contact number and markets', () => {
+it('identifies the organisation with its logo, profiles, contact number and verified service areas', () => {
   const graph = JSON.parse(metadata(site, '/', page).jsonLd)['@graph'];
-  expect(graph.find((node) => node['@type'] === 'Organization')).toMatchObject({
+  const organization = graph.find((node) => node['@type'] === 'Organization');
+  expect(organization).toMatchObject({
     logo: { '@type': 'ImageObject', url: `${site}/logo.png`, width: 600, height: 350 },
-    sameAs: socialProfiles.map(({ href }) => href),
+    image: `${site}/social-card.png`,
+    sameAs: [...socialProfiles.map(({ href }) => href), googleMapsHref],
     description: expect.stringContaining('digital marketing agency'),
-    contactPoint: { '@type': 'ContactPoint', telephone: '+923144245331' },
-    areaServed: locations.map(({ name }) => ({ '@type': 'Country', name })),
+    telephone: '+923144245331',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '+923144245331',
+      hoursAvailable: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '00:00',
+        closes: '23:59',
+      },
+    },
+    areaServed: ['United States', 'United Kingdom', 'Canada', 'Australia', 'Pakistan'].map(
+      (name) => ({
+        '@type': 'Country',
+        name,
+      }),
+    ),
   });
+  expect(organization.sameAs).not.toContain(googleReviewHref);
+  expect(organization).not.toHaveProperty('address');
+  expect(organization).not.toHaveProperty('geo');
+  expect(organization).not.toHaveProperty('aggregateRating');
+  expect(graph.find((node) => node['@type'] === 'WebPage').mainEntity).toEqual({
+    '@id': `${site}/#organization`,
+  });
+  const contactGraph = JSON.parse(metadata(site, '/contact/', page).jsonLd)['@graph'];
+  expect(contactGraph.find((node) => node['@type'] === 'ContactPage')).toMatchObject({
+    about: { '@id': `${site}/#organization` },
+  });
+  const secondaryGraph = JSON.parse(metadata(site, '/packages/', page).jsonLd)['@graph'];
+  const secondaryOrganization = secondaryGraph.find((node) => node['@type'] === 'Organization');
+  expect(secondaryOrganization.sameAs).toContain(googleMapsHref);
+  expect(secondaryOrganization.contactPoint).not.toHaveProperty('hoursAvailable');
 });
 
 it('gives pages without their own image the shared social card', () => {
@@ -168,6 +207,26 @@ it('omits excluded routes and waits for public pages before announcing a sitemap
   expect(files['sitemap.xml']).toContain('<loc>https://studio.example/</loc>');
   expect(files['llms.txt']).toContain('We design websites for small businesses.');
   expect(JSON.stringify(files)).not.toContain('draft');
+});
+
+it('includes the Google listing in the text index when a public page links to it visibly', () => {
+  const home = auditPage(
+    site,
+    '/',
+    documentFor('/').replace(
+      '</main>',
+      `<a href="${googleMapsHref}">Google Business Profile</a></main>`,
+    ),
+  );
+  expect(discoveryFiles(site, [home])['llms.txt']).toContain(
+    `[SK Visual Studio on Google Maps](<${googleMapsHref}>)`,
+  );
+  const hidden = auditPage(
+    site,
+    '/',
+    documentFor('/').replace('</main>', `<a hidden href="${googleMapsHref}">Profile</a></main>`),
+  );
+  expect(discoveryFiles(site, [hidden])['llms.txt']).not.toContain(googleMapsHref);
 });
 
 it('rejects an indexable error document and keeps excluded errors out of discovery files', () => {

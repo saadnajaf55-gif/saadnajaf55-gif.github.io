@@ -3,7 +3,7 @@ import { auditMarkup } from './quality.mjs';
 import { load } from 'cheerio';
 import { indexDirective, metadata, siteName } from '../src/lib/search.js';
 import { formatPostDate } from '../src/lib/blog-posts.js';
-import { brandLogo } from '../src/data/brand.js';
+import { brandLogo, businessProfile } from '../src/data/brand.js';
 import { services } from '../src/data/services.js';
 import { marketAvailability } from '../src/data/service-locations.js';
 import { serviceLocations, serviceLocationPage } from '../src/lib/service-markets.ts';
@@ -227,6 +227,7 @@ export function auditPage(site, pathname, html) {
       marketOverview: true,
     }),
     ...(article && { published: article.published, updated: article.updated }),
+    ...($(`main a[href="${businessProfile.mapsHref}"]`).text().trim() && { googleProfile: true }),
     images: [expected.meta['og:image'], new URL(brandLogo.src, site).href],
   };
 }
@@ -295,12 +296,15 @@ export function discoveryFiles(site, results) {
     ({ heading, canonical, answer }) =>
       `- [${markdown(heading)}](<${canonical}>) — ${markdown(answer)}`,
   );
+  const profile = pages.some(({ googleProfile }) => googleProfile)
+    ? `## Business profile\n\n- [${siteName} on Google Maps](<${businessProfile.mapsHref}>) — Business information and reviews.\n\n`
+    : '';
   return {
     'robots.txt': `${robots}\nSitemap: ${site}/sitemap.xml\n`,
     'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.join('\n')}
 </urlset>\n`,
-    'llms.txt': `# ${siteName}\n\n## Pages\n\n${entries.join('\n')}\n`,
+    'llms.txt': `# ${siteName}\n\n${profile}## Pages\n\n${entries.join('\n')}\n`,
   };
 }

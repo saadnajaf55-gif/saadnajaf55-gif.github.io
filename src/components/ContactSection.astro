@@ -4,6 +4,7 @@ import '@fontsource/source-serif-4/latin-600.css';
 import ContactForm from './ContactForm.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 import { bookingHref } from '../data/booking.js';
+import { businessProfile, businessServiceAreaLabel } from '../data/brand.js';
 
 interface Props {
   description: string;
@@ -58,6 +59,27 @@ const Subheading = isPage ? 'h2' : 'h3';
           ><WhatsAppIcon /> Chat on WhatsApp</a
         >
         <span id="contact-new-tab" class="sr-only">Opens in a new tab.</span>
+      </div>
+      <div class="mt-6 border-t border-current/20 pt-6">
+        <Subheading class="text-xl font-bold">Business details</Subheading>
+        <p class="mt-3 max-w-[48ch] leading-relaxed">
+          We provide digital marketing services remotely across the {businessServiceAreaLabel}.
+          {!isPage && ` ${businessProfile.hours.label}.`}
+        </p>
+        <div class="mt-2 flex flex-col items-start">
+          <a
+            class="inline-flex min-h-12 items-center rounded-sm font-bold underline underline-offset-4 hover:decoration-2"
+            href={`tel:${businessProfile.telephone}`}>Call {businessProfile.telephone}</a
+          >
+          <a
+            class="inline-flex min-h-12 items-center rounded-sm font-bold underline underline-offset-4 hover:decoration-2"
+            href={businessProfile.mapsHref}>View SK Visual Studio on Google Maps</a
+          >
+          <a
+            class="inline-flex min-h-12 items-center rounded-sm font-bold underline underline-offset-4 hover:decoration-2"
+            href={businessProfile.reviewHref}>Leave a Google review</a
+          >
+        </div>
       </div>
     </div>
     <ContactForm heading={Subheading} />
