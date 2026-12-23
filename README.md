@@ -194,7 +194,7 @@ The four section destinations currently use heading-only placeholders in `src/pa
 
 ### How the checks work
 
-- `src/lib/search.js` and `SearchHead.astro` create canonical URLs and indexing directives. Public pages also receive descriptions, Open Graph and Twitter card metadata, and a JSON-LD graph linking the organisation, website and page.
+- `src/lib/search.js` and `SearchHead.astro` create canonical URLs and indexing directives. Public pages also receive descriptions, Open Graph and Twitter card metadata, and a JSON-LD graph linking the organisation, website and page. Pages without a featured image share `public/social-card.png`. The organisation entry uses `public/logo.png` and the profiles in `src/data/brand.js`. Article sitemap entries carry their publication or revision date.
 - `scripts/search-integration.mjs` runs `scripts/discovery.mjs` on every HTML file after Astro builds it. Missing or conflicting metadata, missing image alt attributes, invalid page structure, duplicate titles or descriptions, broken page links and unreachable public pages fail the build. The browser suite checks the public answers with JavaScript disabled.
 - `pnpm build` produces `dist/robots.txt`. Once there is public content, it also writes `sitemap.xml` and a supplementary `llms.txt` from the audited URLs and visible answers. Inspect these files with `pnpm preview`. The development server skips the production build hook.
 - The default production origin is `https://saadnajaf55-gif.github.io`. If a custom domain is confirmed, set the `SITE_URL` environment variable in the build process to its HTTPS origin. Run `SITE_URL=https://studio.example pnpm verify` to test an override. Replace the example with the actual domain before a release.

@@ -99,7 +99,9 @@ test('search engines can read indexing decisions and public answers without Java
           expect(response.ok(), location.pathname).toBe(true);
           const document = load(await response.text(), { scriptingEnabled: false });
           expect(document('head link[rel="canonical"]').attr('href'), location.pathname).toBe(url);
-          expect(document('head meta[name="robots"]').attr('content')).toBe('index, follow');
+          expect(document('head meta[name="robots"]').attr('content')).toBe(
+            'index, follow, max-image-preview:large',
+          );
           expect(document('main h1').length).toBe(1);
           expect(document('main p[data-answer]').text().trim()).toBeTruthy();
           expect(document('body > main + footer').length).toBe(1);

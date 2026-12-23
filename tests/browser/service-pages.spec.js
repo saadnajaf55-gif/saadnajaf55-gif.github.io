@@ -20,7 +20,10 @@ test('all services have dedicated indexable pages with package and location link
     await page.goto(`/services/${id}/`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     await expect(page.locator('main p[data-answer]')).toBeVisible();
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'index, follow, max-image-preview:large',
+    );
     await expect(
       page.getByRole('region', { name: 'Relevant packages' }).getByRole('link').first(),
     ).toHaveAttribute('href', /^\/packages\/#/);

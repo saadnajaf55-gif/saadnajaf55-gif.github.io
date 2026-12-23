@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { auditPage } from '../../scripts/discovery.mjs';
 import { load } from 'cheerio';
@@ -17,6 +17,11 @@ it('builds public routes through the real layout and generates discovery files o
   expect(read('index.html')).toContain('id="main-content"');
   expect(read('robots.txt')).toContain('Sitemap: https://studio.example/sitemap.xml');
   expect(read('sitemap.xml')).toContain('<loc>https://studio.example/services/</loc>');
+  expect(read('sitemap.xml')).toContain(
+    '<loc>https://studio.example/blog/fixture-branding-guide/</loc><lastmod>2025-04-01</lastmod>',
+  );
+  for (const file of ['social-card.png', 'logo.png'])
+    expect(existsSync(`tests/fixtures/dist/${file}`)).toBe(true);
   expect(read('llms.txt')).toContain('SK Visual Studio designs graphics, videos and websites.');
   expect(read('services/index.html')).toContain('https://studio.example/services/#webpage');
   expect(read('blog/index.html')).toContain('https://studio.example/rss.xml');
@@ -44,7 +49,9 @@ it('builds public routes through the real layout and generates discovery files o
   expect(textArticle.author).toEqual({ '@type': 'Person', name: 'Fixture Editorial Author' });
   expect(textArticle).not.toHaveProperty('image');
   expect(textArticle).not.toHaveProperty('dateModified');
-  expect(withoutImage('meta[property="og:image"]')).toHaveLength(0);
+  expect(withoutImage('meta[property="og:image"]').attr('content')).toBe(
+    'https://studio.example/social-card.png',
+  );
   $('[data-article-author]').text('Incorrect author');
   expect(() =>
     auditPage('https://studio.example', '/blog/fixture-branding-guide/', $.html()),

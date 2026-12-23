@@ -1,6 +1,16 @@
-import { siteName } from '../data/brand.js';
+import {
+  brandDescription,
+  brandLogo,
+  siteName,
+  socialCard,
+  socialProfiles,
+} from '../data/brand.js';
+import { whatsappBusinessNumber } from '../data/booking.js';
+import { locations } from '../data/location.ts';
 
 export { siteName };
+
+export const indexDirective = 'index, follow, max-image-preview:large';
 
 export function siteOrigin(value = 'https://saadnajaf55-gif.github.io') {
   const url = new URL(value);
@@ -49,12 +59,33 @@ export function metadata(site, pathname, page) {
   const serviceId = { '@id': canonical + '#service' };
   const breadcrumbsId = { '@id': canonical + '#breadcrumbs' };
   const image = article?.image && new URL(article.image.src, site).href;
+  const preview = article?.image ?? socialCard;
+  const previewUrl = new URL(preview.src, site).href;
   const author =
     article?.author === siteName ? publisher : { '@type': 'Person', name: article?.author };
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Organization', ...publisher, name: siteName, url: site + '/' },
+      {
+        '@type': 'Organization',
+        ...publisher,
+        name: siteName,
+        url: site + '/',
+        description: brandDescription,
+        logo: {
+          '@type': 'ImageObject',
+          url: new URL(brandLogo.src, site).href,
+          width: brandLogo.width,
+          height: brandLogo.height,
+        },
+        sameAs: socialProfiles.map(({ href }) => href),
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'customer service',
+          telephone: `+${whatsappBusinessNumber}`,
+        },
+        areaServed: locations.map(({ name }) => ({ '@type': 'Country', name })),
+      },
       {
         '@type': 'WebSite',
         ...website,
@@ -139,14 +170,14 @@ export function metadata(site, pathname, page) {
     title,
     canonical,
     meta: {
-      robots: 'index, follow',
+      robots: indexDirective,
       description,
       'og:type': article ? 'article' : 'website',
       'og:site_name': siteName,
       'og:url': canonical,
       'og:title': title,
       'og:description': description,
-      'twitter:card': image ? 'summary_large_image' : 'summary',
+      'twitter:card': 'summary_large_image',
       'twitter:title': title,
       'twitter:description': description,
       ...(article && {
@@ -154,13 +185,14 @@ export function metadata(site, pathname, page) {
         'article:section': article.category,
         ...(article.updated && { 'article:modified_time': article.updated }),
       }),
-      ...(image &&
-        article?.image && {
-          'og:image': image,
-          'og:image:alt': article.image.alt,
-          'twitter:image': image,
-          'twitter:image:alt': article.image.alt,
-        }),
+      'og:image': previewUrl,
+      'og:image:alt': preview.alt,
+      ...(preview === socialCard && {
+        'og:image:width': String(socialCard.width),
+        'og:image:height': String(socialCard.height),
+      }),
+      'twitter:image': previewUrl,
+      'twitter:image:alt': preview.alt,
     },
     // The HTML parser recognises a closing script tag even inside a JSON string.
     jsonLd: JSON.stringify(graph).replaceAll('<', '\\u003c'),

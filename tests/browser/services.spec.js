@@ -130,9 +130,12 @@ test('the Services destination presents six categories and an indexable answer',
 }) => {
   await page.goto('/services/');
   const main = page.getByRole('main');
-  await expect(page).toHaveTitle(`${pageTitle} | SK Visual Studio`);
+  await expect(page).toHaveTitle('Digital marketing services in USA | SK Visual Studio');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', intro);
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    'content',
+    'index, follow, max-image-preview:large',
+  );
   await expect(page.getByRole('heading', { level: 1 })).toHaveText([pageTitle]);
   await expect(main.locator('p[data-answer]')).toHaveText(intro);
   await expect(main.locator('p[data-answer]')).toBeVisible();

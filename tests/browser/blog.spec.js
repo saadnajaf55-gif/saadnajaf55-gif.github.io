@@ -11,7 +11,10 @@ test('the public blog index is crawlable only when articles are published', asyn
   await expect(page.locator('head link[type="application/rss+xml"]')).toHaveCount(1);
   const articles = page.getByRole('link', { name: /Read article/ });
   if (await articles.count()) {
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'index, follow, max-image-preview:large',
+    );
     await expect(page.locator('main p[data-answer]')).toBeVisible();
   } else {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');

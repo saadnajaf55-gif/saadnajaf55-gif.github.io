@@ -15,7 +15,10 @@ test('published fixture articles render and navigate without JavaScript', async 
     viewport: { width: 390, height: 850 },
   });
   await page.goto('/blog/');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    'content',
+    'index, follow, max-image-preview:large',
+  );
   await expect(page.getByRole('link', { name: /Read article/ })).toHaveText([
     /Fixture local marketing article/,
     /Fixture branding guide/,

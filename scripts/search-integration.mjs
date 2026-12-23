@@ -26,6 +26,13 @@ export function searchIntegration(site) {
           if (files.includes(file))
             throw new Error(`Remove the hand-written ${file}. Search generates it.`);
         }
+        const built = new Set(files.map((file) => '/' + file.split(sep).join('/')));
+        for (const { pathname, images = [] } of pages) {
+          for (const image of images) {
+            if (!built.has(decodeURI(new URL(image).pathname)))
+              throw new Error(`${pathname} references missing image ${image}`);
+          }
+        }
         const output = discoveryFiles(site, pages);
         const blog = pages.find(({ pathname }) => pathname === '/blog/');
         if (blog) {

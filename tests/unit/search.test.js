@@ -1,6 +1,8 @@
 import { expect, it } from 'vitest';
 import { metadata, siteOrigin } from '../../src/lib/search.js';
 import { auditPage, discoveryFiles } from '../../scripts/discovery.mjs';
+import { socialProfiles } from '../../src/data/brand.js';
+import { locations } from '../../src/data/location.ts';
 
 const site = 'https://studio.example';
 const page = {
@@ -58,6 +60,69 @@ it('connects a canonical page to its site and publisher and safely embeds JSON-L
       '@id': site + '/#organization',
     }),
   );
+});
+
+it('identifies the organisation with its logo, profiles, contact number and markets', () => {
+  const graph = JSON.parse(metadata(site, '/', page).jsonLd)['@graph'];
+  expect(graph.find((node) => node['@type'] === 'Organization')).toMatchObject({
+    logo: { '@type': 'ImageObject', url: `${site}/logo.png`, width: 600, height: 350 },
+    sameAs: socialProfiles.map(({ href }) => href),
+    description: expect.stringContaining('digital marketing agency'),
+    contactPoint: { '@type': 'ContactPoint', telephone: '+923144245331' },
+    areaServed: locations.map(({ name }) => ({ '@type': 'Country', name })),
+  });
+});
+
+it('gives pages without their own image the shared social card', () => {
+  const { meta } = metadata(site, '/', page);
+  expect(meta).toMatchObject({
+    'og:image': `${site}/social-card.png`,
+    'og:image:width': '1200',
+    'og:image:height': '630',
+    'og:image:alt': 'SK Visual Studio logo',
+    'twitter:card': 'summary_large_image',
+    'twitter:image': `${site}/social-card.png`,
+  });
+  const article = {
+    headline: 'Guide',
+    summary: 'A guide.',
+    author: 'SK Visual Studio',
+    category: 'Branding',
+    tags: [],
+    published: '2026-01-01T00:00:00.000Z',
+    image: { src: '/hero.webp', alt: 'A hero' },
+  };
+  const own = metadata(site, '/blog/guide/', { ...page, article }).meta;
+  expect(own['og:image']).toBe(`${site}/hero.webp`);
+  expect(own['og:image:alt']).toBe('A hero');
+  expect(own).not.toHaveProperty('og:image:width');
+});
+
+it('allows search engines to show large image previews on indexable pages', () => {
+  expect(metadata(site, '/', page).meta.robots).toBe('index, follow, max-image-preview:large');
+});
+
+it('dates only pages with a known publication or revision date in the sitemap', () => {
+  const home = auditPage(
+    site,
+    '/',
+    documentFor('/').replace('</main>', '<a href="/a/">A</a><a href="/b/">B</a></main>'),
+  );
+  const extra = (name) =>
+    auditPage(
+      site,
+      `/${name}/`,
+      documentFor(`/${name}/`, { ...page, title: name, description: `About ${name}.` }),
+    );
+  const published = '2026-01-01T00:00:00.000Z';
+  const sitemap = discoveryFiles(site, [
+    home,
+    { ...extra('a'), published },
+    { ...extra('b'), published, updated: '2026-02-01T00:00:00.000Z' },
+  ])['sitemap.xml'];
+  expect(sitemap).toContain(`<loc>${site}/</loc></url>`);
+  expect(sitemap).toContain(`<loc>${site}/a/</loc><lastmod>2026-01-01</lastmod>`);
+  expect(sitemap).toContain(`<loc>${site}/b/</loc><lastmod>2026-02-01</lastmod>`);
 });
 
 function documentFor(path, options = page) {

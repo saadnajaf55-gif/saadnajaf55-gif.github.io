@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { auditMarkup } from './quality.mjs';
 import { load } from 'cheerio';
-import { metadata, siteName } from '../src/lib/search.js';
+import { indexDirective, metadata, siteName } from '../src/lib/search.js';
 import { formatPostDate } from '../src/lib/blog-posts.js';
+import { brandLogo } from '../src/data/brand.js';
 import { services } from '../src/data/services.js';
 import { marketAvailability } from '../src/data/service-locations.js';
 import { serviceLocations, serviceLocationPage } from '../src/lib/service-markets.ts';
@@ -28,7 +29,7 @@ export function auditPage(site, pathname, html) {
     'Remove separate googlebot or bingbot overrides',
   );
   const robots = one('meta[name="robots"]').attr('content');
-  const indexable = robots === 'index, follow';
+  const indexable = robots === indexDirective;
   if (pathname === '/404.html')
     check(robots === 'noindex, follow', 'The 404 error page must be noindex');
   const description = indexable ? one('meta[name="description"]').attr('content') : undefined;
@@ -225,7 +226,8 @@ export function auditPage(site, pathname, html) {
     ...($('main[data-market-overview],main [data-market-overview]').length && {
       marketOverview: true,
     }),
-    ...(article && { published: article.published }),
+    ...(article && { published: article.published, updated: article.updated }),
+    images: [expected.meta['og:image'], new URL(brandLogo.src, site).href],
   };
 }
 
@@ -283,9 +285,12 @@ export function discoveryFiles(site, results) {
     }
   }
   checkNavigation(pages, results);
-  const urls = pages.map(
-    ({ canonical }) => `  <url><loc>${canonical.replaceAll('&', '&amp;')}</loc></url>`,
-  );
+  // Only articles carry verified dates. A build date would be a misleading lastmod.
+  const urls = pages.map(({ canonical, published, updated }) => {
+    const modified = updated ?? published;
+    const lastmod = modified ? `<lastmod>${modified.slice(0, 10)}</lastmod>` : '';
+    return `  <url><loc>${canonical.replaceAll('&', '&amp;')}</loc>${lastmod}</url>`;
+  });
   const entries = pages.map(
     ({ heading, canonical, answer }) =>
       `- [${markdown(heading)}](<${canonical}>) — ${markdown(answer)}`,

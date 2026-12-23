@@ -87,7 +87,10 @@ test('all ten plans and their comparison are available with JavaScript disabled'
   await page.goto('/packages/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
   await expect(page.locator('main p[data-answer]')).toBeVisible();
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'index, follow');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    'content',
+    'index, follow, max-image-preview:large',
+  );
   await expect(categoryNav(page).getByRole('link')).toHaveText([
     'Web Development',
     'Digital Marketing & Social Media',
