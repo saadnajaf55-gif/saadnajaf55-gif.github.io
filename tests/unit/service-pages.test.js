@@ -5,7 +5,7 @@ import { serviceLocationEntries, marketAvailability } from '../../src/data/servi
 import { publishedLocationPages, servicePackages } from '../../src/lib/service-pages.js';
 import { serviceHref, serviceLocationHref } from '../../src/data/navigation.js';
 import { locations } from '../../src/data/location';
-import { serviceLocations } from '../../src/lib/service-markets';
+import { serviceLocationPage, serviceLocations } from '../../src/lib/service-markets';
 
 describe('service publication', () => {
   it('has details and applicable package prices for every service', () => {
@@ -20,10 +20,10 @@ describe('service publication', () => {
 
   it('publishes only explicitly approved, substantive combinations in marketed countries', () => {
     const published = publishedLocationPages(serviceLocationEntries);
-    expect(published).toHaveLength(26);
+    expect(published).toHaveLength(27);
     expect(
       new Set(published.map((entry) => serviceLocationHref(entry.service, entry.location))).size,
-    ).toBe(26);
+    ).toBe(27);
     for (const [location, market] of [
       ['london', 'uk'],
       ['new-york', 'usa'],
@@ -56,6 +56,23 @@ describe('service publication', () => {
       /content/i,
     );
     expect(() => publishedLocationPages([{ ...sample, market: 'unknown' }])).toThrow(/market/i);
+  });
+
+  it('uses the reviewed AI SEO page for Perth with a local source and practical search questions', () => {
+    const entry = serviceLocationPage('/services/seo-ai-search/perth/')?.entry;
+    expect(entry).toMatchObject({
+      market: 'australia',
+      title: 'AI SEO Perth | AEO & GEO Services | SK Visual Studio',
+      headline: 'AI SEO Services for Perth Businesses',
+      description: expect.stringContaining('delivered remotely'),
+      source: { href: 'https://www.perth.wa.gov.au/businesses/small-business-advice' },
+    });
+    expect(entry?.context).toContain('City of Perth');
+    expect(entry?.priorities.join(' ')).toContain('Search Console');
+    expect(entry?.faqs.map(({ question }) => question)).toContain(
+      'How is AI SEO performance measured?',
+    );
+    expect(publishedLocationPages()).toContainEqual(entry);
   });
 
   it('covers every service in every supported country, city and region with unique local content', () => {

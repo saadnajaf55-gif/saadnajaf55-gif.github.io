@@ -79,6 +79,32 @@ test('desktop and mobile service disclosures support hover, keyboard, Escape and
   await expect(page).toHaveURL('/services/seo-ai-search/');
 });
 
+test('the Perth AI SEO page answers buyer questions and is linked from its guide without scripts', async ({
+  browser,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto('/blog/get-business-in-ai-search-answers/');
+  await page.getByRole('link', { name: 'AI SEO for Perth businesses' }).click();
+  await expect(page).toHaveURL('/services/seo-ai-search/perth/');
+  await expect(page).toHaveTitle('AI SEO Perth | AEO & GEO Services | SK Visual Studio');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'AI SEO Services for Perth Businesses',
+  );
+  await expect(page.locator('main p[data-answer]')).toContainText('delivered remotely');
+  await expect(
+    page.getByRole('link', { name: 'City of Perth economic development and business support' }),
+  ).toHaveAttribute('href', 'https://www.perth.wa.gov.au/businesses/small-business-advice');
+  await page.getByRole('heading', { name: 'How is AI SEO performance measured?' }).click();
+  await expect(page.getByText(/compare Australian search performance over time/)).toBeVisible();
+  const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())[
+    '@graph'
+  ];
+  expect(graph.find((node) => node['@type'] === 'Service').areaServed).toEqual([
+    { '@type': 'City', name: 'Perth', containedInPlace: { '@type': 'Country', name: 'Australia' } },
+  ]);
+  await page.close();
+});
+
 test('each expanded city overview links to all six locally relevant service pages', async ({
   browser,
 }) => {

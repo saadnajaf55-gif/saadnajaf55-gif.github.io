@@ -4,6 +4,7 @@ description: 'How AI search tools find information about local businesses, and p
 summary: 'To give your business the best chance of appearing in AI search answers, make sure your website can be crawled and indexed, answer customer questions directly in plain text, keep your Google Business Profile and other listings accurate and consistent, and earn genuine reviews and mentions. Google says there are no extra requirements for its AI features beyond normal search eligibility, so good SEO is the foundation.'
 slug: get-business-in-ai-search-answers
 pubDate: '2026-12-15'
+updatedDate: '2026-12-23'
 author: SK Visual Studio
 category: SEO & AI Search
 tags: [AI search, GEO, AEO]
@@ -85,6 +86,6 @@ Ask happy customers for reviews, reply to them and look for genuine mentions, su
 
 Search for your own business and services in Google and an AI assistant, and note what they say. Then fix anything missing or inaccurate, starting with your website and Business Profile.
 
-Our [SEO and AI search services](/services/) cover search engine optimisation, answer engine optimisation and generative engine optimisation. They are included in our website [packages](/packages/) from the Essential plan and in our all-in-one packages from the Premium plan.
+Our [SEO and AI search services](/services/seo-ai-search/) cover search engine optimisation, answer engine optimisation and generative engine optimisation. They are included in our website [packages](/packages/) from the Essential plan and in our all-in-one packages from the Premium plan. For businesses serving Western Australia, see our approach to [AI SEO for Perth businesses](/services/seo-ai-search/perth/).
 
 _Photo: Matheus Bertelli on Pexels._

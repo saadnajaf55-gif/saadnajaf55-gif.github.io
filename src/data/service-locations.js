@@ -285,6 +285,64 @@ export const serviceLocationEntries = [
       href: 'https://www.pakpost.gov.pk/postcodes.php',
     },
   },
+  {
+    service: 'seo-ai-search',
+    market: 'australia',
+    location: 'perth',
+    published: true,
+    title: 'AI SEO Perth | AEO & GEO Services | SK Visual Studio',
+    headline: 'AI SEO Services for Perth Businesses',
+    description:
+      'SK Visual Studio provides AI SEO, AEO and GEO for Perth businesses, with technical SEO, clear website content and local search support delivered remotely.',
+    context:
+      'The City of Perth identifies hospitality, retail, technology and resources among its key sectors. A Northbridge restaurant needs customers to find its opening hours, menu and booking details, while a supplier serving Western Australian contractors needs to explain specifications, availability and how quotes work. AI search optimisation starts with those real customer questions. We combine a review of your website and Google search visibility with useful, accurate answers that can help customers researching services through Google AI Overviews, ChatGPT and other search tools.',
+    examples: [
+      'A Northbridge restaurant could publish an up-to-date menu, group booking requirements and trading hours alongside its reservation link, making the information consistent with its eligible Google Business Profile.',
+      'A WA services business covering Perth and surrounding suburbs could explain its actual call-out boundaries, fees and quote process with permission-cleared project examples and clear contact options.',
+    ],
+    priorities: [
+      'Review indexing, page titles, internal links and Australian search queries in Google Search Console to identify which existing service pages need attention.',
+      'Identify the questions customers in Perth ask before buying, and improve the pages that answer them with current service details, useful examples and appropriate structured data.',
+      'Keep eligible local business listings consistent with the website and develop credible evidence through genuine reviews, documented projects and relevant industry mentions.',
+      'Where agreed, record a baseline of selected questions in AI search tools, including the date, sources and businesses mentioned, and repeat the checks alongside search performance and enquiries.',
+    ],
+    faqs: [
+      {
+        question: 'What is AI SEO for a Perth business?',
+        answer:
+          'AI SEO combines search engine optimisation (SEO), answer engine optimisation (AEO) and generative engine optimisation (GEO). We improve how search engines and AI tools can find, understand and reference accurate information about your business and services.',
+      },
+      {
+        question: 'Can you help with Google AI Overviews and ChatGPT visibility?',
+        answer:
+          'We can review crawlable website content, improve service explanations and answer relevant customer questions so search and AI systems have useful information to work with. Each platform decides which businesses and sources it shows.',
+      },
+      {
+        question: 'How is AI SEO performance measured?',
+        answer:
+          'We compare Australian search performance over time using Search Console and review enquiries where data is available. For agreed AI visibility checks, we record the questions, responses and cited sources so that changes can be compared consistently.',
+      },
+      {
+        question: 'Which packages include AI SEO?',
+        answer:
+          'SEO, AEO and GEO are included in the Essential Web Development and Premium All-in-One plans. See the relevant packages on this page for current monthly and setup prices and discuss your requirements before choosing a plan.',
+      },
+      {
+        question: 'Can you work with my business in Perth remotely?',
+        answer:
+          'Yes. SK Visual Studio works with Perth businesses online, using approved business information and agreed project requirements. We arrange consultations and feedback times with your team.',
+      },
+      {
+        question: 'Can you guarantee a top-five search ranking in Perth?',
+        answer:
+          'Search rankings vary by query, location, device and competition. We assess your existing search data, agree practical improvements and review progress. A specific ranking or AI citation cannot be guaranteed.',
+      },
+    ],
+    source: {
+      label: 'City of Perth economic development and business support',
+      href: 'https://www.perth.wa.gov.au/businesses/small-business-advice',
+    },
+  },
   ...londonServiceLocations,
   ...newYorkServiceLocations,
   ...torontoServiceLocations,
