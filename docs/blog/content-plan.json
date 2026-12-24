@@ -14,7 +14,7 @@
     "Photos 261662 and 276267 are Pixabay CC0 images hosted on Pexels. Photos showing Instagram or Google interfaces are for editorial context only and must not imply endorsement.",
     "Internal links in the plan may point to articles that are not published yet. When writing, keep only links to articles already published, and add the rest once their target goes live.",
     "Articles 16-50 are dated one per working day backwards from 2026-11-25 to 2026-10-05, skipping weekends and 2026-11-26 (Thanksgiving Day (US)), 2026-11-11 (Veterans Day (US) and Remembrance Day (Canada)), 2026-11-09 (Iqbal Day (Pakistan)), 2026-10-12 (Columbus Day (US) and Thanksgiving Day (Canada)).",
-    "Articles 51-65 were planned on 2026-12-19 and scheduled one per working day forward from 2026-12-21 to 2027-01-14, skipping weekends and 2026-12-25 (Christmas Day and Quaid-e-Azam Day), 2026-12-28 (Boxing Day substitute, UK), 2027-01-01 (New Year’s Day) and 2027-01-04 (2 January substitute, Scotland). Portrait photos are cropped to 3:2 landscape when written. Photo 265667 is a Pixabay CC0 image hosted on Pexels."
+    "Articles 51-65 were planned on 2026-12-19 and scheduled one per working day forward from 2026-12-21 to 2027-01-14, skipping weekends and 2026-12-25 (Christmas Day and Quaid-e-Azam Day), 2026-12-28 (Boxing Day substitute, UK), 2027-01-01 (New Year’s Day) and 2027-01-04 (2 January substitute, Scotland). Portrait photos are cropped to 3:2 landscape when written."
   ],
   "licenses": {
     "pexels": {
@@ -3989,10 +3989,10 @@
     },
     {
       "order": 58,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2027-01-05",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2027-01-05",
+      "file": "src/content/blog/blog-posts-that-bring-customers.md",
       "title": "How to write blog posts that bring in customers",
       "slug": "blog-posts-that-bring-customers",
       "category": "SEO & AI Search",
@@ -4014,7 +4014,11 @@
         "https://www.semrush.com/blog/how-to-write-a-blog-post/"
       ],
       "primarySourcesToVerify": [
-        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+        "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
+        "https://developers.google.com/search/docs/appearance/title-link",
+        "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+        "https://developers.google.com/search/docs/appearance/ai-features"
       ],
       "media": [
         {
@@ -4028,7 +4032,7 @@
           "originalSize": "5562x3708 landscape",
           "treatment": "Use as is, resized.",
           "plannedFile": "src/assets/blog/blog-posts-that-bring-customers-hero.webp",
-          "alt": "A person types on a laptop and takes notes in a journal beside a coffee."
+          "alt": "A person works on a laptop and takes notes in a journal beside a coffee."
         },
         {
           "role": "inline",
@@ -4037,23 +4041,23 @@
           "license": "original",
           "brief": "From question to enquiry: customer question, answer-first post, proof (photo, example, price range), link to service page, enquiry. Illustrative example for a made-up roofer.",
           "plannedFile": "src/assets/blog/blog-posts-that-bring-customers-graphic.webp",
-          "alt": "A flow from a customer question to an answer-first blog post, a service page and an enquiry, for a made-up roofer."
+          "alt": "Five steps from question to enquiry for a made-up roofing company: a customer's question, a direct answer first, proof from real work, a link to the matching service and one next step."
         },
         {
           "role": "inline",
           "type": "stock-photo",
           "source": "Pexels",
-          "pageUrl": "https://www.pexels.com/photo/turned-on-macbook-air-beside-black-iphone-4-cup-of-tea-and-notebook-on-brown-wooden-surface-265667/",
-          "photographer": "Pixabay",
-          "photographerUrl": "https://www.pexels.com/@pixabay/",
-          "license": "pexelsCc0",
-          "originalSize": "4627x2987 landscape",
-          "treatment": "Use as is, resized. Check no device logo is prominent.",
+          "pageUrl": "https://www.pexels.com/photo/low-angle-shot-of-builders-fixing-a-tiled-roof-against-blue-sky-15964928/",
+          "photographer": "David Brown",
+          "photographerUrl": "https://www.pexels.com/@ninobur/",
+          "license": "pexels",
+          "originalSize": "5262x3508 landscape",
+          "treatment": "Use as is, resized. Replaced photo 265667, which shows an outdated WordPress screen and phone.",
           "plannedFile": "src/assets/blog/blog-posts-that-bring-customers-photo.webp",
-          "alt": "A laptop, notebook, phone and cup of tea on a wooden desk."
+          "alt": "Two builders work on a tiled roof under a clear blue sky."
         }
       ],
-      "statusNote": "Planned on 2026-12-19. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-24 with a pubDate of 2027-01-05. The site shows it from the first build on or after that date."
     },
     {
       "order": 59,
