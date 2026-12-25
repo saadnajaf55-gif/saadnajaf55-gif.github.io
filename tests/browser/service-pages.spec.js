@@ -105,6 +105,24 @@ test('the Perth AI SEO page answers buyer questions and is linked from its guide
   await page.close();
 });
 
+test('the Perth overview explains remote delivery and leads to the existing AI SEO page', async ({
+  browser,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto('/services/perth/');
+  const description =
+    'SK Visual Studio helps Perth businesses get enquiries through websites, local marketing and AI search optimisation. We work remotely across Australia.';
+  await expect(page.locator('main p[data-answer]')).toHaveText(description);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', description);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    /\/services\/perth\/$/,
+  );
+  await page.getByRole('link', { name: 'SEO & AI Search in Perth' }).click();
+  await expect(page).toHaveURL('/services/seo-ai-search/perth/');
+  await page.close();
+});
+
 test('each expanded city overview links to all six locally relevant service pages', async ({
   browser,
 }) => {

@@ -4,6 +4,7 @@ import { usStates } from './us-states.ts';
 export interface LocalArea {
   name: string;
   slug: string;
+  description?: string;
   goal: string;
   focus: string;
   guidance: string;
@@ -600,6 +601,8 @@ export const locations: readonly [Market, ...Market[]] = [
       {
         name: 'Perth',
         slug: 'perth',
+        description:
+          'SK Visual Studio helps Perth businesses get enquiries through websites, local marketing and AI search optimisation. We work remotely across Australia.',
         goal: 'help customers check coverage and request the right kind of service',
         focus: 'Explain call-out coverage before people book',
         guidance:

@@ -20,7 +20,8 @@ const { market, area } = Astro.props;
 const place = area ?? market;
 const title = `Digital marketing services for businesses in ${place.name}`;
 const description = area
-  ? `SK Visual Studio helps businesses in ${area.name} ${area.goal} through digital marketing, websites and local search.`
+  ? (area.description ??
+    `SK Visual Studio helps businesses in ${area.name} ${area.goal} through digital marketing, websites and local search.`)
   : market.description;
 const page = {
   title: `Digital marketing services in ${place.name} | ${siteName}`,
