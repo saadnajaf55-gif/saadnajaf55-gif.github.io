@@ -4139,10 +4139,10 @@
     },
     {
       "order": 60,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2027-01-07",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2027-01-07",
+      "file": "src/content/blog/google-local-services-ads.md",
       "title": "Google Local Services Ads: are they worth it?",
       "seoTitle": "Google Local Services Ads: are they worth it?",
       "slug": "google-local-services-ads",
@@ -4166,21 +4166,25 @@
       ],
       "primarySourcesToVerify": [
         "https://support.google.com/localservices/answer/6224841",
-        "https://business.google.com/us/resources/articles/build-online-presence-with-local-services-ads/"
+        "https://support.google.com/localservices/answer/16498018",
+        "https://support.google.com/localservices/answer/6226575",
+        "https://support.google.com/localservices/answer/7195435",
+        "https://support.google.com/localservices/answer/15100654",
+        "https://support.google.com/localservices/answer/7527305"
       ],
       "media": [
         {
           "role": "hero",
           "type": "stock-photo",
           "source": "Pexels",
-          "pageUrl": "https://www.pexels.com/photo/handywoman-holding-a-plumbers-wrench-8486978/",
+          "pageUrl": "https://www.pexels.com/photo/handywoman-holding-a-plumbers-wrench-8486972/",
           "photographer": "Kindel Media",
           "photographerUrl": "https://www.pexels.com/@kindelmedia/",
           "license": "pexels",
-          "originalSize": "3888x5184 portrait",
-          "treatment": "Crop to 3:2 landscape around the woman and wrench.",
+          "originalSize": "5184x3888 landscape",
+          "treatment": "Cropped by hand to 3:2 (extract from top 60 of the 2400px download). Replaced photo 8486978, whose landscape crop cut off the hard hat.",
           "plannedFile": "src/assets/blog/google-local-services-ads-hero.webp",
-          "alt": "A tradeswoman in safety gear holds a plumber’s wrench."
+          "alt": "A tradeswoman in a yellow hard hat and high-visibility vest holds a large wrench."
         },
         {
           "role": "inline",
@@ -4189,15 +4193,15 @@
           "license": "original",
           "brief": "Side-by-side: Local Services Ads (pay per lead, verified badge, reviews matter, set categories) versus search ads (pay per click, keywords, your own landing page). Illustrative lead-cost maths for a made-up plumber.",
           "plannedFile": "src/assets/blog/google-local-services-ads-graphic.webp",
-          "alt": "A comparison of Local Services Ads and search ads, with illustrative cost-per-job maths for a made-up plumber."
+          "alt": "A table comparing Local Services Ads with search ads. In a made-up example for a plumber, $600 wins six jobs at $100 each through Local Services Ads and five jobs at $120 each through search ads."
         },
         {
           "role": "inline",
           "type": "stock-photo",
           "source": "Pexels",
           "pageUrl": "https://www.pexels.com/photo/electrician-diagnosing-electrical-panel-with-multimeter-34054464/",
-          "photographer": "Bulat843",
-          "photographerUrl": "https://www.pexels.com/@bulat843-1243575272/",
+          "photographer": "ByBulatt",
+          "photographerUrl": "https://www.pexels.com/@bybulatt-1243575272/",
           "license": "pexels",
           "originalSize": "2252x4003 portrait",
           "treatment": "Crop to 3:2 landscape around the hands, multimeter and panel.",
@@ -4205,14 +4209,14 @@
           "alt": "An electrician tests an open electrical panel with a multimeter."
         }
       ],
-      "statusNote": "Planned on 2026-12-19. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-25 with a pubDate of 2027-01-07. The site shows it from the first build on or after that date."
     },
     {
       "order": 61,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2027-01-08",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2027-01-08",
+      "file": "src/content/blog/customer-testimonial-videos.md",
       "title": "How to film customer testimonial videos on a phone",
       "seoTitle": "How to film customer testimonial videos",
       "slug": "customer-testimonial-videos",
@@ -4235,7 +4239,9 @@
         "https://vimeo.com/blog/post/8-tips-for-making-great-customer-testimonial-videos-plus-examples"
       ],
       "primarySourcesToVerify": [
+        "https://www.w3.org/WAI/media/av/captions/",
         "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking",
+        "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
         "https://www.asa.org.uk/advice-online/testimonials-and-endorsements.html"
       ],
       "media": [
@@ -4243,23 +4249,23 @@
           "role": "hero",
           "type": "stock-photo",
           "source": "Pexels",
-          "pageUrl": "https://www.pexels.com/photo/black-video-camera-2041396/",
-          "photographer": "CoWomen",
-          "photographerUrl": "https://www.pexels.com/@cowomen-1058097/",
+          "pageUrl": "https://www.pexels.com/photo/woman-taking-picture-of-man-13931302/",
+          "photographer": "Mizuno K",
+          "photographerUrl": "https://www.pexels.com/@mizunokozuki/",
           "license": "pexels",
-          "originalSize": "6000x4000 landscape",
-          "treatment": "Use as is, resized. Check the camera shows no prominent brand after cropping.",
+          "originalSize": "4000x6000 portrait",
+          "treatment": "Cropped by hand to the phone and the man (extract from top 640 of the 2400px download). Replaced photo 2041396, which shows a microphone brand and a studio camera.",
           "plannedFile": "src/assets/blog/customer-testimonial-videos-hero.webp",
-          "alt": "A woman is filmed in a studio with a video camera and lighting."
+          "alt": "A man is filmed outdoors on a smartphone fixed to a small tripod."
         },
         {
           "role": "inline",
           "type": "branded-graphic",
           "source": "Generated locally",
           "license": "original",
-          "brief": "Five open testimonial questions (before, why us, experience, result, who would you recommend it to) plus a phone filming checklist: quiet room, window light, eye level, clip-on mic, consent form.",
+          "brief": "Five open testimonial questions, a phone filming checklist and four checks before publishing.",
           "plannedFile": "src/assets/blog/customer-testimonial-videos-graphic.webp",
-          "alt": "Five open questions for a customer testimonial and a phone filming checklist."
+          "alt": "A checklist for filming a testimonial on a phone: five open questions, four tips for setting up the shot and four things to do before publishing."
         },
         {
           "role": "inline",
@@ -4272,10 +4278,10 @@
           "originalSize": "6000x4000 landscape",
           "treatment": "Use as is, resized.",
           "plannedFile": "src/assets/blog/customer-testimonial-videos-photo.webp",
-          "alt": "A smiling woman is interviewed with a microphone in front of her."
+          "alt": "A woman is interviewed in a gallery, with a microphone held towards her."
         }
       ],
-      "statusNote": "Planned on 2026-12-19. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-25 with a pubDate of 2027-01-08. The site shows it from the first build on or after that date."
     },
     {
       "order": 62,
