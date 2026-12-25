@@ -1,6 +1,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { blogListingPaths } from '../src/lib/blog-pages.js';
 import { auditPage, discoveryFiles } from './discovery.mjs';
 
 export function searchIntegration(site) {
@@ -46,17 +47,21 @@ export function searchIntegration(site) {
                 b.published.localeCompare(a.published) ||
                 a.pathname.localeCompare(b.pathname, 'en'),
             );
-          const index = load(await readFile(join(root, 'blog/index.html'), 'utf8'), {
-            scriptingEnabled: false,
-          });
-          const listed = index('main [data-blog-article-link]')
-            .map((_, node) => index(node).attr('href'))
-            .get();
+          const listed = [];
+          for (const path of blogListingPaths(pages.map(({ pathname }) => pathname))) {
+            const index = load(await readFile(join(root, path, 'index.html'), 'utf8'), {
+              scriptingEnabled: false,
+            });
+            for (const node of index('main [data-blog-article-link]'))
+              listed.push(index(node).attr('href'));
+          }
           if (
             blog.indexable !== Boolean(posts.length) ||
             JSON.stringify(listed) !== JSON.stringify(posts.map(({ pathname }) => pathname))
           )
-            throw new Error('Blog index must match published articles and indexing state');
+            throw new Error(
+              'Blog pages must list every published article once and match the indexing state',
+            );
           const items = feed('channel > item')
             .map((_, node) => ({
               link: feed(node).find('link').text(),

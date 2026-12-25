@@ -164,6 +164,20 @@ it('dates only pages with a known publication or revision date in the sitemap', 
   expect(sitemap).toContain(`<loc>${site}/b/</loc><lastmod>2026-02-01</lastmod>`);
 });
 
+it('audits numbered blog pages as listings instead of articles', () => {
+  const path = '/blog/page/2/';
+  const listing = documentFor(path)
+    .replace(
+      '</head>',
+      `<link rel="alternate" type="application/rss+xml" href="${site}/rss.xml"></head>`,
+    )
+    .replace('</main>', '<a href="/rss.xml">Subscribe via RSS</a></main>');
+  const result = auditPage(site, path, listing);
+  expect(result).toMatchObject({ indexable: true, canonical: `${site}${path}` });
+  expect(result).not.toHaveProperty('published');
+  expect(() => auditPage(site, '/blog/an-article/', listing)).toThrow();
+});
+
 function documentFor(path, options = page) {
   const { canonical, meta, jsonLd } = metadata(site, path, options);
   return `<html lang="en"><head><title>${options.title}</title>

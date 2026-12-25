@@ -1,0 +1,8 @@
+---
+import BlogListing from '../../../components/blog/BlogListing.astro';
+import { getBlogPagePaths } from '../../../lib/blog.js';
+
+export const getStaticPaths = getBlogPagePaths;
+---
+
+<BlogListing {...Astro.props} />

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { auditMarkup } from './quality.mjs';
 import { load } from 'cheerio';
 import { indexDirective, metadata, siteName } from '../src/lib/search.js';
+import { blogPageNumber } from '../src/lib/blog-pages.js';
 import { formatPostDate } from '../src/lib/blog-posts.js';
 import { brandLogo, businessProfile } from '../src/data/brand.js';
 import { services } from '../src/data/services.js';
@@ -34,7 +35,7 @@ export function auditPage(site, pathname, html) {
     check(robots === 'noindex, follow', 'The 404 error page must be noindex');
   const description = indexable ? one('meta[name="description"]').attr('content') : undefined;
   const isBlog = pathname.startsWith('/blog/');
-  const isArticle = isBlog && pathname !== '/blog/';
+  const isArticle = isBlog && !blogPageNumber(pathname);
   if (isBlog) {
     check(
       one('link[rel="alternate"][type="application/rss+xml"]').attr('href') === `${site}/rss.xml`,
@@ -52,7 +53,7 @@ export function auditPage(site, pathname, html) {
   $('[style]')
     .filter((_, node) => /display\s*:\s*none|visibility\s*:\s*hidden/i.test($(node).attr('style')))
     .remove();
-  if (pathname === '/blog/')
+  if (blogPageNumber(pathname))
     check(one('main a[href="/rss.xml"]').text().trim(), 'Blog index needs a visible RSS link');
 
   let article;

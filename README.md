@@ -157,7 +157,7 @@ Articles use Astro Content Collections with Markdown in `src/content/blog/` and 
 
 Keep `draft: true` until a real author and editor have reviewed the content. A publication requires valid metadata, a unique slug and a publication date at or before the build date. Set `draft: false` after approval. Run `pnpm test`, `pnpm deployment-check` and the focused design, accessibility and performance commands for `/blog/` and the affected article route. Use `pnpm fixture-check` to validate the populated blog templates without introducing test articles into the live site. A scheduled article becomes public only after an eligible build.
 
-The blog index automatically becomes indexable when the first eligible article is published. Article routes, RSS at `/rss.xml`, sitemap and llms.txt use the same publication selection.
+The blog lists 24 articles per page, newest first. `/blog/` holds the newest and earlier ones continue at `/blog/page/2/` onwards, so each page stays within the HTML budget as the blog grows. `src/lib/blog-pages.js` sets the page size and routes, and the build checks that every published article is listed once. The blog index automatically becomes indexable when the first eligible article is published. Article routes, RSS at `/rss.xml`, sitemap and llms.txt use the same publication selection.
 
 Every feature goes through an automated build check and a human review of the content. These are project requirements for SEO, AEO and GEO. They cannot guarantee rankings, featured answers or citations.
 

@@ -1,0 +1,44 @@
+---
+import { blogPageURL } from '../../lib/blog-pages.js';
+
+interface Props {
+  number: number;
+  total: number;
+}
+const { number, total } = Astro.props;
+const pages = Array.from({ length: total }, (_, index) => index + 1);
+const step = 'inline-flex min-h-12 items-center gap-2 font-bold underline underline-offset-4';
+---
+
+{
+  total > 1 && (
+    <nav aria-label="Blog pages" class="mt-10 grid justify-items-center gap-3">
+      <ul role="list" class="flex flex-wrap justify-center gap-2">
+        {pages.map((page) => (
+          <li>
+            <a
+              href={blogPageURL(page)}
+              aria-label={`Page ${page}`}
+              aria-current={page === number ? 'page' : undefined}
+              class="inline-flex size-12 items-center justify-center rounded-xl border border-current/20 font-bold hover:border-current aria-[current=page]:border-current aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-4"
+            >
+              {page}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="flex flex-wrap justify-center gap-x-8">
+        {number > 1 && (
+          <a href={blogPageURL(number - 1)} rel="prev" class={step}>
+            <span aria-hidden="true">←</span> Newer articles
+          </a>
+        )}
+        {number < total && (
+          <a href={blogPageURL(number + 1)} rel="next" class={step}>
+            Older articles <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
+    </nav>
+  )
+}
