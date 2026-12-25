@@ -4061,10 +4061,10 @@
     },
     {
       "order": 59,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2027-01-06",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2027-01-06",
+      "file": "src/content/blog/website-accessibility-small-business.md",
       "title": "Website accessibility for small businesses: where to start",
       "seoTitle": "Website accessibility for small businesses",
       "slug": "website-accessibility-small-business",
@@ -4087,8 +4087,16 @@
         "https://smallbusinessbc.ca/article/how-to-make-your-website-accessible/"
       ],
       "primarySourcesToVerify": [
-        "https://www.w3.org/WAI/standards-guidelines/wcag/",
-        "https://www.w3.org/TR/WCAG22/"
+        "https://www.w3.org/WAI/fundamentals/accessibility-intro/",
+        "https://www.w3.org/TR/WCAG22/",
+        "https://www.w3.org/WAI/tutorials/images/decorative/",
+        "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "https://www.w3.org/WAI/tutorials/forms/instructions/",
+        "https://www.w3.org/WAI/test-evaluate/",
+        "https://www.ftc.gov/news-events/news/press-releases/2025/04/ftc-approves-final-order-requiring-accessibe-pay-1-million",
+        "https://www.ada.gov/resources/web-guidance/",
+        "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps",
+        "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng"
       ],
       "media": [
         {
@@ -4102,16 +4110,16 @@
           "originalSize": "5863x3909 landscape",
           "treatment": "Use as is, resized.",
           "plannedFile": "src/assets/blog/website-accessibility-small-business-hero.webp",
-          "alt": "A man wearing headphones reads a Braille book in front of a computer."
+          "alt": "A man wearing headphones and dark glasses reads a Braille book at a desk with a computer."
         },
         {
           "role": "inline",
           "type": "branded-graphic",
           "source": "Generated locally",
           "license": "original",
-          "brief": "Ten first accessibility fixes as a two-column checklist, each with a one-line why, plus a contrast example showing a pass and a fail.",
+          "brief": "Ten first accessibility fixes as a numbered checklist, each with a one-line explanation, plus a contrast example showing a pass and a fail.",
           "plannedFile": "src/assets/blog/website-accessibility-small-business-graphic.webp",
-          "alt": "A checklist of ten first website accessibility fixes, with an example of passing and failing text contrast."
+          "alt": "A checklist of ten first accessibility fixes, from image descriptions to movement. Below it, dark text on white is marked easy to read and pale grey text on white is marked too faint."
         },
         {
           "role": "inline",
@@ -4122,12 +4130,12 @@
           "photographerUrl": "https://www.pexels.com/@artempodrez/",
           "license": "pexels",
           "originalSize": "2160x3840 portrait",
-          "treatment": "Crop to 3:2 landscape around the woman and laptop.",
+          "treatment": "Cropped by hand to the woman and laptop (extract 2160x1440 from top 1360).",
           "plannedFile": "src/assets/blog/website-accessibility-small-business-photo.webp",
-          "alt": "A woman in a wheelchair uses her laptop at a table."
+          "alt": "A woman who uses a wheelchair works on her laptop at a table with a vase of tulips."
         }
       ],
-      "statusNote": "Planned on 2026-12-19. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-25 with a pubDate of 2027-01-06. The site shows it from the first build on or after that date."
     },
     {
       "order": 60,
