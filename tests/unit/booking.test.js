@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bookingFieldError, buildBookingMessage } from '../../src/lib/booking.js';
+import { bookingFieldError, buildBookingMessage, meetingEnquiry } from '../../src/lib/booking.js';
 const booking = {
   name: '  Alex Khan ',
   email: 'alex@example.com',
@@ -14,6 +14,23 @@ describe('meeting enquiry', () => {
       'Name: Alex Khan\nEmail: alex@example.com\nPhone: +44 123 456 789\nPreferred time to contact: Tuesday, 3 pm GMT',
     );
     expect(message).toContain('Interested in: Websites & Online Shops in London');
+  });
+
+  it('maps meeting details to the existing enquiry fields without sending extra keys', () => {
+    const data = new URLSearchParams(booking);
+    const context = 'Websites & Online Shops in London';
+    expect(Object.fromEntries(meetingEnquiry(data, context))).toEqual({
+      name: booking.name,
+      email: booking.email,
+      phone: booking.phone,
+      service: 'Websites & Online Shops',
+      website: '',
+      message: buildBookingMessage(booking, context),
+    });
+    expect(meetingEnquiry(data).get('service')).toBe('Not sure yet');
+    expect(meetingEnquiry(data, 'Help choosing a package').get('message')).toContain(
+      'Help choosing a package',
+    );
   });
 
   it('rejects whitespace, malformed email and phone numbers, while accepting international formatting', () => {

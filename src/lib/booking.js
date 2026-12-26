@@ -1,3 +1,5 @@
+import { services } from '../data/services.js';
+
 /** @param {string} field @param {string} value */
 export function bookingFieldError(field, value) {
   const input = value.trim();
@@ -22,4 +24,25 @@ export function buildBookingMessage(booking, context = '') {
     `Preferred time to contact: ${booking.preferredTime.trim()}`,
     ...(context.trim() ? [`Interested in: ${context.trim()}`] : []),
   ].join('\n');
+}
+
+/** @param {URLSearchParams} fields @param {string} [context] */
+export function meetingEnquiry(fields, context = '') {
+  const booking = {
+    name: fields.get('name') ?? '',
+    email: fields.get('email') ?? '',
+    phone: fields.get('phone') ?? '',
+    preferredTime: fields.get('preferredTime') ?? '',
+  };
+  const service = services.find(
+    ({ name }) => context === name || context.startsWith(name + ' in '),
+  );
+  return new URLSearchParams({
+    name: booking.name,
+    email: booking.email,
+    phone: booking.phone,
+    website: '',
+    service: service?.name ?? 'Not sure yet',
+    message: buildBookingMessage(booking, context),
+  });
 }

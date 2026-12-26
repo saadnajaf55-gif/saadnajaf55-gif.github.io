@@ -74,7 +74,7 @@ const titleId = packageId(category.id, plan.name);
       rel="noopener"
       aria-label={`Get started on WhatsApp — ${category.name} ${plan.name}`}
       aria-describedby="package-new-tab"
-      class="flex min-h-12 items-center justify-center gap-2 rounded-md bg-midnight px-3 py-3 text-center text-sm font-bold text-white hover:opacity-90 dark:bg-white dark:text-midnight"
+      class="package-cta"
     >
       <WhatsAppIcon />
       <span>Get started on WhatsApp</span>
@@ -88,7 +88,7 @@ const titleId = packageId(category.id, plan.name);
     >
     <a
       href={`#${category.id}-comparison`}
-      class="mt-2 flex min-h-11 items-center justify-center text-sm font-bold underline underline-offset-4"
+      class="package-compare"
       >Compare features <span class="sr-only">for {category.name} {plan.name}</span></a
     >
   </div>

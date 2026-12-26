@@ -21,7 +21,13 @@ function hostedConfirmation(endpoint: string, data: URLSearchParams) {
   post.remove();
 }
 
-export function enableContactForm(form: HTMLFormElement) {
+export function enableContactForm(
+  form: HTMLFormElement,
+  options: {
+    validate?: (name: string, value: string) => string;
+    prepare?: (data: URLSearchParams) => URLSearchParams;
+  } = {},
+) {
   const fields = form.querySelector('fieldset')!;
   const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
   const status = form.querySelector<HTMLElement>('[data-contact-status]')!;
@@ -55,8 +61,12 @@ export function enableContactForm(form: HTMLFormElement) {
     for (const field of fields.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
       'input, textarea',
     )) {
-      if (field.name !== 'website' && !field.value.trim()) {
-        field.setCustomValidity('Please complete this field.');
+      if (field.name === 'website') continue;
+      const error =
+        options.validate?.(field.name, field.value) ??
+        (field.value.trim() ? '' : 'Please complete this field.');
+      if (error) {
+        field.setCustomValidity(error);
         field.reportValidity();
         return;
       }
@@ -69,8 +79,9 @@ export function enableContactForm(form: HTMLFormElement) {
       confirm.hidden = true;
       return;
     }
-    const data = new URLSearchParams();
-    for (const [name, value] of new FormData(form)) data.set(name, String(value).trim());
+    const values = new URLSearchParams();
+    for (const [name, value] of new FormData(form)) values.set(name, String(value).trim());
+    const data = options.prepare?.(values) ?? values;
     const signature = data.toString();
     if (!attempt || attempt.signature !== signature || attempt.endpoint !== endpoint) {
       data.set('submissionId', crypto.randomUUID());
@@ -105,6 +116,7 @@ export function enableContactForm(form: HTMLFormElement) {
       fields.disabled = false;
       button.disabled = !result.hidden;
     }
+    if (!form.isConnected) return;
     if (!result.hidden) {
       link.focus();
       window.open(bookingHref, '_blank', 'noopener,noreferrer');

@@ -1,0 +1,30 @@
+---
+import { bookingHref } from '../data/booking.js';
+const { id } = Astro.props;
+---
+
+<p role="status" aria-atomic="true" data-contact-status class="mt-4 text-sm font-bold empty:mt-0">
+</p>
+<div data-contact-retry hidden class="mt-3">
+  <button type="button" class="min-h-11 cursor-pointer font-bold underline underline-offset-4"
+    >Confirm with Google</button
+  >
+  <a
+    href={bookingHref}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="block min-h-11 font-bold underline underline-offset-4">Chat directly on WhatsApp</a
+  >
+</div>
+<div data-contact-draft hidden class="mt-4 border-t border-current/20 pt-5">
+  <label for={id} class="block text-sm font-bold">Your WhatsApp message</label>
+  <textarea id={id} rows="3" readonly></textarea>
+  <button type="button" class="copy-message" data-copy-message>Copy message</button>
+  <a
+    href={bookingHref}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="flex min-h-12 items-center font-bold underline underline-offset-4"
+    >Continue on WhatsApp</a
+  >
+</div>

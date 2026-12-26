@@ -89,7 +89,7 @@ The homepage and Contact page submit to a private Google Sheet through Apps Scri
 
 ### Meeting requests
 
-`BookingDialog.astro`, rendered by `SiteLayout`, provides one accessible booking form for meeting and consultation links. Add `data-booking-trigger` to a link that opens this dialog and optionally set `data-booking-context` to include its service or package context in the enquiry. Retain the direct WhatsApp destination as a fallback when JavaScript is unavailable. The form validates all four fields and prepares a copyable message for the visitor to paste into WhatsApp. The preferred contact time accepts local-language scheduling details and a time zone. Meeting details stay in the dialog until it closes.
+`BookingDialog.astro`, rendered by `SiteLayout`, provides one accessible booking form for meeting and consultation links. Add `data-booking-trigger` to a link that opens this dialog and optionally set `data-booking-context` to include its service or package context in the enquiry. Retain the direct WhatsApp destination as a fallback when JavaScript is unavailable. The dialog uses the contact form’s saved-enquiry flow and the same PUBLIC_ENQUIRY_URL. It sends the full meeting message, including the preferred time and context, to the Sheet and business inbox. The service defaults to “Not sure yet” when no service matches. After confirmation, visitors can copy the reference and continue on WhatsApp.
 
 ## Brand guidance
 

@@ -1,5 +1,5 @@
 ---
-import { bookingHref } from '../data/booking.js';
+import EnquiryFeedback from './EnquiryFeedback.astro';
 const fields = [
   { name: 'name', label: 'Name', type: 'text', autocomplete: 'name', maxlength: 120 },
   { name: 'email', label: 'Email', type: 'email', autocomplete: 'email', maxlength: 254 },
@@ -25,38 +25,34 @@ const fields = [
       <button type="button" data-booking-close>Close</button>
     </div>
     <p id="booking-intro">All fields are required. Include your time zone.</p>
-    <form method="dialog" class="booking-fields">
-      {
-        fields.map(({ label, ...attributes }) => (
-          <label>
-            {label}
-            <input {...attributes} required autofocus={attributes.name === 'name'} />
-          </label>
-        ))
-      }
-      <button
-        type="submit"
-        class="booking-submit bg-midnight text-white dark:bg-white dark:text-midnight"
-        >Prepare message</button
-      >
-      <p class="booking-help">Copy your message, then paste it into WhatsApp.</p>
-      <p data-booking-status role="status"></p>
-      <div data-booking-draft hidden>
-        <textarea
-          readonly
-          aria-label="Your WhatsApp message"
-          class="w-full border rounded-md p-2 bg-transparent"
-          rows="5"></textarea>
-        <button type="button" class="copy-message" data-copy-message>Copy message</button>
-        <a href={bookingHref} target="_blank" rel="noopener noreferrer">Open WhatsApp to send</a>
-      </div>
+    <form method="dialog" data-enquiry-url={import.meta.env.PUBLIC_ENQUIRY_URL ?? ''}>
+      <fieldset class="booking-fields" disabled>
+        {
+          fields.map(({ label, ...attributes }) => (
+            <label>
+              {label}
+              <input {...attributes} required autofocus={attributes.name === 'name'} />
+            </label>
+          ))
+        }
+        <button
+          type="submit"
+          class="booking-submit bg-midnight text-white dark:bg-white dark:text-midnight"
+          >Send enquiry and continue to WhatsApp</button
+        >
+        <p class="booking-help">
+          SK Visual Studio receives your meeting request before WhatsApp opens. Following up on
+          WhatsApp is optional.
+        </p>
+      </fieldset>
+      <EnquiryFeedback id="booking-draft-message" />
     </form>
   </dialog>
 </template>
 
 <script>
-  import { enableCopy } from '../lib/copy-message';
-  import { bookingFieldError, buildBookingMessage } from '../lib/booking.js';
+  import { enableContactForm } from '../lib/contact-form';
+  import { bookingFieldError, meetingEnquiry } from '../lib/booking.js';
 
   const template = document.querySelector<HTMLTemplateElement>('#booking-template');
   if (
@@ -75,50 +71,21 @@ const fields = [
           .querySelector('dialog')!
           .cloneNode(true) as HTMLDialogElement;
         const form = dialog.querySelector('form')!;
-        const status = dialog.querySelector<HTMLElement>('[data-booking-status]')!;
-        const draft = dialog.querySelector<HTMLElement>('[data-booking-draft]')!;
-        const inputs = [...form.querySelectorAll('input')];
         dialog
           .querySelector('[data-booking-close]')!
           .addEventListener('click', () => dialog.close());
         dialog.addEventListener('close', () => {
           dialog.remove();
-          trigger.focus();
+          if (!document.querySelector('dialog[open]')) trigger.focus();
         });
-        form.addEventListener('input', (event) => {
-          if (event.target instanceof HTMLInputElement) event.target.setCustomValidity('');
-          status.textContent = '';
-          draft.hidden = true;
-          draft.querySelector('textarea')!.value = '';
-        });
-        form.addEventListener('submit', (event) => {
-          event.preventDefault();
-          for (const input of inputs) {
-            const error = bookingFieldError(input.name, input.value);
-            input.setCustomValidity(error);
-            if (error) {
-              input.reportValidity();
-              return;
-            }
-          }
-          const data = new FormData(form);
-          const message = buildBookingMessage(
-            {
-              name: String(data.get('name') ?? ''),
-              email: String(data.get('email') ?? ''),
-              phone: String(data.get('phone') ?? ''),
-              preferredTime: String(data.get('preferredTime') ?? ''),
-            },
-            trigger.dataset.bookingContext,
-          );
-          draft.querySelector('textarea')!.value = message;
-          draft.hidden = false;
-          status.textContent = 'Your message is ready to copy.';
-        });
+        const context = trigger.dataset.bookingContext ?? '';
         document.body.append(dialog);
-        enableCopy(draft.querySelector<HTMLButtonElement>('[data-copy-message]')!);
+        enableContactForm(form, {
+          validate: bookingFieldError,
+          prepare: (data) => meetingEnquiry(data, context),
+        });
         dialog.showModal();
-        inputs[0].focus();
+        form.querySelector<HTMLInputElement>('[name="name"]')!.focus();
       });
     }
   }
@@ -167,6 +134,7 @@ const fields = [
   }
   .booking-fields {
     display: grid;
+    min-width: 0;
     gap: 0.8rem;
     margin-top: 1rem;
   }
@@ -202,7 +170,15 @@ const fields = [
   .booking-dialog [role='status']:empty {
     position: absolute;
   }
-  .booking-dialog [data-booking-draft] a {
+  .booking-dialog textarea {
+    width: 100%;
+    padding: 0.5rem;
+    background: transparent;
+    color: inherit;
+    border: 1px solid currentColor;
+    border-radius: 0.375rem;
+  }
+  .booking-dialog [data-contact-draft] a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
