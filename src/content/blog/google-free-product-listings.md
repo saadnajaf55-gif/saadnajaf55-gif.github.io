@@ -4,7 +4,7 @@ seoTitle: 'Google free product listings: a setup guide'
 description: 'Set up Google free product listings: create a Merchant Center account, verify your shop, add products, match prices and stock, and fix common problems.'
 summary: 'You can show products on Google for free by opening a Google Merchant Center account, verifying your website and adding your product details. Google can then show them in places such as Search, the Shopping tab, Images and Maps. Prices, stock and photos must match your shop, and you need clear delivery, returns and contact details. Google does not promise that every product will appear, and Merchant Center does not support every country.'
 slug: google-free-product-listings
-pubDate: '2027-01-13'
+pubDate: '2026-12-26'
 author: SK Visual Studio
 category: Websites & Online Shops
 tags: [Google Merchant Center, Online shops, Ecommerce]

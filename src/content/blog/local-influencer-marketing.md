@@ -4,7 +4,7 @@ seoTitle: 'Local influencer marketing on a small budget'
 description: 'Find local influencers your customers already follow, agree a fair exchange, write a one-page brief, label ads properly and track what each post brings in.'
 summary: 'Local influencer marketing works best when you choose a creator whose followers live near you, not the one with the most followers. Check their comments and audience location, agree the work, payment and reuse rights in writing, and make sure every paid or gifted post is clearly labelled as an ad. Give each creator their own code or link so you can count the customers they bring.'
 slug: local-influencer-marketing
-pubDate: '2027-01-12'
+pubDate: '2026-12-26'
 author: SK Visual Studio
 category: Local Marketing
 tags: [Influencer marketing, Local marketing, Social media]

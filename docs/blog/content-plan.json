@@ -4390,7 +4390,7 @@
       "order": 63,
       "status": "published",
       "plannedPublishDate": "2027-01-12",
-      "publishedDate": "2027-01-12",
+      "publishedDate": "2026-12-26",
       "file": "src/content/blog/local-influencer-marketing.md",
       "title": "How to work with local influencers on a small budget",
       "seoTitle": "Local influencer marketing on a small budget",
@@ -4456,13 +4456,13 @@
           "alt": "Two young women talk over coffee at a café table, with a phone on a stand beside them."
         }
       ],
-      "statusNote": "Written and committed on 2026-12-26 with a pubDate of 2027-01-12. The site shows it from the first build on or after that date."
+      "statusNote": "Written on 2026-12-26. Planned for 2027-01-12, then dated 2026-12-26 at the owner’s request so it shows straight away."
     },
     {
       "order": 64,
       "status": "published",
       "plannedPublishDate": "2027-01-13",
-      "publishedDate": "2027-01-13",
+      "publishedDate": "2026-12-26",
       "file": "src/content/blog/google-free-product-listings.md",
       "title": "How to show your products on Google for free",
       "seoTitle": "Google free product listings: a setup guide",
@@ -4535,7 +4535,7 @@
           "alt": "A person sitting under a knitted blanket browses clothes in an online shop on a phone."
         }
       ],
-      "statusNote": "Written and committed on 2026-12-26 with a pubDate of 2027-01-13. The site shows it from the first build on or after that date."
+      "statusNote": "Written on 2026-12-26. Planned for 2027-01-13, then dated 2026-12-26 at the owner’s request so it shows straight away."
     },
     {
       "order": 65,
