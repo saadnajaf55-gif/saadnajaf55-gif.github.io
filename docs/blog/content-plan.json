@@ -4316,10 +4316,10 @@
     },
     {
       "order": 62,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2027-01-11",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2027-01-11",
+      "file": "src/content/blog/flyer-design-tips.md",
       "title": "Flyer design tips that get people to call",
       "slug": "flyer-design-tips",
       "category": "Branding & Design",
@@ -4342,21 +4342,24 @@
       ],
       "primarySourcesToVerify": [
         "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
-        "https://www.gov.uk/guidance/distributing-free-printed-matter"
+        "https://www.printed.com/blog/create-print-ready-artwork/",
+        "https://www.gov.uk/guidance/council-powers-to-control-leafleting-causing-a-litter-problem",
+        "https://pe.usps.com/text/dmm300/508.htm",
+        "https://www.usps.com/business/every-door-direct-mail.htm"
       ],
       "media": [
         {
           "role": "hero",
           "type": "stock-photo",
           "source": "Pexels",
-          "pageUrl": "https://www.pexels.com/photo/person-distributing-flyers-on-urban-street-corner-38752819/",
-          "photographer": "Mico Medel",
-          "photographerUrl": "https://www.pexels.com/@micomedel/",
+          "pageUrl": "https://www.pexels.com/photo/close-up-photo-of-red-brochure-6565749/",
+          "photographer": "cottonbro studio",
+          "photographerUrl": "https://www.pexels.com/@cottonbro/",
           "license": "pexels",
-          "originalSize": "6000x4000 landscape",
-          "treatment": "Use as is, resized.",
+          "originalSize": "6095x4063 landscape",
+          "treatment": "Used as is, resized. Replaced photo 38752819, whose leaflets appear to be for a protest.",
           "plannedFile": "src/assets/blog/flyer-design-tips-hero.webp",
-          "alt": "A person hands out flyers on a busy street corner."
+          "alt": "A person in a red top holds up a printed flyer, with a stack of the same flyers in the other hand."
         },
         {
           "role": "inline",
@@ -4365,23 +4368,23 @@
           "license": "original",
           "brief": "Annotated A5 flyer for a made-up gym: headline, offer with end date, one image, three bullets, QR code, contact. Margin notes mark bleed and safe area.",
           "plannedFile": "src/assets/blog/flyer-design-tips-graphic.webp",
-          "alt": "An annotated A5 flyer for a made-up gym, with notes on headline, offer, QR code, bleed and safe area."
+          "alt": "An annotated A5 flyer for a made-up gym, numbered to show the headline, picture, offer, three reasons, QR code and contact details, with the bleed, cut line and safe area marked."
         },
         {
           "role": "inline",
           "type": "stock-photo",
           "source": "Pexels",
-          "pageUrl": "https://www.pexels.com/photo/vibrant-bulletin-board-with-event-posters-in-cafe-39548794/",
-          "photographer": "Eddie O.",
-          "photographerUrl": "https://www.pexels.com/@eddieo/",
+          "pageUrl": "https://www.pexels.com/photo/graphic-designer-in-a-studio-with-press-checking-print-with-magnifying-glass-6621013/",
+          "photographer": "Antoni Shkraba",
+          "photographerUrl": "https://www.pexels.com/@shkrabaanthony/",
           "license": "pexels",
-          "originalSize": "4128x5160 portrait",
-          "treatment": "Crop to 3:2 landscape around the posters, checking no readable brand dominates.",
+          "originalSize": "4000x6000 portrait",
+          "treatment": "Cropped by hand to 3:2 (extract from top 500 of the 2400px download). Replaced photo 39548794, which shows readable names and phone numbers.",
           "plannedFile": "src/assets/blog/flyer-design-tips-photo.webp",
-          "alt": "A café notice board is covered in event posters and flyers."
+          "alt": "A man in an apron checks print quality through a magnifying glass in a print studio."
         }
       ],
-      "statusNote": "Planned on 2026-12-19. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-26 with a pubDate of 2027-01-11. The site shows it from the first build on or after that date."
     },
     {
       "order": 63,
