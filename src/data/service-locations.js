@@ -343,6 +343,43 @@ export const serviceLocationEntries = [
       href: 'https://www.perth.wa.gov.au/businesses/small-business-advice',
     },
   },
+  {
+    service: 'seo-ai-search',
+    market: 'uk',
+    location: 'bournemouth',
+    published: true,
+    title: 'SEO Bournemouth | Local & AI Search | SK Visual Studio',
+    headline: 'SEO services for Bournemouth businesses',
+    description:
+      'SK Visual Studio helps Bournemouth businesses reach customers through Google Search, Maps and AI search tools. We work remotely to improve your website and make it easier to book or request a quote.',
+    context:
+      'Someone planning a day at the beach might search for a hut near Bournemouth Pier or ask which options are accessible. The Bournemouth visitor guide lists beach huts by location and includes accessibility information. If you offer a similar service, put the details customers need on the page where they can check availability and book.',
+    examples: [
+      'A seaside guesthouse could explain how to reach the beach from its entrance, where guests can park and how to request a room with step-free access.',
+      'A plumber serving Bournemouth and Boscombe could list the areas covered, explain any call-out charge and tell customers what to include in a quote request.',
+    ],
+    priorities: [
+      'Review search queries and check that Google can find and index the pages that answer them.',
+      'Keep hours, contact details and service areas consistent across your website and Google Business Profile.',
+      'Track enquiries and bookings from search so you can see which pages help customers take the next step.',
+    ],
+    faqs: [
+      {
+        question: 'Can you help my Bournemouth business appear in local searches?',
+        answer:
+          'Yes. We review how your website describes your services and the areas you cover. For eligible businesses, we also check that your Google Business Profile gives customers accurate details.',
+      },
+      {
+        question: 'How do you improve visibility in AI search?',
+        answer:
+          'We use clear answers to customer questions, supported by current prices, policies and examples you approve. Search tools decide which sources to show.',
+      },
+    ],
+    source: {
+      label: 'Bournemouth visitor guide to beach hut hire',
+      href: 'https://www.bournemouth.co.uk/things-to-do/beach-hut-hire',
+    },
+  },
   ...londonServiceLocations,
   ...newYorkServiceLocations,
   ...torontoServiceLocations,

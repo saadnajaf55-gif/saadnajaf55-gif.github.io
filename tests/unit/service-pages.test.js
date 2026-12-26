@@ -20,10 +20,10 @@ describe('service publication', () => {
 
   it('publishes only explicitly approved, substantive combinations in marketed countries', () => {
     const published = publishedLocationPages(serviceLocationEntries);
-    expect(published).toHaveLength(27);
+    expect(published).toHaveLength(28);
     expect(
       new Set(published.map((entry) => serviceLocationHref(entry.service, entry.location))).size,
-    ).toBe(27);
+    ).toBe(28);
     for (const [location, market] of [
       ['london', 'uk'],
       ['new-york', 'usa'],
@@ -56,6 +56,14 @@ describe('service publication', () => {
       /content/i,
     );
     expect(() => publishedLocationPages([{ ...sample, market: 'unknown' }])).toThrow(/market/i);
+  });
+
+  it('keeps Bournemouth in the UK catalogue and serves the reviewed SEO page at its existing URL', () => {
+    const page = serviceLocationPage('/services/seo-ai-search/bournemouth/');
+    expect(page?.market.slug).toBe('uk');
+    expect(page?.entry.title).toMatch(/^SEO Bournemouth/);
+    expect(page?.entry.context).toContain('Bournemouth Pier');
+    expect(publishedLocationPages()).toContainEqual(page?.entry);
   });
 
   it('uses the reviewed AI SEO page for Perth with a local source and practical search questions', () => {
