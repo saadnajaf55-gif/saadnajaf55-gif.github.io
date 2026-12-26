@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { load } from 'cheerio';
 import { services } from '../../src/data/services.js';
@@ -74,6 +75,11 @@ test('search engines can read indexing decisions and public answers without Java
       expect(llms).toContain(href);
     }
   }
+  for (const file of readdirSync('dist', { recursive: true }).filter((name) =>
+    name.endsWith('.js'),
+  )) {
+    expect(readFileSync(`dist/${file}`, 'utf8').includes('923144245331'), file).toBe(false);
+  }
   const sitemapURLs = new Set(urls);
   expect(sitemapURLs.has(`${origin}/404.html`)).toBe(false);
   expect(llms).not.toContain(`${origin}/404.html`);
@@ -98,7 +104,11 @@ test('search engines can read indexing decisions and public answers without Java
         const response = await request.get(location.pathname + '?ref=test');
         try {
           expect(response.ok(), location.pathname).toBe(true);
-          const document = load(await response.text(), { scriptingEnabled: false });
+          const html = await response.text();
+          expect(html.includes('923144245331'), location.pathname).toBe(false);
+          const document = load(html, { scriptingEnabled: false });
+          for (const link of document('a[href^="https://wa.me/"]').toArray())
+            expect(document(link).attr('href')).toBe('https://wa.me/message/7Y66ROVV2FLCC1');
           expect(document('head link[rel="canonical"]').attr('href'), location.pathname).toBe(url);
           expect(document('head meta[name="robots"]').attr('content')).toBe(
             'index, follow, max-image-preview:large',
@@ -163,10 +173,6 @@ test('the website exposes the Business Profile details and official listing with
     const contact = page.getByRole('region', { name: 'Contact SK Visual Studio' });
     for (const country of countries) await expect(contact).toContainText(country);
     await expect(contact).toContainText('Open 24 hours every day');
-    await expect(contact.getByRole('link', { name: /\+92/ })).toHaveAttribute(
-      'href',
-      'tel:+923144245331',
-    );
     await expect(
       contact.getByRole('link', { name: 'View SK Visual Studio on Google Maps' }),
     ).toHaveAttribute('href', map);
@@ -181,14 +187,13 @@ test('the website exposes the Business Profile details and official listing with
     )['@graph'];
     expect(graph.find((node) => node['@type'] === 'Organization')).toMatchObject({
       sameAs: expect.arrayContaining([map]),
-      telephone: '+923144245331',
       areaServed: countries.map((name) => ({ '@type': 'Country', name })),
     });
   }
   const llms = await (await request.get('/llms.txt')).text();
   expect(llms).toContain(map);
   expect(llms).toContain('Open 24 hours every day');
-  expect(llms).toContain('+923144245331');
+  expect(llms).not.toContain('923144245331');
 });
 
 test('country pages declare reciprocal English alternates and USA is the fallback', async ({

@@ -39,6 +39,7 @@ jobs:
     needs: unit-tests
     env:
       SITE_URL: https://skvisualstudio.com
+      PUBLIC_ENQUIRY_URL: ${{ vars.PUBLIC_ENQUIRY_URL }}
     permissions:
       contents: read
       pages: read

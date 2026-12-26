@@ -69,18 +69,18 @@ it('connects a canonical page to its site and publisher and safely embeds JSON-L
   );
 });
 
-it('identifies the organisation with its logo, profiles, contact number and verified service areas', () => {
+it('identifies the organisation with its logo, profiles, contact link and verified service areas', () => {
   const graph = JSON.parse(metadata(site, '/', page).jsonLd)['@graph'];
   const organization = graph.find((node) => node['@type'] === 'Organization');
+  expect(JSON.stringify(organization)).not.toContain('923144245331');
   expect(organization).toMatchObject({
     logo: { '@type': 'ImageObject', url: `${site}/logo.png`, width: 600, height: 350 },
     image: `${site}/social-card.png`,
     sameAs: [...socialProfiles.map(({ href }) => href), googleMapsHref],
     description: expect.stringContaining('digital marketing agency'),
-    telephone: '+923144245331',
     contactPoint: {
+      url: 'https://wa.me/message/7Y66ROVV2FLCC1',
       '@type': 'ContactPoint',
-      telephone: '+923144245331',
       hoursAvailable: {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],

@@ -12,7 +12,7 @@ pnpm exec playwright install chromium firefox webkit
 git config --local core.hooksPath .githooks
 ```
 
-Run `pnpm dev` and open the local URL shown in the terminal. The build needs no environment variables or external brand directories.
+Run `pnpm dev` and open the local URL shown in the terminal. The build works without external brand directories. The contact form needs a configured web app URL to accept enquiries.
 
 | Command                    | Purpose                                                                              |
 | -------------------------- | ------------------------------------------------------------------------------------ |
@@ -81,9 +81,15 @@ The absence of `data-theme` on the root element means the browser follows the sy
 - Legal links appear automatically when a dedicated Privacy Policy or Terms page exists at `/privacy-policy/`, `/terms/` or `/terms-and-conditions/`. Use `SiteLayout`, accurate metadata and the publication checklist for new legal pages. The copyright year is calculated at build time.
 - Run `pnpm test`, the footer browser test (`pnpm exec playwright test --project=chromium tests/browser/footer.spec.js` after a build), the focused design, accessibility and performance checks for representative templates, `pnpm fixture-check` and `pnpm deployment-check` after changing shared footer content or layout.
 
+### Contact enquiries
+
+The homepage and Contact page submit to a private Google Sheet through Apps Script. The owner configures the inbox and authorises the script. Set `PUBLIC_ENQUIRY_URL` at build time. See the [owner setup and verification guide](docs/contact-enquiries.md) for deployment, retrying notifications and testing the actual origin.
+
+`src/data/booking.js` is the shared WhatsApp destination. The short link opens the business chat. Visitors can copy the reference follow-up or a package-specific message and paste it into WhatsApp. Regenerate the Apps Script configuration when the destination or service catalogue changes.
+
 ### Meeting requests
 
-`BookingDialog.astro`, rendered by `SiteLayout`, provides one accessible booking form for meeting and consultation links. Add `data-booking-trigger` to a link that opens this dialog and optionally set `data-booking-context` to include its service or package context in the enquiry. Retain the direct WhatsApp destination as a fallback when JavaScript is unavailable. The form validates all four fields and uses the configured business number to open a prefilled WhatsApp draft for the visitor to review and send. The preferred contact time accepts local-language scheduling details and a time zone. The website does not store the submitted information.
+`BookingDialog.astro`, rendered by `SiteLayout`, provides one accessible booking form for meeting and consultation links. Add `data-booking-trigger` to a link that opens this dialog and optionally set `data-booking-context` to include its service or package context in the enquiry. Retain the direct WhatsApp destination as a fallback when JavaScript is unavailable. The form validates all four fields and prepares a copyable message for the visitor to paste into WhatsApp. The preferred contact time accepts local-language scheduling details and a time zone. Meeting details stay in the dialog until it closes.
 
 ## Brand guidance
 
@@ -206,4 +212,4 @@ Crawlers can fetch pages to read [noindex directives](https://developers.google.
 
 Read [AGENTS.md](AGENTS.md) before editing. Share it with ChatGPT when working outside the repository. Codex uses it directly and the Claude and Gemini entry files reference it.
 
-Write the failing test first, implement the change, then refactor. Run `pnpm test` during implementation. The local pre-push hook runs the same unit suite and blocks a push on failure. Use the command router for extra local checks when needed. Only a human may push. Use the configured human Git author and committer, with no co-authors.
+Write tests alongside implementation. Before handoff, run `pnpm test` and the focused checks covering the change. Fix failures and rerun the affected checks until they pass. Use `pnpm verify` for the full local suite when requested. The local pre-push hook runs the same unit suite and blocks a push on failure. Use the command router for extra local checks when needed. Only a human may push. Use the configured human Git author and committer, with no co-authors.

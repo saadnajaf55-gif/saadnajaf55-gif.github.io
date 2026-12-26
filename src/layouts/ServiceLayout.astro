@@ -13,8 +13,7 @@ import {
   type ServiceLocationPage,
 } from '../lib/service-markets';
 import { serviceHref, serviceLocationHref, servicesHref } from '../data/navigation.js';
-import { whatsappBusinessNumber } from '../data/booking.js';
-import { whatsappDraftHref } from '../lib/contact.js';
+import { bookingHref } from '../data/booking.js';
 
 interface Props {
   service: (typeof services)[number];
@@ -52,10 +51,6 @@ const crumbs = [
     ? [{ name: local.area.name, href: serviceLocationHref(service.id, local.area.slug) }]
     : []),
 ];
-const consultation = whatsappDraftHref(
-  whatsappBusinessNumber,
-  `Hi SK Visual Studio! I'd like to discuss ${service.name}${local ? ` for my business in ${local.area.name}` : ' for my business'}.`,
-);
 const related = detail.related.map((id) => services.find((item) => item.id === id)!);
 const faqs = local?.entry.faqs ?? detail.faqs;
 ---
@@ -120,7 +115,7 @@ const faqs = local?.entry.faqs ?? detail.faqs;
           )
         }
         <a
-          href={consultation}
+          href={bookingHref}
           data-booking-trigger
           data-booking-context={`${service.name}${local ? ` in ${local.area.name}` : ''}`}
           target="_blank"
@@ -343,7 +338,7 @@ const faqs = local?.entry.faqs ?? detail.faqs;
         can help you choose an appropriate next step.
       </p>
       <a
-        href={consultation}
+        href={bookingHref}
         data-booking-trigger
         data-booking-context={`${service.name}${local ? ` in ${local.area.name}` : ''}`}
         target="_blank"

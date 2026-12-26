@@ -108,3 +108,11 @@
     padding: 0;
   }
 }
+
+.copy-message {
+  min-height: 2.75rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base target="_blank">
+  <style>
+    body { margin: 0 auto; padding: 2rem 1rem; max-width: 32rem; font: 1rem/1.6 Arial,sans-serif; background: #f4f3f0; color: #17273d; }
+    h1 { font: bold 2rem Georgia,serif; }
+    a,button { color: inherit; font: inherit; min-height: 44px; display: inline-flex; align-items: center; font-weight: bold; }
+    button { background: transparent; border: none; text-decoration: underline; cursor: pointer; }
+    textarea { box-sizing: border-box; width: 100%; padding: .75rem; font: inherit; color: inherit; background: transparent; }
+    :focus-visible { outline: 3px solid #cb543e; outline-offset: 3px; }
+    @media (prefers-color-scheme: dark) { body { background: #17273d; color: white; } }
+  </style>
+</head>
+<body>
+  <main>
+    <strong>SK Visual Studio</strong>
+    <? if (result.saved) { ?>
+      <h1>Enquiry received</h1>
+      <p>Your reference is <strong><?= result.reference ?></strong>. Following up on WhatsApp is optional.</p>
+      <label for="message">Your WhatsApp message</label>
+      <textarea rows="4" readonly id="message">Hi SK Visual Studio! I’ve submitted an enquiry. My reference is <?= result.reference ?>.</textarea>
+      <button id="copy" type="button">Copy message</button>
+      <p role="status" id="status"></p>
+      <a href="<?= whatsapp ?>" rel="noopener noreferrer" id="chat">Continue on WhatsApp</a>
+      <script>
+        const message = document.getElementById('message');
+        const status = document.getElementById('status');
+        document.getElementById('copy').onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(message.value);
+            status.textContent = 'Message copied.';
+          } catch {
+            message.focus();
+            message.select();
+            status.textContent = 'Copy the selected text manually.';
+          }
+        };
+        window.open(document.getElementById('chat').href, '_blank', 'noopener,noreferrer');
+      </script>
+    <? } else { ?>
+      <h1>We couldn’t confirm your enquiry</h1>
+      <p>Return to the original form to check your details and retry. You can also contact us directly.</p>
+      <a href="<?= whatsapp ?>" rel="noopener noreferrer">Chat directly on WhatsApp</a>
+    <? } ?>
+  </main>
+</body>
+</html>

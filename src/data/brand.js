@@ -1,5 +1,3 @@
-import { whatsappBusinessNumber } from './booking.js';
-
 export const siteName = 'SK Visual Studio';
 export const brandTagline = 'Your partner in business growth';
 export const brandDescription =
@@ -10,7 +8,6 @@ export const businessProfile = {
   mapsHref:
     'https://www.google.com/maps/place/SK+Visual+Studio/data=!4m2!3m1!1s0x0:0x17e507ed710c3223',
   reviewHref: 'https://g.page/r/CSMyDHHtB-UXECE/review',
-  telephone: `+${whatsappBusinessNumber}`,
   serviceAreas: ['United States', 'United Kingdom', 'Canada', 'Australia', 'Pakistan'],
   hours: {
     label: 'Open 24 hours every day',

@@ -1,20 +1,27 @@
-/** @param {{name: string, email: string, phone: string, service: string, message: string}} enquiry */
-export function buildContactMessage(enquiry) {
-  return [
-    'Hi SK Visual Studio! I would like to enquire about your services.',
-    '',
-    `Name: ${enquiry.name.trim()}`,
-    `Email: ${enquiry.email.trim()}`,
-    `Phone: ${enquiry.phone.trim()}`,
-    `Service required: ${enquiry.service.trim()}`,
-    '',
-    'Message:',
-    enquiry.message.trim(),
-  ].join('\n');
+/** @param {string} reference */
+export function followUpMessage(reference) {
+  return `Hi SK Visual Studio! I’ve submitted an enquiry. My reference is ${reference}.`;
 }
 
-/** @param {string} number @param {string} message */
-export function whatsappDraftHref(number, message) {
-  if (!/^[1-9]\d{6,14}$/.test(number)) return undefined;
-  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+/** @param {string} endpoint @param {URLSearchParams} data @param {typeof fetch} [post] */
+export async function submitEnquiry(endpoint, data, post = fetch) {
+  const response = await post(endpoint, {
+    method: 'POST',
+    body: data,
+    credentials: 'omit',
+    redirect: 'follow',
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!response.ok || response.type === 'opaque') throw new Error('Unconfirmed response');
+  const receipt = await response.json();
+  if (receipt?.saved === false && ['invalid', 'limited'].includes(receipt.reason)) return receipt;
+  if (
+    receipt?.saved !== true ||
+    receipt.submissionId !== data.get('submissionId') ||
+    typeof receipt.reference !== 'string' ||
+    !/^SK-[A-Z0-9]{4,32}$/.test(receipt.reference)
+  ) {
+    throw new Error('Unconfirmed receipt');
+  }
+  return receipt;
 }

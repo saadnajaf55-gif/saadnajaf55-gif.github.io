@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const heading = 'Simple pricing for growing businesses';
-const whatsappNumber = '923144245331';
+import { bookingHref } from '../../src/data/booking.js';
 const categoryNav = (page) => page.getByRole('navigation', { name: 'Package categories' });
 
 test('homepage and Services feature three Starter packages with direct, accessible links', async ({
@@ -113,13 +113,7 @@ test('all ten plans and their comparison are available with JavaScript disabled'
       await expect(card.getByText('Cancel anytime', { exact: true })).toBeVisible();
       const enquiry = card.getByRole('link', { name: /Get started on WhatsApp/ });
       const url = new URL(await enquiry.getAttribute('href'));
-      const categoryName = (await section.getByRole('heading', { level: 2 }).textContent()).trim();
-      const planName = (await card.getByRole('heading', { level: 3 }).textContent()).trim();
-      expect(url.origin).toBe('https://wa.me');
-      expect(url.pathname).toBe(`/${whatsappNumber}`);
-      expect(url.searchParams.get('text')).toBe(
-        `Hi SK Visual Studio! I'm interested in your ${categoryName} ${planName} package at $${prices[index]} per month + VAT, with a one-time setup fee of $${setup[index].toLocaleString('en-US')} + VAT. I'd like to discuss how this package could help my business.`,
-      );
+      expect(url.href).toBe(bookingHref);
       await expect(enquiry).toHaveAttribute('target', '_blank');
       await expect(card.getByRole('link', { name: /Compare/ })).toHaveAttribute(
         'href',
@@ -150,9 +144,35 @@ test('all ten plans and their comparison are available with JavaScript disabled'
       .getByRole('link', { name: 'Book a meeting on WhatsApp' })
       .getAttribute('href'),
   );
-  expect(generic.pathname).toBe(`/${whatsappNumber}`);
-  expect(generic.searchParams.get('text')).toContain('help choosing a package');
+  expect(generic.href).toBe(bookingHref);
   await page.close();
+});
+
+test('copies the selected package details without changing the WhatsApp link', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async (text) => {
+          window.copied = text;
+        },
+      },
+    });
+  });
+  await page.goto('/packages/#all-in-one-elite');
+  const card = page
+    .locator('[data-package-card]')
+    .filter({ has: page.locator('#all-in-one-elite') });
+  const copy = card.getByRole('button', { name: /Copy message/ });
+  await copy.focus();
+  await page.keyboard.press('Enter');
+  await expect(card.getByRole('status')).toContainText('Message copied');
+  expect(await page.evaluate(() => window.copied)).toContain(
+    'All-in-One Elite package at $499 per month + VAT, with a one-time setup fee of $1,499 + VAT',
+  );
+  await expect(card.getByRole('link', { name: /Get started on WhatsApp/ })).toHaveAttribute(
+    'href',
+    bookingHref,
+  );
 });
 
 test('categories switch with keyboard, support deep links and browser history', async ({

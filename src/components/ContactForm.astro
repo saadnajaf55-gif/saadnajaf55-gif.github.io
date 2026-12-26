@@ -1,7 +1,6 @@
 ---
-import { bookingHref, whatsappBusinessNumber } from '../data/booking.js';
+import { bookingHref } from '../data/booking.js';
 import { services } from '../data/services.js';
-import WhatsAppIcon from './WhatsAppIcon.astro';
 
 interface Props {
   heading?: 'h2' | 'h3';
@@ -13,7 +12,7 @@ const { heading: Heading = 'h2' } = Astro.props;
 <form
   aria-labelledby="contact-form-title"
   data-contact-form
-  data-whatsapp-number={whatsappBusinessNumber}
+  data-enquiry-url={import.meta.env.PUBLIC_ENQUIRY_URL ?? ''}
   method="post"
   class="rounded-2xl border border-current/15 bg-paper p-5 sm:p-8 dark:bg-white/5"
 >
@@ -23,6 +22,9 @@ const { heading: Heading = 'h2' } = Astro.props;
   <p class="mt-2 text-sm leading-relaxed">All fields are required.</p>
   <fieldset disabled data-contact-fields class="mt-6 grid min-w-0 gap-x-4 gap-y-5 sm:grid-cols-2">
     <legend class="sr-only">Enquiry details</legend>
+    <div hidden>
+      <label>Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+    </div>
     <div class="min-w-0">
       <label for="contact-name" class="block text-sm font-bold">Name</label>
       <input
@@ -82,84 +84,50 @@ const { heading: Heading = 'h2' } = Astro.props;
         type="submit"
         class="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-midnight px-6 py-3 font-bold text-white hover:opacity-90 disabled:cursor-default disabled:opacity-50 sm:w-auto dark:bg-white dark:text-midnight"
       >
-        <WhatsAppIcon /> Send
+        Send enquiry and continue to WhatsApp
       </button>
       <p class="mt-3 text-sm leading-relaxed">
-        Your enquiry opens in WhatsApp in a new tab, ready for you to review and send.
+        SK Visual Studio receives your enquiry before WhatsApp opens in a new tab. Following up on
+        WhatsApp is optional.
       </p>
     </div>
   </fieldset>
   <noscript
     ><p class="mt-4 text-sm">
-      Enable JavaScript to prepare your enquiry, or use the direct WhatsApp link on this page.
+      Enable JavaScript to send your enquiry, or use the direct WhatsApp link on this page.
     </p></noscript
   >
-  <p role="status" data-contact-status class="mt-4 text-sm font-bold empty:mt-0"></p>
-  <div data-contact-draft hidden class="mt-4 border-t border-current/20 pt-5">
-    <label for="contact-draft-message" class="block text-sm font-bold">Your WhatsApp message</label>
-    <textarea id="contact-draft-message" rows="7" readonly></textarea>
+  <p role="status" aria-atomic="true" data-contact-status class="mt-4 text-sm font-bold empty:mt-0">
+  </p>
+  <div data-contact-retry hidden class="mt-3">
+    <button type="button" class="min-h-11 cursor-pointer font-bold underline underline-offset-4"
+      >Confirm with Google</button
+    >
     <a
-      data-open-whatsapp
       href={bookingHref}
       target="_blank"
       rel="noopener noreferrer"
-      class="mt-4 inline-flex min-h-12 items-center gap-2 font-bold underline underline-offset-4"
-      >Open WhatsApp to send <span aria-hidden="true">↗</span></a
+      class="block min-h-11 font-bold underline underline-offset-4">Chat directly on WhatsApp</a
+    >
+  </div>
+  <div data-contact-draft hidden class="mt-4 border-t border-current/20 pt-5">
+    <label for="contact-draft-message" class="block text-sm font-bold">Your WhatsApp message</label>
+    <textarea id="contact-draft-message" rows="3" readonly></textarea>
+    <button type="button" class="copy-message" data-copy-message>Copy message</button>
+    <a
+      href={bookingHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex min-h-12 items-center font-bold underline underline-offset-4"
+      >Continue on WhatsApp</a
     >
   </div>
 </form>
 
 <script>
-  import { buildContactMessage, whatsappDraftHref } from '../lib/contact.js';
-
+  import { enableContactForm } from '../lib/contact-form';
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
-  if (form) {
-    const fields = form.querySelector<HTMLFieldSetElement>('[data-contact-fields]')!;
-    const result = form.querySelector<HTMLElement>('[data-contact-draft]')!;
-    const draft = form.querySelector<HTMLTextAreaElement>('#contact-draft-message')!;
-    const open = form.querySelector<HTMLAnchorElement>('[data-open-whatsapp]')!;
-    const status = form.querySelector<HTMLElement>('[data-contact-status]')!;
-
-    fields.addEventListener('input', (event) => {
-      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement)
-        event.target.setCustomValidity('');
-      result.hidden = true;
-      status.textContent = '';
-    });
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      for (const field of fields.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
-        'input, textarea',
-      )) {
-        if (!field.value.trim()) {
-          field.setCustomValidity('Please complete this field.');
-          field.reportValidity();
-          return;
-        }
-      }
-      const data = new FormData(form);
-      const message = buildContactMessage({
-        name: String(data.get('name') ?? ''),
-        email: String(data.get('email') ?? ''),
-        phone: String(data.get('phone') ?? ''),
-        service: String(data.get('service') ?? ''),
-        message: String(data.get('message') ?? ''),
-      });
-      const href = whatsappDraftHref(form.dataset.whatsappNumber ?? '', message);
-      if (!href) {
-        status.textContent =
-          'The WhatsApp enquiry link is unavailable. Please use the direct contact link.';
-        return;
-      }
-      draft.value = message;
-      open.href = href;
-      result.hidden = false;
-      status.textContent = 'Your enquiry is ready. Review and send it in WhatsApp.';
-      open.click();
-    });
-    fields.disabled = false;
-  }
+  if (form) enableContactForm(form);
 </script>
 
 <style>

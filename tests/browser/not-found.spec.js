@@ -44,7 +44,9 @@ test('missing routes serve the branded error page with a real 404 and noindex', 
 for (const width of [320, 767, 768, 1024, 1280]) {
   test(`404 recovery links work with keyboard and theme controls at ${width}px`, async ({
     page,
+    browserName,
   }) => {
+    const option = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+' : '';
     await page.setViewportSize({ width, height: 800 });
     await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
     const response = await page.goto(missingPath);
@@ -58,10 +60,10 @@ for (const width of [320, 767, 768, 1024, 1280]) {
     await expect(home).toHaveCSS('background-color', 'rgb(255, 255, 255)');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await services.focus();
-    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press(option + 'Shift+Tab');
     await expect(home).toBeFocused();
     await expect(home).toHaveCSS('outline-style', 'solid');
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(option + 'Tab');
     await expect(services).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL('/services/');

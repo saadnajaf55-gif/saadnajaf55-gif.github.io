@@ -1,86 +1,114 @@
 import { expect, test } from '@playwright/test';
-import { bookingHref, whatsappBusinessNumber } from '../../src/data/booking.js';
+import { bookingHref } from '../../src/data/booking.js';
+import { createServer } from 'node:http';
+import { backend } from '../support/apps-script.js';
+import { endpoint, mockEnquiries, fillEnquiry, submitLabel } from './enquiry-helper.js';
 
-test('the homepage finishes with a functional contact section and retains its single H1', async ({
+test('the homepage confirms a saved enquiry before opening the exact business link', async ({
   page,
 }) => {
-  await page
-    .context()
-    .route('https://wa.me/**', (route) => route.fulfill({ body: 'WhatsApp test destination' }));
+  let release;
+  const waiting = new Promise((resolve) => {
+    release = resolve;
+  });
+  const submissions = await mockEnquiries(page, async () => {
+    await waiting;
+    return { saved: true, reference: 'SK-1042' };
+  });
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Your partner in business growth',
   );
   await expect(page.locator('main p[data-answer]')).toHaveCount(1);
-  const section = page.getByRole('region', { name: 'Contact SK Visual Studio' });
   await expect(page.locator('main > :last-child')).toHaveAttribute('id', 'contact');
-  const form = section.getByRole('form', { name: 'Tell us about your project' });
-  await form.getByLabel('Name', { exact: true }).fill('Alex Khan');
-  await form.getByLabel('Email', { exact: true }).fill('alex@example.com');
-  await form.getByLabel('Phone number').fill('+44 123 456 789');
-  await form.getByLabel('Service required').selectOption({ label: 'Websites & Online Shops' });
-  await form.getByLabel('Short message').fill('A homepage enquiry.');
+  const form = await fillEnquiry(page);
+  await expect(form).toContainText(/optional/i);
+  const send = form.getByRole('button', { name: submitLabel });
+  await send.focus();
+  await page.keyboard.press('Enter');
+  await expect(send).toBeDisabled();
+  await expect(form.locator('[data-contact-status]')).toContainText('Sending');
+  await form.evaluate((el) => el.requestSubmit());
+  await expect.poll(() => submissions.length).toBe(1);
+  expect(submissions[0]).toMatchObject({
+    name: 'Alex Khan',
+    email: 'alex@example.com',
+    phone: '+44 123 456 789',
+    service: 'Websites & Online Shops',
+    message: 'A website for my café.',
+  });
+  expect(page.context().pages()).toHaveLength(1);
   const popup = page.waitForEvent('popup');
-  await form.getByRole('button', { name: 'Send' }).click();
+  release();
   const chat = await popup;
-  await chat.waitForLoadState();
-  const url = new URL(chat.url());
-  expect(url.pathname).toBe(`/${whatsappBusinessNumber}`);
-  expect(url.searchParams.get('text')).toContain('A homepage enquiry.');
+  await expect(chat).toHaveURL(bookingHref);
   await chat.close();
+  await expect(form.locator('[data-contact-status]')).toContainText('SK-1042');
+  await expect(form.getByRole('link', { name: 'Continue on WhatsApp' })).toHaveAttribute(
+    'href',
+    bookingHref,
+  );
+  await expect(form.getByLabel('Your WhatsApp message')).toHaveValue(
+    'Hi SK Visual Studio! I’ve submitted an enquiry. My reference is SK-1042.',
+  );
   await expect(page).toHaveURL('/');
 });
 
-test('the Contact page validates and prepares all five enquiry fields for WhatsApp', async ({
+test('the Contact page preserves input after uncertainty and retries with the same ID', async ({
   page,
 }) => {
-  await page
-    .context()
-    .route('https://wa.me/**', (route) => route.fulfill({ body: 'WhatsApp test destination' }));
+  const submissions = await mockEnquiries(page, (_, count) =>
+    count === 1 ? null : { saved: true, reference: 'SK-1042' },
+  );
+  await page.addInitScript(() => {
+    window.open = () => null;
+  });
   await page.goto('/contact/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Contact SK Visual Studio');
-  const form = page.getByRole('form', { name: 'Tell us about your project' });
-  await expect(form.getByLabel('Name', { exact: true })).toHaveAttribute('autocomplete', 'name');
-  await expect(form.getByLabel('Email', { exact: true })).toHaveAttribute('type', 'email');
-  await expect(form.getByLabel('Phone number')).toHaveAttribute('type', 'tel');
-  await form.getByRole('button', { name: 'Send' }).click();
+  const form = page.locator('[data-contact-form]');
+  const send = form.getByRole('button', { name: submitLabel });
+  await send.click();
   await expect(form.getByLabel('Name', { exact: true })).toBeFocused();
   await form.getByLabel('Name', { exact: true }).fill('Alex Khan');
   await page.keyboard.press('Tab');
   await expect(form.getByLabel('Email', { exact: true })).toBeFocused();
   await form.getByLabel('Email', { exact: true }).fill('invalid-email');
-  await form.getByRole('button', { name: 'Send' }).click();
+  await send.click();
   await expect(form.getByLabel('Email', { exact: true })).toBeFocused();
-  await form.getByLabel('Email', { exact: true }).fill('alex@example.com');
-  await form.getByLabel('Phone number').fill('+44 123 456 789');
-  await form.getByLabel('Service required').selectOption({ label: 'Websites & Online Shops' });
-  await form.getByLabel('Short message').fill('A website for my café.');
-  const popup = page.waitForEvent('popup');
-  await form.getByRole('button', { name: 'Send' }).focus();
-  await page.keyboard.press('Enter');
-  const chat = await popup;
-  await chat.waitForLoadState();
-  const draft = page.getByRole('textbox', { name: 'Your WhatsApp message' });
-  await expect(draft).toBeVisible();
-  await expect(draft).toHaveValue(
-    /Name: Alex Khan\nEmail: alex@example.com\nPhone: \+44 123 456 789\nService required: Websites & Online Shops\n\nMessage:\nA website for my café\./,
-  );
-  const url = new URL(chat.url());
-  expect(url.origin).toBe('https://wa.me');
-  expect(url.pathname).toBe(`/${whatsappBusinessNumber}`);
-  expect(url.searchParams.get('text')).toBe(await draft.inputValue());
-  await chat.close();
-  await expect(page.getByRole('link', { name: 'Open WhatsApp to send' })).toHaveAttribute(
+  await fillEnquiry(page);
+  await send.click();
+  await expect(form.locator('[data-contact-status]')).toContainText('couldn’t confirm');
+  await expect(form.getByLabel('Short message')).toHaveValue('A website for my café.');
+  await expect(form.getByRole('link', { name: 'Chat directly on WhatsApp' })).toHaveAttribute(
     'href',
-    url.href,
+    bookingHref,
   );
-  await expect(page.getByRole('link', { name: 'Open WhatsApp to send' })).toHaveAttribute(
-    'target',
-    '_blank',
+  await expect(form.getByRole('link', { name: 'Continue on WhatsApp' })).toBeHidden();
+  expect(page.context().pages()).toHaveLength(1);
+  await send.click();
+  await expect(form.locator('[data-contact-status]')).toContainText('SK-1042');
+  expect(submissions[0].submissionId).toBeTruthy();
+  expect(submissions[1]).toEqual(submissions[0]);
+  await expect(form.getByRole('link', { name: 'Continue on WhatsApp' })).toBeVisible();
+  await form.getByRole('button', { name: 'Copy message' }).click();
+  await expect(form.getByRole('status').last()).toContainText(/copied|select/i);
+});
+
+test('the hosted confirmation retries the original POST without claiming receipt locally', async ({
+  page,
+}) => {
+  const submissions = await mockEnquiries(page, (_, count) =>
+    count === 1 ? null : { saved: true, reference: 'SK-1042' },
   );
-  await expect(page).toHaveURL('/contact/');
-  await form.getByLabel('Short message').fill('Updated enquiry');
-  await expect(draft).toBeHidden();
+  await page.goto('/contact/');
+  const form = await fillEnquiry(page);
+  await form.getByRole('button', { name: submitLabel }).click();
+  const popup = page.waitForEvent('popup');
+  await form.getByRole('button', { name: 'Confirm with Google' }).click();
+  const tab = await popup;
+  await tab.waitForLoadState();
+  expect(submissions[1]).toEqual({ ...submissions[0], mode: 'html' });
+  await expect(form.locator('[data-contact-status]')).not.toContainText('SK-1042');
+  await tab.close();
 });
 
 test('direct WhatsApp contact remains available without JavaScript', async ({ browser }) => {
@@ -91,7 +119,7 @@ test('direct WhatsApp contact remains available without JavaScript', async ({ br
     'href',
     bookingHref,
   );
-  await expect(page.getByRole('button', { name: 'Send' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: submitLabel })).toBeDisabled();
   await page.close();
 });
 
@@ -106,7 +134,6 @@ for (const colorScheme of ['light', 'dark']) {
       await page.goto(path);
       const contact = page.getByRole('region', { name: 'Contact SK Visual Studio' });
       const links = [
-        contact.getByRole('link', { name: /Call \+92/ }),
         contact.getByRole('link', { name: 'View SK Visual Studio on Google Maps' }),
         contact.getByRole('link', { name: 'Leave a Google review' }),
       ];
@@ -126,3 +153,86 @@ for (const colorScheme of ['light', 'dark']) {
     }
   });
 }
+
+test('a real cross-origin redirect only confirms a readable matching response', async ({
+  page,
+}) => {
+  const app = backend();
+  let receipt;
+  let allowRead = false;
+  const server = createServer(async (req, res) => {
+    if (req.method === 'POST') {
+      let body = '';
+      for await (const chunk of req) body += chunk;
+      receipt = app.submit(Object.fromEntries(new URLSearchParams(body)));
+      res.writeHead(302, { Location: '/receipt', 'Access-Control-Allow-Origin': '*' });
+      res.end();
+      return;
+    }
+    if (allowRead) res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Content-Type', 'application/json');
+    res.end(JSON.stringify(receipt));
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const url = `http://127.0.0.1:${server.address().port}/exec`;
+    await page.addInitScript(
+      ({ endpoint, url }) => {
+        const original = window.fetch;
+        window.fetch = (input, options) => original(input === endpoint ? url : input, options);
+        window.open = () => null;
+      },
+      { endpoint, url },
+    );
+    await page.goto('/contact/');
+    const form = await fillEnquiry(page);
+    const send = form.getByRole('button', { name: submitLabel });
+    await send.click();
+    await expect(form.locator('[data-contact-status]')).toContainText('couldn’t confirm');
+    expect(receipt.saved).toBe(true);
+    expect(app.rows).toHaveLength(2);
+    expect(app.emails).toHaveLength(1);
+    const firstReceipt = receipt;
+    allowRead = true;
+    await send.click();
+    await expect(form.locator('[data-contact-status]')).toContainText(firstReceipt.reference);
+    expect(receipt).toEqual(firstReceipt);
+    expect(app.rows).toHaveLength(2);
+    expect(app.emails).toHaveLength(1);
+    expect(app.emails[0].replyTo).toBe('alex@example.com');
+  } finally {
+    server.closeAllConnections();
+    server.close();
+  }
+});
+
+test('a missing or untrusted endpoint keeps the input and offers direct contact', async ({
+  page,
+}) => {
+  await page.goto('/contact/');
+  const form = await fillEnquiry(page);
+  for (const url of ['', 'https://example.org/exec']) {
+    await form.evaluate((el, url) => (el.dataset.enquiryUrl = url), url);
+    await form.getByRole('button', { name: submitLabel }).click();
+    await expect(form.locator('[data-contact-status]')).toContainText('unavailable');
+    await expect(form.getByLabel('Short message')).toHaveValue('A website for my café.');
+    await expect(form.getByRole('link', { name: 'Chat directly on WhatsApp' })).toHaveAttribute(
+      'href',
+      bookingHref,
+    );
+  }
+});
+
+test('a rejected submission keeps the fields and explains how to correct them', async ({
+  page,
+}) => {
+  await mockEnquiries(page, () => ({ saved: false, reason: 'invalid' }));
+  await page.goto('/contact/');
+  const form = await fillEnquiry(page);
+  await form.getByRole('button', { name: submitLabel }).click();
+  await expect(form.locator('[data-contact-status]')).toContainText('Check your details');
+  await expect(form.getByRole('link', { name: 'Continue on WhatsApp' })).toBeHidden();
+  await expect(form.getByRole('button', { name: 'Confirm with Google' })).toBeHidden();
+  await expect(form.getByLabel('Short message')).toHaveValue('A website for my café.');
+  expect(page.context().pages()).toHaveLength(1);
+});

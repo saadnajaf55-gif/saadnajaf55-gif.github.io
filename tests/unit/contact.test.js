@@ -1,31 +1,42 @@
-import { describe, expect, it } from 'vitest';
-import { buildContactMessage, whatsappDraftHref } from '../../src/lib/contact.js';
+import { it, expect, vi } from 'vitest';
+import { submitEnquiry, followUpMessage } from '../../src/lib/contact.js';
 
-describe('WhatsApp contact enquiry', () => {
-  const enquiry = {
-    name: '  Alex Khan ',
-    email: 'alex@example.com',
-    phone: '+44 123 456 789',
-    service: 'Websites & Online Shops',
-    message: 'A website for my café.\nCan we talk?',
-  };
+const data = new URLSearchParams({ submissionId: 'test-id' });
+const result = { saved: true, submissionId: 'test-id', reference: 'SK-1042' };
+const endpoint = 'https://script.google.com/macros/s/example/exec';
 
-  it('formats all five fields into a readable message', () => {
-    expect(buildContactMessage(enquiry)).toBe(
-      'Hi SK Visual Studio! I would like to enquire about your services.\n\nName: Alex Khan\nEmail: alex@example.com\nPhone: +44 123 456 789\nService required: Websites & Online Shops\n\nMessage:\nA website for my café.\nCan we talk?',
-    );
-  });
+it('confirms only a readable matching receipt and follows redirects with a simple POST', async () => {
+  const post = vi.fn(async () => Response.json(result));
+  expect(await submitEnquiry(endpoint, data, post)).toEqual(result);
+  expect(post).toHaveBeenCalledWith(
+    endpoint,
+    expect.objectContaining({
+      method: 'POST',
+      body: data,
+      redirect: 'follow',
+      credentials: 'omit',
+    }),
+  );
+  expect(followUpMessage(result.reference)).toBe(
+    'Hi SK Visual Studio! I’ve submitted an enquiry. My reference is SK-1042.',
+  );
+});
 
-  it('encodes Unicode, spaces and ampersands without changing the draft', () => {
-    const message = buildContactMessage(enquiry);
-    const link = new URL(whatsappDraftHref('441234567890', message));
-    expect(link.origin).toBe('https://wa.me');
-    expect(link.pathname).toBe('/441234567890');
-    expect(link.searchParams.get('text')).toBe(message);
-  });
-
-  it('requires a direct international number to construct a dynamic link', () => {
-    expect(whatsappDraftHref('', 'Hello')).toBeUndefined();
-    expect(whatsappDraftHref('https://wa.me/message/example', 'Hello')).toBeUndefined();
-  });
+it('treats opaque, malformed, mismatched and failed responses as uncertain', async () => {
+  for (const response of [
+    Response.error(),
+    { ok: true, type: 'opaque', json: async () => result },
+    Response.json({ saved: false, reason: 'uncertain' }),
+    new Response('login'),
+    Response.json({ ...result, submissionId: 'other' }),
+    Response.json({ ...result, reference: '' }),
+    Response.json(result, { status: 500 }),
+  ]) {
+    await expect(submitEnquiry(endpoint, data, async () => response)).rejects.toThrow();
+  }
+  await expect(
+    submitEnquiry(endpoint, data, async () => {
+      throw Error('timeout');
+    }),
+  ).rejects.toThrow();
 });

@@ -20,7 +20,7 @@ for (const colorScheme of ['light', 'dark']) {
       const dialog = page.getByRole('dialog', { name: 'Book a meeting' });
       await expect(dialog).toBeVisible();
       await checkAccessibility(page, info);
-      await dialog.getByRole('button', { name: 'Continue to WhatsApp' }).click();
+      await dialog.getByRole('button', { name: 'Prepare message' }).click();
       await expect(dialog.getByLabel('Name', { exact: true })).toBeFocused();
       await checkAccessibility(page, info);
       await page
@@ -30,9 +30,7 @@ for (const colorScheme of ['light', 'dark']) {
       await dialog.getByLabel('Email').fill('alex@example.com');
       await dialog.getByLabel('Phone number').fill('+44 123 456 789');
       await dialog.getByLabel('Preferred time to contact').fill('3 pm GMT');
-      const popup = page.waitForEvent('popup');
-      await dialog.getByRole('button', { name: 'Continue to WhatsApp' }).click();
-      await (await popup).close();
+      await dialog.getByRole('button', { name: 'Prepare message' }).click();
       await expect(dialog.getByRole('link', { name: 'Open WhatsApp to send' })).toBeVisible();
       await checkAccessibility(page, info);
       await dialog.getByRole('button', { name: 'Close' }).click();

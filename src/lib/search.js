@@ -6,6 +6,7 @@ import {
   socialCard,
   socialProfiles,
 } from '../data/brand.js';
+import { bookingHref } from '../data/booking.js';
 
 export { siteName };
 
@@ -60,7 +61,7 @@ export function metadata(site, pathname, page) {
   const image = article?.image && new URL(article.image.src, site).href;
   const preview = article?.image ?? socialCard;
   const previewUrl = new URL(preview.src, site).href;
-  const { telephone, hours } = businessProfile;
+  const { hours } = businessProfile;
   const contactPage = pathname === '/contact/';
   const businessDetailsPage = pathname === '/' || contactPage;
   const author =
@@ -81,11 +82,11 @@ export function metadata(site, pathname, page) {
           height: brandLogo.height,
         },
         sameAs: [...socialProfiles.map(({ href }) => href), businessProfile.mapsHref],
-        ...(businessDetailsPage && { telephone, image: new URL(socialCard.src, site).href }),
+        ...(businessDetailsPage && { image: new URL(socialCard.src, site).href }),
         contactPoint: {
           '@type': 'ContactPoint',
           contactType: 'customer service',
-          telephone,
+          url: bookingHref,
           ...(businessDetailsPage && {
             hoursAvailable: {
               '@type': 'OpeningHoursSpecification',

@@ -1,6 +1,7 @@
 ---
+import { packageEnquiryMessage } from '../lib/package-enquiry.js';
+import { bookingHref } from '../data/booking.js';
 import WhatsAppIcon from './WhatsAppIcon.astro';
-import { packageEnquiryHref } from '../lib/package-enquiry.js';
 import { firstPayment, money, type Package, type Category } from '../data/packages.js';
 import { featureSummary } from '../data/package-features.js';
 import { packageId } from '../lib/package-navigation.js';
@@ -68,7 +69,7 @@ const titleId = packageId(category.id, plan.name);
   <div class="mt-auto pt-6">
     <a
       data-package-cta
-      href={packageEnquiryHref(category, plan)}
+      href={bookingHref}
       target="_blank"
       rel="noopener"
       aria-label={`Get started on WhatsApp — ${category.name} ${plan.name}`}
@@ -78,6 +79,13 @@ const titleId = packageId(category.id, plan.name);
       <WhatsAppIcon />
       <span>Get started on WhatsApp</span>
     </a>
+    <button
+      type="button"
+      hidden
+      class="copy-message"
+      data-copy-message={packageEnquiryMessage(category, plan)}
+      aria-label={`Copy message for ${category.name} ${plan.name}`}>Copy message</button
+    >
     <a
       href={`#${category.id}-comparison`}
       class="mt-2 flex min-h-11 items-center justify-center text-sm font-bold underline underline-offset-4"

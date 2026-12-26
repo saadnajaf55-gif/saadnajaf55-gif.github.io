@@ -7,8 +7,7 @@ import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { categories, defaultCategory, money, startingPrice } from '../data/packages.js';
 import { packageFaq } from '../data/package-faq.js';
-import { whatsappBusinessNumber } from '../data/booking.js';
-import { whatsappDraftHref } from '../lib/contact.js';
+import { bookingHref } from '../data/booking.js';
 import { servicesHref } from '../data/navigation.js';
 
 const title = `Digital Marketing & Website Packages from ${money(startingPrice.monthly)} | SK Visual Studio`;
@@ -160,10 +159,7 @@ const panels = [
       </p>
       <div class="mt-6 flex flex-wrap items-center gap-3">
         <a
-          href={whatsappDraftHref(
-            whatsappBusinessNumber,
-            "Hi SK Visual Studio! I'd like some help choosing a package for my business.",
-          )}
+          href={bookingHref}
           data-booking-trigger
           data-booking-context="Help choosing a package"
           target="_blank"
@@ -183,11 +179,14 @@ const panels = [
 </SiteLayout>
 
 <script>
+  import { enableCopy } from '../lib/copy-message';
   import { categoryForHash } from '../lib/package-navigation.js';
   const root = document.querySelector('[data-packages]');
   if (root instanceof HTMLElement) {
     const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-category]')];
     const panels = [...root.querySelectorAll<HTMLElement>('[data-package-panel]')];
+    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-copy-message]'))
+      enableCopy(button);
     const destinations = panels.map((panel) => ({
       id: panel.id,
       packageIds: [...panel.querySelectorAll<HTMLElement>('[data-package-card] h3[id]')].map(

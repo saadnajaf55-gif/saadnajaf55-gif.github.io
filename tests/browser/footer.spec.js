@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { navigation, contactHref, serviceHref } from '../../src/data/navigation.js';
-import { bookingHref, whatsappBusinessNumber } from '../../src/data/booking.js';
+import { bookingHref } from '../../src/data/booking.js';
 import { services } from '../../src/data/services.js';
 
 const quickLinks = [{ label: 'Home', href: '/' }, ...navigation];
@@ -44,7 +44,7 @@ async function expectFooter(page) {
     'href',
     contactHref,
   );
-  await expect(footer).toContainText(`+${whatsappBusinessNumber}`);
+  await expect(footer).not.toContainText('923144245331');
   await expect(footer).toContainText(`© ${new Date().getFullYear()} SK Visual Studio`);
   await expect(footer.getByRole('link', { name: /Privacy Policy|Terms/ })).toHaveCount(0);
   const social = footer.getByRole('navigation', { name: 'Social media' });
@@ -93,7 +93,11 @@ test('the same footer links are usable on every major template without JavaScrip
 });
 
 for (const width of [320, 639, 640, 768, 1023, 1024, 1280]) {
-  test(`footer reflows and uses the approved theme mark at ${width}px`, async ({ page }) => {
+  test(`footer reflows and uses the approved theme mark at ${width}px`, async ({
+    page,
+    browserName,
+  }) => {
+    const option = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+' : '';
     await page.setViewportSize({ width, height: 800 });
     await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
     await page.goto('/contact/');
@@ -118,9 +122,9 @@ for (const width of [320, 639, 640, 768, 1023, 1024, 1280]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     const links = footer.getByRole('link');
     await links.nth(1).focus();
-    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press(option + 'Shift+Tab');
     for (const [index, link] of (await links.all()).entries()) {
-      if (index > 0) await page.keyboard.press('Tab');
+      if (index > 0) await page.keyboard.press(option + 'Tab');
       await expect(link).toBeFocused();
       await expect(link).toHaveCSS('outline-style', 'solid');
       await expect(link).toBeInViewport();

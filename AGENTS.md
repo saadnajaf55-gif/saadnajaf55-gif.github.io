@@ -7,15 +7,15 @@ These rules apply to ChatGPT, Codex, Claude, Gemini and any other assistant work
 - Work locally. Never push, publish or deploy.
 - Commit only when asked. Check both `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT` first. Use the configured real human identity for both. If it is missing, automated or ambiguous, stop before committing and ask the owner. Never invent or override an identity.
 - Use a single human author. Omit all co-author trailers, AI attribution and generated-by lines.
-- Run `pnpm test` during implementation. The pre-push hook and the GitHub Actions test job also run only `pnpm test`. Keep the hook enabled. The Pages build requires the unit test job to pass.
+- Run `pnpm test` before handing off changes. The pre-push hook and the GitHub Actions test job also run only `pnpm test`. Keep the hook enabled. The Pages build requires the unit test job to pass.
 - Preserve existing work. Keep credentials, local environment files and build output out of Git.
 
-## Test-driven development
+## Implementation and testing
 
-1. Write a failing test for each new behaviour or bug. Run it and check that it fails for the intended reason.
-2. Implement the smallest change that passes. Refactor while keeping tests green.
+1. Write tests alongside each change. Cover new behaviour, regressions and relevant failure cases as you implement them.
+2. At the end, run all tests for the change, including the full unit suite. Diagnose and fix failures, then rerun the affected checks and confirm the suite passes.
 3. Cover pure logic with Vitest in `tests/unit`, build and configuration integration in `tests/integration`, and browser interactions and rendered output with Playwright in `tests/browser`. Check both themes, keyboard access and narrow viewports when reviewing UI changes.
-4. Run other checks locally on demand. Use `pnpm design-check <path>` for layout and rendered UI, `pnpm accessibility-check <path>` for accessibility, `pnpm performance-check <path>` for performance, `pnpm fixture-check` for the isolated browser fixtures, and `pnpm deployment-check` for production build and discovery. Supply affected routes or representative routes for the templates under review. Use `pnpm verify` for a full local run when requested. Report what ran and any failures or gaps.
+4. Run other checks locally on demand. Use `pnpm design-check <path>` for layout and rendered UI, `pnpm accessibility-check <path>` for accessibility, `pnpm performance-check <path>` for performance, `pnpm fixture-check` for the isolated browser fixtures, and `pnpm deployment-check` for production build and discovery. Supply affected routes or representative routes for the templates under review. Use `pnpm verify` when a full local run is requested. Report what ran and any failures or gaps.
 
 ## Architecture
 
@@ -32,7 +32,7 @@ These rules apply to ChatGPT, Codex, Claude, Gemini and any other assistant work
 
 ## SEO, AEO and GEO for every feature
 
-- Review each change for search engine optimisation (SEO), answer engine optimisation (AEO) and generative engine optimisation (GEO). Follow the [publication checklist](README.md#search-and-answer-visibility) and update tests before changing behaviour.
+- Review each change for search engine optimisation (SEO), answer engine optimisation (AEO) and generative engine optimisation (GEO). Follow the [publication checklist](README.md#search-and-answer-visibility) and update tests alongside the implementation.
 - Use `SiteLayout` and make an explicit indexing decision. Public pages need unique metadata, one visible H1, a concise visible `<p data-answer>` and crawlable links from the public site. Keep key information in static HTML. Exclude placeholders and utility pages deliberately. Never use exclusion to silence a failed public page check.
 - Write for the visitor's question. Identify the entity, explain the answer in context and support material claims with evidence. Keep sources, dates, authorship and schema accurate. Never invent business details, testimonials or results.
 - For interactive features, preserve meaningful HTML without JavaScript, descriptive links, accessible media and mobile performance. Avoid hidden search content and thin duplicate pages.

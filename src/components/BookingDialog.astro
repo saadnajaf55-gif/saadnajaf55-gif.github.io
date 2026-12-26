@@ -1,4 +1,5 @@
 ---
+import { bookingHref } from '../data/booking.js';
 const fields = [
   { name: 'name', label: 'Name', type: 'text', autocomplete: 'name', maxlength: 120 },
   { name: 'email', label: 'Email', type: 'email', autocomplete: 'email', maxlength: 254 },
@@ -36,23 +37,26 @@ const fields = [
       <button
         type="submit"
         class="booking-submit bg-midnight text-white dark:bg-white dark:text-midnight"
-        >Continue to WhatsApp</button
+        >Prepare message</button
       >
-      <p class="booking-help">
-        Your details open in a WhatsApp message for you to review and send.
-      </p>
+      <p class="booking-help">Copy your message, then paste it into WhatsApp.</p>
       <p data-booking-status role="status"></p>
-      <a data-booking-draft hidden target="_blank" rel="noopener noreferrer"
-        >Open WhatsApp to send</a
-      >
+      <div data-booking-draft hidden>
+        <textarea
+          readonly
+          aria-label="Your WhatsApp message"
+          class="w-full border rounded-md p-2 bg-transparent"
+          rows="5"></textarea>
+        <button type="button" class="copy-message" data-copy-message>Copy message</button>
+        <a href={bookingHref} target="_blank" rel="noopener noreferrer">Open WhatsApp to send</a>
+      </div>
     </form>
   </dialog>
 </template>
 
 <script>
-  import { whatsappBusinessNumber } from '../data/booking.js';
+  import { enableCopy } from '../lib/copy-message';
   import { bookingFieldError, buildBookingMessage } from '../lib/booking.js';
-  import { whatsappDraftHref } from '../lib/contact.js';
 
   const template = document.querySelector<HTMLTemplateElement>('#booking-template');
   if (
@@ -72,7 +76,7 @@ const fields = [
           .cloneNode(true) as HTMLDialogElement;
         const form = dialog.querySelector('form')!;
         const status = dialog.querySelector<HTMLElement>('[data-booking-status]')!;
-        const draft = dialog.querySelector<HTMLAnchorElement>('[data-booking-draft]')!;
+        const draft = dialog.querySelector<HTMLElement>('[data-booking-draft]')!;
         const inputs = [...form.querySelectorAll('input')];
         dialog
           .querySelector('[data-booking-close]')!
@@ -85,7 +89,7 @@ const fields = [
           if (event.target instanceof HTMLInputElement) event.target.setCustomValidity('');
           status.textContent = '';
           draft.hidden = true;
-          draft.removeAttribute('href');
+          draft.querySelector('textarea')!.value = '';
         });
         form.addEventListener('submit', (event) => {
           event.preventDefault();
@@ -107,17 +111,12 @@ const fields = [
             },
             trigger.dataset.bookingContext,
           );
-          const href = whatsappDraftHref(whatsappBusinessNumber, message);
-          if (!href) {
-            status.textContent = 'The WhatsApp link is unavailable. Please contact us directly.';
-            return;
-          }
-          draft.href = href;
+          draft.querySelector('textarea')!.value = message;
           draft.hidden = false;
-          status.textContent = 'Your message is ready. Review and send it in WhatsApp.';
-          draft.click();
+          status.textContent = 'Your message is ready to copy.';
         });
         document.body.append(dialog);
+        enableCopy(draft.querySelector<HTMLButtonElement>('[data-copy-message]')!);
         dialog.showModal();
         inputs[0].focus();
       });
@@ -203,7 +202,7 @@ const fields = [
   .booking-dialog [role='status']:empty {
     position: absolute;
   }
-  .booking-dialog [data-booking-draft]:not([hidden]) {
+  .booking-dialog [data-booking-draft] a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;

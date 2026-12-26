@@ -1,8 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { bookingFieldError, buildBookingMessage } from '../../src/lib/booking.js';
-import { whatsappDraftHref } from '../../src/lib/contact.js';
-import { whatsappBusinessNumber } from '../../src/data/booking.js';
-
 const booking = {
   name: '  Alex Khan ',
   email: 'alex@example.com',
@@ -17,9 +14,6 @@ describe('meeting enquiry', () => {
       'Name: Alex Khan\nEmail: alex@example.com\nPhone: +44 123 456 789\nPreferred time to contact: Tuesday, 3 pm GMT',
     );
     expect(message).toContain('Interested in: Websites & Online Shops in London');
-    const url = new URL(whatsappDraftHref(whatsappBusinessNumber, message));
-    expect(url.pathname).toBe('/923144245331');
-    expect(url.searchParams.get('text')).toBe(message);
   });
 
   it('rejects whitespace, malformed email and phone numbers, while accepting international formatting', () => {
