@@ -4388,10 +4388,10 @@
     },
     {
       "order": 63,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2027-01-12",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2027-01-12",
+      "file": "src/content/blog/local-influencer-marketing.md",
       "title": "How to work with local influencers on a small budget",
       "seoTitle": "Local influencer marketing on a small budget",
       "slug": "local-influencer-marketing",
@@ -4414,8 +4414,10 @@
         "https://www.brightlocal.com/blog/local-influencers-micro-influencers-more-human-marketing/"
       ],
       "primarySourcesToVerify": [
+        "https://www.brightlocal.com/blog/local-influencers-micro-influencers-more-human-marketing/",
+        "https://www.gov.uk/government/publications/social-media-endorsements-guidance-for-content-creators/social-media-endorsements-being-transparent-with-your-followers",
         "https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers",
-        "https://www.asa.org.uk/resource/influencers-guide.html"
+        "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"
       ],
       "media": [
         {
@@ -4429,7 +4431,7 @@
           "originalSize": "5667x3778 landscape",
           "treatment": "Use as is, resized.",
           "plannedFile": "src/assets/blog/local-influencer-marketing-hero.webp",
-          "alt": "Women photograph their food with smartphones at a restaurant table."
+          "alt": "Friends photograph plates of food and drinks with their phones at a restaurant table."
         },
         {
           "role": "inline",
@@ -4438,7 +4440,7 @@
           "license": "original",
           "brief": "Influencer brief one-pager for a made-up dessert café: goal, deliverables, key message, dos and don’ts, disclosure wording, usage rights, tracking code, payment or exchange.",
           "plannedFile": "src/assets/blog/local-influencer-marketing-graphic.webp",
-          "alt": "A one-page influencer brief for a made-up dessert café, from goal and deliverables to disclosure and tracking."
+          "alt": "An example one-page influencer brief for a made-up dessert café, covering the goal, content, key message, ad label, payment, reuse, tracking code and dates."
         },
         {
           "role": "inline",
@@ -4449,19 +4451,19 @@
           "photographerUrl": "https://www.pexels.com/@mizunokozuki/",
           "license": "pexels",
           "originalSize": "4000x6000 portrait",
-          "treatment": "Crop to 3:2 landscape around the two women and the phone on the tripod.",
+          "treatment": "Cropped by hand to 3:2 (extract from top 1180 of the 2400px download).",
           "plannedFile": "src/assets/blog/local-influencer-marketing-photo.webp",
-          "alt": "Two young women film themselves over coffee in a café."
+          "alt": "Two young women talk over coffee at a café table, with a phone on a stand beside them."
         }
       ],
-      "statusNote": "Planned on 2026-12-19. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-26 with a pubDate of 2027-01-12. The site shows it from the first build on or after that date."
     },
     {
       "order": 64,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2027-01-13",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2027-01-13",
+      "file": "src/content/blog/google-free-product-listings.md",
       "title": "How to show your products on Google for free",
       "seoTitle": "Google free product listings: a setup guide",
       "slug": "google-free-product-listings",
@@ -4485,21 +4487,30 @@
       ],
       "primarySourcesToVerify": [
         "https://support.google.com/merchants/answer/13889434",
-        "https://support.google.com/merchants/answer/7052112"
+        "https://support.google.com/merchants/answer/160637",
+        "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing",
+        "https://support.google.com/merchants/answer/6363310",
+        "https://support.google.com/merchants/answer/188924",
+        "https://support.google.com/merchants/answer/11586344",
+        "https://support.google.com/merchants/answer/12158480",
+        "https://support.google.com/merchants/answer/12631822",
+        "https://support.google.com/merchants/answer/7052112",
+        "https://support.google.com/merchants/answer/6324478",
+        "https://support.google.com/merchants/answer/6150127"
       ],
       "media": [
         {
           "role": "hero",
           "type": "stock-photo",
           "source": "Pexels",
-          "pageUrl": "https://www.pexels.com/photo/beauty-products-on-shelves-3735654/",
-          "photographer": "Polina Tankilevitch",
-          "photographerUrl": "https://www.pexels.com/@polina-tankilevitch/",
+          "pageUrl": "https://www.pexels.com/photo/close-up-of-handmade-ceramic-pottery-on-shelf-6611187/",
+          "photographer": "Yan Krukau",
+          "photographerUrl": "https://www.pexels.com/@yankrukov/",
           "license": "pexels",
-          "originalSize": "3500x2333 landscape",
-          "treatment": "Use as is, resized. Check no product brand is prominent.",
+          "originalSize": "landscape",
+          "treatment": "Used as is, resized. Replaced photo 3735654, which shows readable product brands.",
           "plannedFile": "src/assets/blog/google-free-product-listings-hero.webp",
-          "alt": "Skincare and beauty products sit on shop shelves."
+          "alt": "Handmade stoneware mugs and bowls stand in rows on a metal shelf."
         },
         {
           "role": "inline",
@@ -4508,7 +4519,7 @@
           "license": "original",
           "brief": "Product data checklist for one made-up product: title, description, price, availability, image, link, GTIN or brand, shipping. Shows a matching shop page and feed row.",
           "plannedFile": "src/assets/blog/google-free-product-listings-graphic.webp",
-          "alt": "A product data checklist showing the same title, price and stock in a made-up shop page and its Merchant Center feed."
+          "alt": "An example comparing a made-up mug’s shop page with its product data: the title, price, stock, photo, description, link, brand and delivery cost all match."
         },
         {
           "role": "inline",
@@ -4519,12 +4530,12 @@
           "photographerUrl": "https://www.pexels.com/@anete-lusina/",
           "license": "pexels",
           "originalSize": "4016x6016 portrait",
-          "treatment": "Crop to 3:2 landscape around the woman and phone.",
+          "treatment": "Cropped by hand to 3:2 (extract from top 1450 of the 2400px download).",
           "plannedFile": "src/assets/blog/google-free-product-listings-photo.webp",
-          "alt": "A woman browses an online clothing shop on her smartphone in an armchair."
+          "alt": "A person sitting under a knitted blanket browses clothes in an online shop on a phone."
         }
       ],
-      "statusNote": "Planned on 2026-12-19. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-26 with a pubDate of 2027-01-13. The site shows it from the first build on or after that date."
     },
     {
       "order": 65,
