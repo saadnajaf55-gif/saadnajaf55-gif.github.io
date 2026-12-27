@@ -4539,10 +4539,10 @@
     },
     {
       "order": 65,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2027-01-14",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2026-12-27",
+      "file": "src/content/blog/business-card-design.md",
       "title": "Business card design: what to include and what to skip",
       "seoTitle": "Business card design: what to include",
       "slug": "business-card-design",
@@ -4565,7 +4565,12 @@
         "https://www.canva.com/learn/business-card-design/"
       ],
       "primarySourcesToVerify": [
-        "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+        "https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material",
+        "https://www.vistaprint.co.uk/business-cards/standard",
+        "https://www.vistaprint.com/business-cards/standard",
+        "https://www.printed.com/blog/create-print-ready-artwork/",
+        "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "https://www.qrcode.com/en/howto/code.html"
       ],
       "media": [
         {
@@ -4579,7 +4584,7 @@
           "originalSize": "6000x4000 landscape",
           "treatment": "Use as is, resized. Check card text shows no real business.",
           "plannedFile": "src/assets/blog/business-card-design-hero.webp",
-          "alt": "Business cards, a keyboard and stationery lie on a dark desk."
+          "alt": "Three blank white business cards on a dark desk with a keyboard, a plant and desk ornaments."
         },
         {
           "role": "inline",
@@ -4588,7 +4593,7 @@
           "license": "original",
           "brief": "Front and back of a made-up business card for a bakery with labelled essentials (logo, name, role, phone, website, QR) and a size strip: 85 x 55 mm and 3.5 x 2 in.",
           "plannedFile": "src/assets/blog/business-card-design-graphic.webp",
-          "alt": "The front and back of a made-up bakery business card with its essentials labelled, and two common card sizes."
+          "alt": "The front and back of a made-up bakery’s business card, numbered to show the name, person and role, phone number, web address, ordering detail and QR code, with the common UK and US sizes below."
         },
         {
           "role": "inline",
@@ -4599,19 +4604,19 @@
           "photographerUrl": "https://www.pexels.com/@maxmedyk/",
           "license": "pexels",
           "originalSize": "6960x4640 landscape",
-          "treatment": "Use as is, resized.",
+          "treatment": "Cropped by hand to 3:2 (2085x1390 from left 200, top 110 of the 2400px download) to leave out partial shop signs.",
           "plannedFile": "src/assets/blog/business-card-design-photo.webp",
-          "alt": "A businessman and businesswoman exchange a business card at an outdoor table."
+          "alt": "A man in a suit smiles as he exchanges a business card with a woman at an outdoor table."
         }
       ],
-      "statusNote": "Planned on 2026-12-19. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-27. The owner asked for blogs for today, so the pubDate is 2026-12-27 instead of the planned 2027-01-14."
     },
     {
       "order": 66,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2027-01-15",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2026-12-27",
+      "file": "src/content/blog/email-marketing-local-business.md",
       "title": "How to start email marketing for a local business",
       "slug": "email-marketing-local-business",
       "category": "Local Marketing",
@@ -4634,23 +4639,27 @@
         "https://www.constantcontact.com/blog/small-business-email-marketing/"
       ],
       "primarySourcesToVerify": [
-        "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/electronic-and-telephone-marketing/electronic-mail-marketing/",
+        "https://support.google.com/a/answer/81126",
+        "https://www.gov.uk/marketing-advertising-law/direct-marketing",
+        "https://www.legislation.gov.uk/uksi/2003/2426/regulation/22",
+        "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/",
         "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
-        "https://support.google.com/a/answer/81126"
+        "https://support.google.com/mail/answer/22839",
+        "https://support.apple.com/guide/iphone/use-mail-privacy-protection-iphf084865c7/ios"
       ],
       "media": [
         {
           "role": "hero",
           "type": "stock-photo",
           "source": "Pexels",
-          "pageUrl": "https://www.pexels.com/photo/27274440/",
-          "photographer": "Andrea Zanon",
-          "photographerUrl": "https://www.pexels.com/@andrea-zanon-125322077/",
+          "pageUrl": "https://www.pexels.com/photo/woman-in-beige-long-sleeves-using-a-laptop-6684764/",
+          "photographer": "Kampus Production",
+          "photographerUrl": "https://www.pexels.com/@kampus/",
           "license": "pexels",
-          "originalSize": "2500x1667 landscape",
-          "treatment": "Crop to 3:2 if needed, resized.",
+          "originalSize": "6016x4016 landscape",
+          "treatment": "Used as is, resized. Replaced photo 27274440, which shows readable book titles.",
           "plannedFile": "src/assets/blog/email-marketing-local-business-hero.webp",
-          "alt": "A man works on a laptop at a wooden table with a cup of coffee."
+          "alt": "A café worker types on a laptop behind the counter, next to a display of croissants."
         },
         {
           "role": "inline",
@@ -4659,23 +4668,23 @@
           "license": "original",
           "brief": "Annotated welcome email from a made-up bakery: clear sender name, honest subject line, one offer, one button, postal address and unsubscribe link.",
           "plannedFile": "src/assets/blog/email-marketing-local-business-graphic.webp",
-          "alt": "An annotated welcome email from a made-up bakery, marking the sender, subject, offer, button and unsubscribe link."
+          "alt": "A made-up bakery’s welcome email, numbered to show the sender name, subject line, single offer, button, reason for the email with a postal address, and unsubscribe link."
         },
         {
           "role": "inline",
           "type": "stock-photo",
           "source": "Pexels",
-          "pageUrl": "https://www.pexels.com/photo/a-woman-talking-to-a-customer-6545444/",
-          "photographer": "Tima Miroshnichenko",
-          "photographerUrl": "https://www.pexels.com/@tima-miroshnichenko/",
+          "pageUrl": "https://www.pexels.com/photo/happy-florist-giving-bouquet-of-flowers-to-lady-5413724/",
+          "photographer": "Amina Filkins",
+          "photographerUrl": "https://www.pexels.com/@amina-filkins/",
           "license": "pexels",
           "originalSize": "6000x4000 landscape",
-          "treatment": "Crop to 3:2 if needed, resized.",
+          "treatment": "Used as is, resized. Replaced photo 6545444, which shows readable product brands.",
           "plannedFile": "src/assets/blog/email-marketing-local-business-photo.webp",
-          "alt": "A shopkeeper smiles while talking to a customer at the counter."
+          "alt": "A smiling florist hands a wrapped bouquet to a customer across the shop counter."
         }
       ],
-      "statusNote": "Planned on 2026-12-25. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-27. The owner asked for blogs for today, so the pubDate is 2026-12-27 instead of the planned 2027-01-15."
     },
     {
       "order": 67,
