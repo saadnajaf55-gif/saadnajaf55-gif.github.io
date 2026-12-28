@@ -4688,10 +4688,10 @@
     },
     {
       "order": 67,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2027-01-19",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2026-12-28",
+      "file": "src/content/blog/page-titles-meta-descriptions.md",
       "title": "How to write page titles and meta descriptions",
       "slug": "page-titles-meta-descriptions",
       "category": "SEO & AI Search",
@@ -4715,21 +4715,27 @@
       ],
       "primarySourcesToVerify": [
         "https://developers.google.com/search/docs/appearance/title-link",
-        "https://developers.google.com/search/docs/appearance/snippet"
+        "https://developers.google.com/search/docs/appearance/snippet",
+        "https://yoast.com/meta-descriptions/",
+        "https://support.wix.com/en/article/adding-seo-title-tags-and-meta-descriptions-to-your-pages",
+        "https://support.squarespace.com/hc/en-us/articles/205814428",
+        "https://support.squarespace.com/hc/en-us/articles/206016198-Adding-SEO-descriptions",
+        "https://help.shopify.com/en/manual/promoting-marketing/seo/adding-keywords",
+        "https://support.google.com/webmasters/answer/9012289"
       ],
       "media": [
         {
           "role": "hero",
           "type": "stock-photo",
           "source": "Pexels",
-          "pageUrl": "https://www.pexels.com/photo/photo-of-a-laptop-screen-with-google-main-page-on-it-16368540/",
-          "photographer": "Lisa Fotios",
-          "photographerUrl": "https://www.pexels.com/@fotios-photos/",
+          "pageUrl": "https://www.pexels.com/photo/concentrated-female-entrepreneur-typing-on-laptop-in-workplace-3756681/",
+          "photographer": "Andrea Piacquadio",
+          "photographerUrl": "https://www.pexels.com/@olly/",
           "license": "pexels",
-          "originalSize": "3888x5184 portrait",
-          "treatment": "Crop to 3:2 landscape around the main subject.",
+          "originalSize": "5286x3524 landscape",
+          "treatment": "Used as is, resized. Replaced photo 16368540, which shows readable browser bookmarks.",
           "plannedFile": "src/assets/blog/page-titles-meta-descriptions-hero.webp",
-          "alt": "A laptop on a desk shows a Google search box with suggested searches."
+          "alt": "A woman in glasses and a white jacket types on a laptop at a glass desk."
         },
         {
           "role": "inline",
@@ -4738,7 +4744,7 @@
           "license": "original",
           "brief": "Before and after search result for a made-up locksmith: vague title and description beside a clear version, with labels for service, place and reason to click.",
           "plannedFile": "src/assets/blog/page-titles-meta-descriptions-graphic.webp",
-          "alt": "Two made-up search results for a locksmith, one vague and one with a clear title and description."
+          "alt": "Two made-up search results for a locksmith. The first has the title “Home” and a vague welcome message. The second is numbered to show the service, place, business name, customer’s problem, what the business does and the next step."
         },
         {
           "role": "inline",
@@ -4749,19 +4755,19 @@
           "photographerUrl": "https://www.pexels.com/@amina-filkins/",
           "license": "pexels",
           "originalSize": "2995x4000 portrait",
-          "treatment": "Crop to 3:2 landscape around the main subject.",
+          "treatment": "Cropped by hand to 3:2 (2400x1600 from top 780 of the 2400px download).",
           "plannedFile": "src/assets/blog/page-titles-meta-descriptions-photo.webp",
-          "alt": "A florist in an apron types on a laptop in her flower shop."
+          "alt": "A florist in an apron types on a laptop, with sunflowers and green vases behind her."
         }
       ],
-      "statusNote": "Planned on 2026-12-25. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-28. The owner asked for blogs for today, so the pubDate is 2026-12-28 instead of the planned 2027-01-19."
     },
     {
       "order": 68,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2027-01-20",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2026-12-28",
+      "file": "src/content/blog/restaurant-menu-design-tips.md",
       "title": "Restaurant menu design tips that help customers choose",
       "slug": "restaurant-menu-design-tips",
       "category": "Branding & Design",
@@ -4784,8 +4790,10 @@
         "https://www.touchbistro.com/blog/restaurant-menu-design/"
       ],
       "primarySourcesToVerify": [
-        "https://www.gov.uk/government/publications/allergen-guidance-for-food-businesses",
-        "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+        "https://www.eurekalert.org/news-releases/829582",
+        "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "https://www.gov.uk/government/publications/allergen-information-for-non-prepacked-foods-best-practice/allergen-information-for-non-prepacked-foods-best-practice",
+        "https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/FDBPrograms/FoodSafetyProgram/SB68MajorFoodAllergens.aspx"
       ],
       "media": [
         {
@@ -4797,7 +4805,7 @@
           "photographerUrl": "https://www.pexels.com/@jep-gambardella/",
           "license": "pexels",
           "originalSize": "5000x3333 landscape",
-          "treatment": "Crop to 3:2 if needed, resized.",
+          "treatment": "Used as is, resized.",
           "plannedFile": "src/assets/blog/restaurant-menu-design-tips-hero.webp",
           "alt": "Two people sit at a restaurant table reading their menus."
         },
@@ -4808,23 +4816,23 @@
           "license": "original",
           "brief": "One-page menu for a made-up café with margin notes on sections, type size, descriptions, a highlighted dish and an allergen note.",
           "plannedFile": "src/assets/blog/restaurant-menu-design-tips-graphic.webp",
-          "alt": "An annotated one-page menu for a made-up café, with notes on sections, text size, a highlighted dish and allergens."
+          "alt": "A one-page menu for a made-up café, numbered to show clear sections, a plain dish name, a short description, a price beside the dish, one highlighted dish and written allergens."
         },
         {
           "role": "inline",
           "type": "stock-photo",
           "source": "Pexels",
-          "pageUrl": "https://www.pexels.com/photo/cozy-coffee-house-with-creative-decorated-menu-board-4913361/",
-          "photographer": "Maria Orlova",
-          "photographerUrl": "https://www.pexels.com/@orlovamaria/",
+          "pageUrl": "https://www.pexels.com/photo/waiter-handing-out-the-menus-for-the-customers-4921153/",
+          "photographer": "RDNE Stock project",
+          "photographerUrl": "https://www.pexels.com/@rdne/",
           "license": "pexels",
-          "originalSize": "3000x2000 landscape",
-          "treatment": "Crop to 3:2 if needed, resized.",
+          "originalSize": "5796x3864 landscape",
+          "treatment": "Used as is, resized. Replaced photo 4913361, which shows readable brand names.",
           "plannedFile": "src/assets/blog/restaurant-menu-design-tips-photo.webp",
-          "alt": "A coffee shop wall menu lists drinks and prices above brewing equipment."
+          "alt": "A waiter in an apron explains the menu to two men at an outdoor café table."
         }
       ],
-      "statusNote": "Planned on 2026-12-25. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-28. The owner asked for blogs for today, so the pubDate is 2026-12-28 instead of the planned 2027-01-20."
     },
     {
       "order": 69,
