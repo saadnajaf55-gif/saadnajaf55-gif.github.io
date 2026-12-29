@@ -4836,10 +4836,10 @@
     },
     {
       "order": 69,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2027-01-21",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2026-12-29",
+      "file": "src/content/blog/facebook-ads-not-working.md",
       "title": "Why are my Facebook ads not working? What to check first",
       "seoTitle": "Facebook ads not working? What to check first",
       "slug": "facebook-ads-not-working",
@@ -4864,9 +4864,12 @@
         "https://semrush.com/blog/facebook-ads-issues"
       ],
       "primarySourcesToVerify": [
+        "https://www.facebook.com/business/help/650774041651557",
+        "https://www.facebook.com/business/help/204798856225114",
         "https://www.facebook.com/business/help/112167992830700",
         "https://www.facebook.com/business/help/316478108955072",
-        "https://www.facebook.com/business/help/650774041651557"
+        "https://www.facebook.com/business/help/269269737396981",
+        "https://www.facebook.com/business/help/403110480493160"
       ],
       "media": [
         {
@@ -4878,7 +4881,7 @@
           "photographerUrl": "https://www.pexels.com/@yankrukov/",
           "license": "pexels",
           "originalSize": "4000x6000 portrait",
-          "treatment": "Crop to 3:2 landscape around the main subject.",
+          "treatment": "Cropped by hand to 3:2 (2400x1600 from top 900 of the 2400px download).",
           "plannedFile": "src/assets/blog/facebook-ads-not-working-hero.webp",
           "alt": "A woman raises her hands in confusion while looking at her laptop."
         },
@@ -4887,9 +4890,9 @@
           "type": "branded-graphic",
           "source": "Generated locally",
           "license": "original",
-          "brief": "Six-step check list flowing from delivery to tracking, edits, offer, audience and landing page, each with one question to answer.",
+          "brief": "Seven-step checklist from delivery to tracking, time to learn, offer, audience, landing page and replies, each with one fix.",
           "plannedFile": "src/assets/blog/facebook-ads-not-working-graphic.webp",
-          "alt": "A six-step checklist for Facebook ads that are not working, from delivery to landing page."
+          "alt": "Seven checks for Facebook ads that don’t work: delivery, tracking, time to learn, a clear offer, the right people, a working page or form, and quick replies. Each has one fix to try."
         },
         {
           "role": "inline",
@@ -4900,19 +4903,19 @@
           "photographerUrl": "https://www.pexels.com/@rdne/",
           "license": "pexels",
           "originalSize": "6720x4480 landscape",
-          "treatment": "Crop to 3:2 if needed, resized.",
+          "treatment": "Used as is, resized.",
           "plannedFile": "src/assets/blog/facebook-ads-not-working-photo.webp",
           "alt": "A man studies a bar chart on his laptop."
         }
       ],
-      "statusNote": "Planned on 2026-12-25. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-29. The owner asked for blogs for today, so the pubDate is 2026-12-29 instead of the planned 2027-01-21."
     },
     {
       "order": 70,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2027-01-22",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2026-12-29",
+      "file": "src/content/blog/social-media-content-calendar.md",
       "title": "How to plan a month of social media posts",
       "slug": "social-media-content-calendar",
       "category": "Social Media & Video",
@@ -4935,7 +4938,11 @@
         "https://www.constantcontact.com/blog/social-media-schedule/"
       ],
       "primarySourcesToVerify": [
-        "https://www.facebook.com/business/tools/meta-business-suite"
+        "https://www.gov.uk/bank-holidays",
+        "https://www.facebook.com/business/help/1678733516458988",
+        "https://www.facebook.com/help/instagram/439971288310029",
+        "https://support.google.com/business/answer/7342169",
+        "https://support.google.com/youtube/answer/1270709"
       ],
       "media": [
         {
@@ -4947,7 +4954,7 @@
           "photographerUrl": "https://www.pexels.com/@mikhail-nilov/",
           "license": "pexels",
           "originalSize": "6000x4000 landscape",
-          "treatment": "Crop to 3:2 if needed, resized.",
+          "treatment": "Used as is, resized.",
           "plannedFile": "src/assets/blog/social-media-content-calendar-hero.webp",
           "alt": "A woman moves sticky notes on a planning board."
         },
@@ -4956,9 +4963,9 @@
           "type": "branded-graphic",
           "source": "Generated locally",
           "license": "original",
-          "brief": "Four-week calendar for a made-up salon with colour-coded themes: tips, results, people and offers, plus blank slots for news.",
+          "brief": "Four-week calendar for a made-up salon with one goal, labelled themes (tip, result, people, offer), four reels and one free slot a week.",
           "plannedFile": "src/assets/blog/social-media-content-calendar-graphic.webp",
-          "alt": "A four-week social media calendar for a made-up salon, with posts grouped into four themes."
+          "alt": "A four-week calendar for a made-up hair salon with three posts a week. Each post is labelled as a tip, result, people or offer, and one slot a week is kept free."
         },
         {
           "role": "inline",
@@ -4969,12 +4976,12 @@
           "photographerUrl": "https://www.pexels.com/@karola-g/",
           "license": "pexels",
           "originalSize": "6720x4480 landscape",
-          "treatment": "Crop to 3:2 if needed, resized.",
+          "treatment": "Used as is, resized.",
           "plannedFile": "src/assets/blog/social-media-content-calendar-photo.webp",
           "alt": "A person writes in a notebook while holding a smartphone."
         }
       ],
-      "statusNote": "Planned on 2026-12-25. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-29. The owner asked for blogs for today, so the pubDate is 2026-12-29 instead of the planned 2027-01-22."
     },
     {
       "order": 71,
