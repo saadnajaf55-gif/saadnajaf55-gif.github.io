@@ -37,6 +37,7 @@ export const socialProfiles = /** @type {const} */ ([
   { platform: 'Instagram', href: `https://www.instagram.com/${socialHandle}/` },
   { platform: 'YouTube', href: `https://www.youtube.com/@${socialHandle}` },
   { platform: 'TikTok', href: `https://www.tiktok.com/@${socialHandle}` },
+  { platform: 'LinkedIn', href: `https://www.linkedin.com/company/${socialHandle}` },
 ]);
 
 export const internationalPartners = [

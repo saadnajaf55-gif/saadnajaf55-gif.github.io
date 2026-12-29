@@ -9,6 +9,7 @@ const expectedSocialProfiles = [
   ['Instagram', 'https://www.instagram.com/theskvisualstudio/'],
   ['YouTube', 'https://www.youtube.com/@theskvisualstudio'],
   ['TikTok', 'https://www.tiktok.com/@theskvisualstudio'],
+  ['LinkedIn', 'https://www.linkedin.com/company/theskvisualstudio'],
 ];
 
 async function expectFooter(page) {
@@ -48,7 +49,7 @@ async function expectFooter(page) {
   await expect(footer).toContainText(`© ${new Date().getFullYear()} SK Visual Studio`);
   await expect(footer.getByRole('link', { name: /Privacy Policy|Terms/ })).toHaveCount(0);
   const social = footer.getByRole('navigation', { name: 'Social media' });
-  await expect(social.getByRole('link')).toHaveCount(4);
+  await expect(social.getByRole('link')).toHaveCount(expectedSocialProfiles.length);
   for (const [platform, href] of expectedSocialProfiles) {
     const link = social.getByRole('link', { name: `SK Visual Studio on ${platform}`, exact: true });
     await expect(link).toHaveAttribute('href', href);

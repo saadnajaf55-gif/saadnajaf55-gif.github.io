@@ -1,5 +1,20 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { socialProfiles } from '../../src/data/brand.js';
 import { legalFooterLinks } from '../../src/data/footer.js';
+
+describe('footer social profiles', () => {
+  it('links to the public LinkedIn company page, not its admin area', () => {
+    expect(socialProfiles.find(({ platform }) => platform === 'LinkedIn')?.href).toBe(
+      'https://www.linkedin.com/company/theskvisualstudio',
+    );
+  });
+
+  it.each(socialProfiles)('has a matching stored icon for $platform', ({ platform }) => {
+    const file = new URL(`../../src/assets/social/${platform.toLowerCase()}.svg`, import.meta.url);
+    expect(readFileSync(file, 'utf8')).toContain(`<title>${platform}</title>`);
+  });
+});
 
 describe('footer legal links', () => {
   it('only links to existing dedicated legal pages', () => {
