@@ -4985,10 +4985,10 @@
     },
     {
       "order": 71,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2027-01-25",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2026-12-30",
+      "file": "src/content/blog/what-to-write-on-homepage.md",
       "title": "What to write on your small business homepage",
       "slug": "what-to-write-on-homepage",
       "category": "Websites & Online Shops",
@@ -5011,8 +5011,9 @@
         "https://www.squarespace.com/blog/how-to-write-website-copy"
       ],
       "primarySourcesToVerify": [
-        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
-        "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html"
+        "https://www.nngroup.com/articles/homepage-design-principles/",
+        "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html",
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
       ],
       "media": [
         {
@@ -5024,7 +5025,7 @@
           "photographerUrl": "https://www.pexels.com/@amina-filkins/",
           "license": "pexels",
           "originalSize": "6000x4000 landscape",
-          "treatment": "Crop to 3:2 if needed, resized.",
+          "treatment": "Used as is, resized.",
           "plannedFile": "src/assets/blog/what-to-write-on-homepage-hero.webp",
           "alt": "Two florists look at a tablet together beside a laptop in their shop."
         },
@@ -5033,9 +5034,9 @@
           "type": "branded-graphic",
           "source": "Generated locally",
           "license": "original",
-          "brief": "Homepage outline for a made-up cleaning company: headline, main button, services, proof, how it works and contact, with a one-line prompt for each.",
+          "brief": "Homepage for a made-up cleaning company in six numbered parts, with real example wording for each.",
           "plannedFile": "src/assets/blog/what-to-write-on-homepage-graphic.webp",
-          "alt": "An outline of a homepage for a made-up cleaning company, with a writing prompt for each section."
+          "alt": "A homepage for a made-up cleaning company in six numbered parts: a headline with the service and town, a Get a price button, services, a customer review, how it works and contact details."
         },
         {
           "role": "inline",
@@ -5046,19 +5047,19 @@
           "photographerUrl": "https://www.pexels.com/@picjumbo-com-55570/",
           "license": "pexels",
           "originalSize": "4000x2667 landscape",
-          "treatment": "Crop to 3:2 if needed, resized.",
+          "treatment": "Used as is, resized.",
           "plannedFile": "src/assets/blog/what-to-write-on-homepage-photo.webp",
           "alt": "A notebook with hand-drawn web page layouts lies beside a smartphone."
         }
       ],
-      "statusNote": "Planned on 2026-12-25. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-30. The owner asked for blogs for today, so the pubDate is 2026-12-30 instead of the planned 2027-01-25."
     },
     {
       "order": 72,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2027-01-26",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2026-12-30",
+      "file": "src/content/blog/loyalty-card-small-business.md",
       "title": "How to set up a loyalty card scheme for a small business",
       "seoTitle": "How to set up a loyalty card for a small business",
       "slug": "loyalty-card-small-business",
@@ -5082,7 +5083,9 @@
         "https://www.stampme.com/blog/loyalty-program-setup-small-business"
       ],
       "primarySourcesToVerify": [
-        "https://ico.org.uk/for-organisations/advice-for-small-organisations/direct-marketing-and-data-protection/marketing-and-data-protection-in-detail/"
+        "https://support.google.com/contributionpolicy/answer/7400114",
+        "https://knowledge.wharton.upenn.edu/?p=5630",
+        "https://www.gov.uk/marketing-advertising-law/direct-marketing"
       ],
       "media": [
         {
@@ -5094,7 +5097,7 @@
           "photographerUrl": "https://www.pexels.com/@thirdman/",
           "license": "pexels",
           "originalSize": "6079x4053 landscape",
-          "treatment": "Crop to 3:2 if needed, resized.",
+          "treatment": "Used as is, resized.",
           "plannedFile": "src/assets/blog/loyalty-card-small-business-hero.webp",
           "alt": "A smiling barista serves two coffees to a customer at the counter."
         },
@@ -5103,9 +5106,9 @@
           "type": "branded-graphic",
           "source": "Generated locally",
           "license": "original",
-          "brief": "Stamp card for a made-up coffee shop, front and back, beside a small sum showing the reward cost per visit. Marked as an example.",
+          "brief": "Stamp card for a made-up coffee shop with numbered rules, above a small sum showing the cost of one full card.",
           "plannedFile": "src/assets/blog/loyalty-card-small-business-graphic.webp",
-          "alt": "A stamp card for a made-up coffee shop beside an example of how much each reward costs."
+          "alt": "A stamp card for a made-up coffee shop: buy nine hot drinks and get the tenth free, with three stamps filled in and three short rules. Below it is the cost of one full card."
         },
         {
           "role": "inline",
@@ -5116,12 +5119,12 @@
           "photographerUrl": "https://www.pexels.com/@mike-jones/",
           "license": "pexels",
           "originalSize": "5298x3532 landscape",
-          "treatment": "Crop to 3:2 if needed, resized.",
+          "treatment": "Cropped by hand to 3:2 (2040x1360 from left 110, top 240 of the 2400px download) to leave out the shop name on the wall.",
           "plannedFile": "src/assets/blog/loyalty-card-small-business-photo.webp",
           "alt": "A customer chats with a barista across a coffee shop counter."
         }
       ],
-      "statusNote": "Planned on 2026-12-25. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-30. The owner asked for blogs for today, so the pubDate is 2026-12-30 instead of the planned 2027-01-26."
     },
     {
       "order": 73,
