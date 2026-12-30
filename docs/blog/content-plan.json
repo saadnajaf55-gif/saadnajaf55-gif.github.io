@@ -5128,10 +5128,10 @@
     },
     {
       "order": 73,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2027-01-27",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2026-12-31",
+      "file": "src/content/blog/website-not-showing-on-google.md",
       "title": "Why is my website not showing up on Google?",
       "slug": "website-not-showing-on-google",
       "category": "SEO & AI Search",
@@ -5157,8 +5157,9 @@
       "primarySourcesToVerify": [
         "https://developers.google.com/search/docs/fundamentals/get-on-google",
         "https://support.google.com/webmasters/answer/9012289",
+        "https://support.google.com/webmasters/answer/7474347",
         "https://support.google.com/webmasters/answer/7440203",
-        "https://developers.google.com/search/docs/crawling-indexing/block-indexing"
+        "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl"
       ],
       "media": [
         {
@@ -5170,7 +5171,7 @@
           "photographerUrl": "https://www.pexels.com/@sarah-blocksidge-69426152/",
           "license": "pexels",
           "originalSize": "3872x2592 landscape",
-          "treatment": "Crop to 3:2 if needed, resized.",
+          "treatment": "Cropped to 3:2 if needed, resized.",
           "plannedFile": "src/assets/blog/website-not-showing-on-google-hero.webp",
           "alt": "The Google homepage with an empty search box fills a screen."
         },
@@ -5179,9 +5180,9 @@
           "type": "branded-graphic",
           "source": "Generated locally",
           "license": "original",
-          "brief": "Decision chart: does a site: search show the page? If not, check noindex, robots.txt and Search Console; if yes, work on relevance and quality.",
+          "brief": "Decision chart: a site: search shows nothing or shows pages, with five checks for each answer.",
           "plannedFile": "src/assets/blog/website-not-showing-on-google-graphic.webp",
-          "alt": "A decision chart for finding out why a website is missing from Google."
+          "alt": "A decision chart. If a site: search shows nothing, check the site’s age, noindex, robots.txt, public access and Search Console. If pages appear, improve service pages, titles, answers, links and reviews."
         },
         {
           "role": "inline",
@@ -5192,19 +5193,19 @@
           "photographerUrl": "https://www.pexels.com/@amina-filkins/",
           "license": "pexels",
           "originalSize": "6000x4000 landscape",
-          "treatment": "Crop to 3:2 if needed, resized.",
+          "treatment": "Used as is, resized.",
           "plannedFile": "src/assets/blog/website-not-showing-on-google-photo.webp",
           "alt": "A florist takes notes while speaking to a customer on the phone."
         }
       ],
-      "statusNote": "Planned on 2026-12-25. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-31. The owner asked for blogs for today, so the pubDate is 2026-12-31 instead of the planned 2027-01-27."
     },
     {
       "order": 74,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2027-01-28",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2026-12-31",
+      "file": "src/content/blog/van-signage-design-tips.md",
       "title": "Van signage design tips for small businesses",
       "slug": "van-signage-design-tips",
       "category": "Branding & Design",
@@ -5227,8 +5228,10 @@
         "https://www.checkatrade.com/blog/trade/stick-out-from-the-crowd"
       ],
       "primarySourcesToVerify": [
+        "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
         "https://www.gov.uk/displaying-number-plates",
-        "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+        "https://www.gov.uk/change-vehicle-details-registration-certificate",
+        "https://www.law.cornell.edu/cfr/text/49/390.21"
       ],
       "media": [
         {
@@ -5240,18 +5243,18 @@
           "photographerUrl": "https://www.pexels.com/@rdne/",
           "license": "pexels",
           "originalSize": "6514x4343 landscape",
-          "treatment": "Crop to 3:2 if needed, resized.",
+          "treatment": "Cropped to 3:2 if needed, resized.",
           "plannedFile": "src/assets/blog/van-signage-design-tips-hero.webp",
-          "alt": "A driver stands with folded arms beside a van with large lettering on its side."
+          "alt": "A driver stands with folded arms beside a silver van with large grey lettering on its side."
         },
         {
           "role": "inline",
           "type": "branded-graphic",
           "source": "Generated locally",
           "license": "original",
-          "brief": "Side and rear views of a van for a made-up electrician with notes on name, service, phone number, clear space and door gaps.",
+          "brief": "Side and rear views of a van for a made-up electrician with six numbered notes on what goes where.",
           "plannedFile": "src/assets/blog/van-signage-design-tips-graphic.webp",
-          "alt": "Side and rear views of a van for a made-up electrician, with notes on what to place where."
+          "alt": "Side and rear views of a van for a made-up electrician. Numbered notes point to the business name, service and area, one phone number, empty space, the door gap, and the number plate and lights."
         },
         {
           "role": "inline",
@@ -5262,12 +5265,12 @@
           "photographerUrl": "https://www.pexels.com/@artempodrez/",
           "license": "pexels",
           "originalSize": "6144x3456 landscape",
-          "treatment": "Crop to 3:2 if needed, resized.",
+          "treatment": "Cropped by hand to 3:2 (2025x1350 from left 300 of the 2400px download).",
           "plannedFile": "src/assets/blog/van-signage-design-tips-photo.webp",
-          "alt": "A man carries boxes beside a plain white van."
+          "alt": "A man carries boxes beside a plain silver van with its back door open."
         }
       ],
-      "statusNote": "Planned on 2026-12-25. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2026-12-31. The owner asked for blogs for today, so the pubDate is 2026-12-31 instead of the planned 2027-01-28."
     },
     {
       "order": 75,
