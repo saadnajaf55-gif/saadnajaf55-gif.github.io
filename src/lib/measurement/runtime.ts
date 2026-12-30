@@ -14,6 +14,7 @@ import { eventData, once, type Context, type EventName } from './events';
 declare global {
   interface Window {
     dataLayer?: unknown[];
+    skMeasurementConsent?: ReturnType<typeof googleConsent>;
   }
 }
 let choice = denied;
@@ -33,6 +34,8 @@ function current() {
 }
 const packageKey = 'sk-visual-studio:package';
 const receiptKey = 'sk-visual-studio:receipts';
+let analyticsStarted = false;
+let advertisingStarted = false;
 
 function storage(name: 'localStorage' | 'sessionStorage') {
   try {
@@ -51,6 +54,7 @@ export function track(event: EventName, context: Context = {}) {
   )
     return;
   try {
+    if (Date.now() - packageTime >= 86400000) selected = {};
     const values = eventData(event, path, { ...page, ...selected, ...context });
     if (!values || (values.event_id && !once(values.event_id, storage('sessionStorage')))) return;
     window.dataLayer?.push(values);
@@ -234,11 +238,11 @@ export function setupMeasurement(dialog: HTMLDialogElement) {
     (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl ||
     navigator.doNotTrack === '1';
   const canonical = new URL(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href);
-  let landing: URL | undefined;
+  let advertisingWithdrawn = false;
   path = canonical.pathname === location.pathname ? cleanPath(canonical.pathname) : '';
   const active = !!path && canonical.origin === location.origin && !privacy;
-  const referrer = document.referrer;
-  const canMeasure = active && !/[?#@]/.test(referrer);
+  // Do not let a vendor read a personalised referrer or a query string.
+  const canMeasure = active && !/[?#@]/.test(document.referrer);
   container =
     canMeasure && /^GTM-[A-Z0-9]{4,16}$/.test(config.dataset.measurement ?? '')
       ? config.dataset.measurement!
@@ -290,27 +294,53 @@ export function setupMeasurement(dialog: HTMLDialogElement) {
     choice = next;
     initialized = true;
     try {
+      const states = googleConsent(next);
+      // GTM reads the latest permission, even if it starts processing an older queued event.
+      if (container) window.skMeasurementConsent = states;
       cleanup(next);
-      if (next.advertising && !old.advertising) landing = new URL(location.href);
+      if (old.advertising && !next.advertising) advertisingWithdrawn = true;
+      let landing: URL | undefined;
       if (next.advertising && !old.advertising) {
-        campaign = capture(local, landing!, referrer, config.dataset.values?.split(','));
+        landing = new URL(location.href);
+        // Analytics-only consent strips the query. Recover the original landing only
+        // after an explicit advertising grant, never after a withdrawal.
+        if (
+          !advertisingWithdrawn &&
+          old.analytics &&
+          !landing.search &&
+          performance.getEntriesByType
+        ) {
+          const entry = performance.getEntriesByType('navigation')[0];
+          if (entry) {
+            const original = new URL(entry.name);
+            if (original.origin === location.origin && original.pathname === path)
+              landing = original;
+          }
+        }
+        campaign = capture(local, landing, document.referrer, config.dataset.values?.split(','));
         restorePackage();
         rememberPackage(packageContext(location.hash));
       }
       if (next.analytics || next.advertising) {
-        safeAddress(landing);
+        if (!loaded || next.advertising !== old.advertising) safeAddress(landing);
         loadContainer();
-      } else if (loaded) safeAddress(landing);
-      landing = undefined;
-      if (loaded) {
-        window.dataLayer?.push({ event: 'sk_consent', ...googleConsent(next) });
-        if (next.analytics || next.advertising) {
-          window.dataLayer?.push({ event: 'sk_ready', page_path: path });
-          if (!old.analytics && next.analytics) {
-            if (page.service) track('view_service');
-            if (path === '/packages/') track('view_pricing', packageContext(location.hash));
-          }
-        }
+      } else if (loaded) safeAddress();
+      if (!loaded) return;
+      window.dataLayer?.push({ event: 'sk_consent', ...states });
+      const analytics_start = next.analytics && !analyticsStarted;
+      const advertising_start = next.advertising && !advertisingStarted;
+      if (!analytics_start && !advertising_start) return;
+      analyticsStarted ||= analytics_start;
+      advertisingStarted ||= advertising_start;
+      window.dataLayer?.push({
+        event: 'sk_ready',
+        page_path: path,
+        analytics_start,
+        advertising_start,
+      });
+      if (analytics_start) {
+        if (page.service) track('view_service');
+        if (path === '/packages/') track('view_pricing', packageContext(location.hash));
       }
     } catch {
       container = '';
@@ -361,7 +391,11 @@ export function setupMeasurement(dialog: HTMLDialogElement) {
     }
   });
   window.addEventListener('pageshow', (event) => {
-    if (event.persisted) apply((local && readChoice(local)) || denied, false);
+    if (event.persisted) {
+      const restored = local && readChoice(local);
+      apply(restored || denied, false);
+      if (!restored && !document.querySelector('dialog[open]')) show(false);
+    }
   });
   if (stored) apply(stored, false);
   else {

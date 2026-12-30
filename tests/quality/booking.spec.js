@@ -20,6 +20,24 @@ for (const colorScheme of ['light', 'dark']) {
         .click();
       const dialog = page.getByRole('dialog', { name: 'Book a meeting' });
       await expect(dialog).toBeVisible();
+      const title = dialog.getByRole('heading', { name: 'Book a meeting' });
+      const contrast = await title.evaluate((heading) => {
+        const luminance = (color) => {
+          const channels = color
+            .match(/\d+/g)
+            .slice(0, 3)
+            .map((channel) => {
+              const x = Number(channel) / 255;
+              return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+            });
+          return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+        };
+        const text = luminance(getComputedStyle(heading).color);
+        const surface = luminance(getComputedStyle(heading.closest('dialog')).backgroundColor);
+        return (Math.max(text, surface) + 0.05) / (Math.min(text, surface) + 0.05);
+      });
+      expect(contrast).toBeGreaterThanOrEqual(4.5);
+      await expect(title).toBeInViewport();
       await checkAccessibility(page, info);
       await dialog.getByRole('button', { name: submitLabel }).click();
       await expect(dialog.getByLabel('Name', { exact: true })).toBeFocused();

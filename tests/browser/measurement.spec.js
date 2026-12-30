@@ -277,3 +277,114 @@ test('validation and server rejection never count as conversions', async ({ page
   expect(names).not.toContain('generate_lead');
   expect(names).not.toContain('meeting_request_submitted');
 });
+
+test('a later advertising grant keeps the click for the linker without repeating the analytics page view', async ({
+  page,
+}) => {
+  const requests = await simulatedMeasurement(page);
+  await page.goto(
+    '/services/seo-ai-search/texas/?gclid=abc123&utm_campaign=spring&email=private%40example.com',
+  );
+  await consent(page).getByRole('button', { name: 'Manage preferences' }).click();
+  await consent(page).getByRole('checkbox', { name: 'Analytics' }).check();
+  await consent(page).getByRole('button', { name: 'Save preferences' }).click();
+  expect(page.url()).not.toContain('?');
+  expect(await page.evaluate(() => localStorage.getItem('sk-visual-studio:campaign'))).toBeNull();
+  await settings(page).click();
+  await consent(page).getByRole('button', { name: 'Accept all' }).click();
+  expect(page.url()).toMatch(/\?gclid=abc123$/);
+  expect(
+    await page.evaluate(
+      () => JSON.parse(localStorage.getItem('sk-visual-studio:campaign')).first.params,
+    ),
+  ).toEqual({ gclid: 'abc123', utm_campaign: 'spring' });
+  await settings(page).click();
+  await consent(page).getByRole('checkbox', { name: 'Analytics' }).uncheck();
+  await consent(page).getByRole('button', { name: 'Save preferences' }).click();
+  expect(page.url()).toMatch(/\?gclid=abc123$/);
+  await settings(page).click();
+  await consent(page).getByRole('button', { name: 'Accept all' }).click();
+  await settings(page).click();
+  await consent(page).getByRole('button', { name: 'Reject all' }).click();
+  expect(page.url()).not.toContain('?');
+  expect(await page.evaluate(() => window.skMeasurementConsent)).toEqual({
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  });
+  await settings(page).click();
+  await consent(page).getByRole('button', { name: 'Accept all' }).click();
+  expect(page.url()).not.toContain('gclid');
+  const layer = await events(page);
+  expect(layer.filter((x) => x.event === 'sk_ready')).toEqual([
+    {
+      event: 'sk_ready',
+      page_path: '/services/seo-ai-search/texas/',
+      analytics_start: true,
+      advertising_start: false,
+    },
+    {
+      event: 'sk_ready',
+      page_path: '/services/seo-ai-search/texas/',
+      analytics_start: false,
+      advertising_start: true,
+    },
+  ]);
+  expect(layer.filter((x) => x.event === 'view_service')).toHaveLength(1);
+  expect(JSON.stringify(layer)).not.toMatch(/abc123|private@example.com|spring/);
+  expect(requests).toHaveLength(1);
+});
+
+test('a delayed tag can check current permission before processing earlier grants', async ({
+  page,
+}) => {
+  await simulatedMeasurement(page);
+  let finish;
+  const gate = new Promise((resolve) => {
+    finish = resolve;
+  });
+  await page.context().route('https://www.googletagmanager.com/**', async (route) => {
+    await gate;
+    await route.fulfill({
+      contentType: 'application/javascript',
+      body: `window.deferredGrants = window.dataLayer.filter(e=>e.event==='sk_ready' && (window.skMeasurementConsent.analytics_storage==='granted' || window.skMeasurementConsent.ad_storage==='granted')).length;`,
+    });
+  });
+  await page.goto('/');
+  await consent(page).getByRole('button', { name: 'Accept all' }).click();
+  await settings(page).click();
+  await consent(page).getByRole('button', { name: 'Reject all' }).click();
+  finish();
+  await expect.poll(() => page.evaluate(() => window.deferredGrants)).toBe(0);
+});
+
+test('a denied or unsafe referrer cannot leak raw query information to GTM', async ({ page }) => {
+  const requests = await simulatedMeasurement(page);
+  await page.addInitScript(() => {
+    Object.defineProperty(document, 'referrer', {
+      value: 'https://example.org/?email=private%40example.org',
+    });
+  });
+  await page.goto('/contact/');
+  await consent(page).getByRole('button', { name: 'Accept all' }).click();
+  expect(requests).toHaveLength(0);
+  expect(await events(page)).toEqual([]);
+});
+
+test('a repeat consent choice is inert and no post-withdrawal action emits events', async ({
+  page,
+}) => {
+  const requests = await simulatedMeasurement(page);
+  await page.goto('/packages/');
+  await consent(page).getByRole('button', { name: 'Accept all' }).click();
+  await settings(page).click();
+  await consent(page).getByRole('button', { name: 'Accept all' }).click();
+  await settings(page).click();
+  await consent(page).getByRole('button', { name: 'Reject all' }).click();
+  const before = await events(page);
+  expect(before.filter((x) => x.event === 'sk_consent')).toHaveLength(2);
+  await page.locator('[data-category]').nth(1).click();
+  expect(await events(page)).toEqual(before);
+  expect(requests).toHaveLength(1);
+});

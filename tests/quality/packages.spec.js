@@ -49,3 +49,50 @@ test(
     checkPerformance(metrics);
   },
 );
+
+test('each comparison group aligns the named plans with nonempty row headings and cells', async ({
+  page,
+}) => {
+  await page.goto('/packages/');
+  for (const link of await page
+    .getByRole('navigation', { name: 'Package categories' })
+    .getByRole('link')
+    .all()) {
+    await link.click();
+    const table = page.getByRole('table');
+    const plans = table.getByRole('columnheader');
+    await expect(plans.first()).toHaveText('Feature');
+    const count = await plans.count();
+    expect(count).toBeGreaterThanOrEqual(4);
+    const cells = await table.evaluate((element) =>
+      Array.from(element.tBodies, (group) => ({
+        group: group.rows[0].cells[0].scope,
+        span: group.rows[0].cells[0].colSpan,
+        rows: Array.from(group.rows)
+          .slice(1)
+          .map((row) => ({
+            heading: row.cells[0].scope,
+            text: row.cells[0].textContent.trim(),
+            values: Array.from(row.cells)
+              .slice(1)
+              .map((cell) => cell.textContent.trim()),
+          })),
+      })),
+    );
+    for (const group of cells) {
+      expect(group.group).toBe('rowgroup');
+      expect(group.span).toBe(count);
+      expect(group.rows.length).toBeGreaterThan(0);
+      for (const row of group.rows) {
+        expect(row.heading).toBe('row');
+        expect(row.text).toBeTruthy();
+        expect(row.values).toHaveLength(count - 1);
+        expect(row.values.every(Boolean)).toBe(true);
+      }
+    }
+    const tree = await table.ariaSnapshot();
+    expect(tree).toContain('columnheader "Starter"');
+    expect(tree).toContain('rowheader "Monthly price"');
+    expect(tree).toContain('cell "Included"');
+  }
+});

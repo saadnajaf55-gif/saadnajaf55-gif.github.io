@@ -9,14 +9,15 @@ export async function simulatedMeasurement(page, { blocked = false, crm = true }
       : route.fulfill({ contentType: 'application/javascript', body: 'window.testGtm = true;' });
   });
   await page.route('**/*', async (route) => {
+    const origin = new URL(route.request().url()).origin;
     if (
       route.request().resourceType() !== 'document' ||
-      !route.request().url().startsWith('http://127.0.0.1:4323/')
+      !/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)
     )
       return route.fallback();
     const response = await route.fetch();
     const html = (await response.text())
-      .replace(/(<link rel="canonical" href=")https:\/\/[^/]+/, '$1http://127.0.0.1:4323')
+      .replace(/(<link rel="canonical" href=")https:\/\/[^/]+/, '$1' + origin)
       .replace(
         /data-measurement(?:="[^"]*")?/,
         'data-measurement="GTM-TEST" data-values="campaignid,keyword"' +

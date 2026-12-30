@@ -133,6 +133,8 @@ it('emits only whitelisted fields and deduplicates opaque IDs', () => {
   });
   expect(JSON.stringify(data)).not.toMatch(/Private|example.org|1234567890|Hello/);
   expect(eventData('generate_lead', '/contact/', { id: 'bad' })).toBeUndefined();
+  expect(eventData('generate_lead', '/contact/', { form: 'meeting', id })).toBeUndefined();
+  expect(eventData('meeting_request_submitted', '/', { form: 'contact', id })).toBeUndefined();
   expect(eventData('view_service', '/contact/?email=x')).toBeUndefined();
   expect(eventNames).toHaveLength(12);
   const store = storage();
