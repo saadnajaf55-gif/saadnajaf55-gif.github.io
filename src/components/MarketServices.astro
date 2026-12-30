@@ -41,6 +41,8 @@ const generalOverview = !area && market.slug === defaultMarket.slug;
 <SiteLayout page={page}>
   <div
     data-market-overview
+    data-market={market.slug}
+    data-location={area?.slug}
     class="mx-auto max-w-360 px-[clamp(1rem,4vw,3.5rem)] py-[clamp(2.75rem,6vw,6rem)] font-sans"
   >
     <h1

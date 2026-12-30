@@ -2,6 +2,7 @@
 import SearchHead from '../components/SearchHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import CookieSettings from '../components/CookieSettings.astro';
 import BookingDialog from '../components/BookingDialog.astro';
 import favicon from '../assets/brand/sk-visual-studio-favicon.svg?url';
 import fallbackIcon from '../assets/brand/sk-visual-studio-favicon.ico?no-inline';
@@ -19,6 +20,8 @@ const { page } = Astro.props;
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href={fallbackIcon} sizes="16x16 32x32 48x48" />
     <link rel="icon" href={favicon} type="image/svg+xml" sizes="any" />
+    <meta name="referrer" content="no-referrer" />
+    <slot name="head" />
     <SearchHead page={page} />
     <script is:inline data-key={themeKey}>
       // Restore the override before paint. Without one, CSS follows the system.
@@ -43,5 +46,6 @@ const { page } = Astro.props;
     <main id="main-content" tabindex="-1" class="flex-1"><slot /></main>
     <SiteFooter />
     <BookingDialog />
+    <CookieSettings />
   </body>
 </html>

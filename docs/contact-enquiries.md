@@ -2,6 +2,8 @@
 
 The homepage and Contact page use the same form. Google Apps Script stores each enquiry in a private Sheet and attempts the notification during the request. The website uses a public web app URL. Only the Apps Script project needs the spreadsheet ID and inbox. Use a separate test Sheet and an inbox you control for dummy enquiries.
 
+Install Crm.gs alongside Code.gs in new versions. Follow the [CRM upgrade guide](crm-upgrade.md) before enabling the optional v2 payload. No migration is required for the legacy form.
+
 ## Create the private Sheet and script
 
 1. Open the [existing enquiry tab in FinTaxTech Sales CRM](https://docs.google.com/spreadsheets/d/1rWAAeVAUw4f6ZjDv7A4ysT6qG40Q2X5HMymtbM5_xnw/edit?gid=1816475818#gid=1816475818). Its exact name is **Sk Visual Studio Enquiries**. Check the workbook’s sharing permissions. Anyone with access to the workbook can see the enquiries. Keep the tab name and column order fixed. Use filter views and avoid sorting or editing rows during submissions. For dummy tests, use a separate restricted workbook with a tab of the same name and its own IDs.

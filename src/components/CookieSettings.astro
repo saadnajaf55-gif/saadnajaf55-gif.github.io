@@ -1,0 +1,49 @@
+---
+import { containerId } from '../lib/measurement/consent';
+const id = containerId(
+  import.meta.env.PUBLIC_MEASUREMENT,
+  import.meta.env.PUBLIC_GTM_ID,
+  import.meta.env.PROD,
+);
+const crm = import.meta.env.PROD && import.meta.env.PUBLIC_CRM_VERSION === '2' ? '2' : undefined;
+const hasPolicy = Object.keys(import.meta.glob('/src/pages/cookie-policy.astro')).length > 0;
+---
+
+<dialog
+  aria-labelledby="cookie-title"
+  data-measurement={id}
+  data-crm={crm}
+  data-values={import.meta.env.PUBLIC_VALUETRACK || undefined}
+  class="cookie-panel"
+>
+  <h2 id="cookie-title">Cookie settings</h2>
+  <p data-disabled hidden>Optional tracking is off here. Your browser may also block tracking.</p>
+  <div data-actions>
+    <p>
+      We use essential storage for your choices. You can allow analytics, advertising measurement or
+      both. You can still use the forms if you reject all.
+    </p>
+    <div class="cookie-options">
+      <button data-choice="all">Accept all</button>
+      <button data-choice="none">Reject all</button>
+    </div>
+    <button data-manage>Manage preferences</button>
+    <div data-preferences hidden>
+      <label><input type="checkbox" name="analytics" /> Analytics</label>
+      <p>Measure visits and interactions using Google Analytics when enabled.</p>
+      <label><input type="checkbox" name="advertising" /> Advertising</label>
+      <p>
+        Measure Google Ads results and connect campaign details to your enquiry. We keep ad
+        personalisation off.
+      </p>
+      <button data-choice="save">Save preferences</button>
+    </div>
+  </div>
+  {hasPolicy && <a href="/cookie-policy/">Cookie Policy</a>}
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<script>
+  import { setupMeasurement } from '../lib/measurement/runtime';
+  const panel = document.querySelector<HTMLDialogElement>('[data-measurement]');
+  if (panel && typeof panel.showModal === 'function') setupMeasurement(panel);
+</script>

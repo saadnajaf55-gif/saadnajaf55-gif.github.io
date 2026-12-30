@@ -81,6 +81,18 @@ test('search engines can read indexing decisions and public answers without Java
     expect(readFileSync(`dist/${file}`, 'utf8').includes('923144245331'), file).toBe(false);
   }
   const sitemapURLs = new Set(urls);
+  for (const route of ['/privacy-policy/', '/cookie-policy/', '/terms-and-conditions/']) {
+    expect(sitemapURLs.has(origin + route)).toBe(false);
+    expect(llms).not.toContain(origin + route);
+    await page.goto(route);
+    await expect(page.locator('head meta[name=robots]')).toHaveAttribute(
+      'content',
+      'noindex, follow',
+    );
+    await expect(page.locator('head link[rel=canonical]')).toHaveAttribute('href', origin + route);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await expect(page.locator('main p[data-answer]')).toBeVisible();
+  }
   expect(sitemapURLs.has(`${origin}/404.html`)).toBe(false);
   expect(llms).not.toContain(`${origin}/404.html`);
   for (const market of locations) {

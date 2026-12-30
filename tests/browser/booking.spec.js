@@ -32,7 +32,7 @@ test('every meeting and consultation action opens the same dialog and restores k
       await expect(dialog.getByLabel('Name', { exact: true })).toBeFocused();
       await page.keyboard.press('Escape');
       await expect(dialog).toBeHidden();
-      await expect(dialog).toHaveCount(0);
+      await expect(page.locator('.booking-dialog')).toHaveCount(0);
       await expect(link).toBeFocused();
     }
   }

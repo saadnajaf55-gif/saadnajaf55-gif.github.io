@@ -25,7 +25,7 @@ const titleId = packageId(category.id, plan.name);
       : 'border-current/20 bg-white dark:bg-midnight',
   ]}
 >
-  <div class="flex min-h-8 flex-wrap items-center justify-between gap-2">
+  <div class="package-heading">
     <h3 id={titleId} class="scroll-mt-8 text-xl font-bold">{plan.name}</h3>
     {
       plan.recommended && (
@@ -35,11 +35,9 @@ const titleId = packageId(category.id, plan.name);
       )
     }
   </div>
-  <div class="mt-5 border-b border-current/15 pb-4">
+  <div class="package-charges">
     <p class="flex flex-wrap items-baseline gap-x-1.5">
-      <span data-monthly class="font-serif text-4xl font-semibold tracking-tight sm:text-5xl"
-        >{money(plan.monthly)}</span
-      >
+      <span data-monthly class="package-price">{money(plan.monthly)}</span>
       <span class="text-sm font-bold">/ month + VAT</span>
     </p>
     <p class="mt-3 text-sm leading-relaxed">
@@ -50,8 +48,8 @@ const titleId = packageId(category.id, plan.name);
     </p>
     <p class="mt-1 text-sm font-bold">Cancel anytime</p>
   </div>
-  <p class="mt-4 text-sm leading-relaxed sm:text-base">{plan.description}</p>
-  <ul role="list" class="mt-4 space-y-2 text-sm leading-relaxed sm:text-base">
+  <p class="package-description">{plan.description}</p>
+  <ul role="list" class="package-features">
     {
       plan.highlights.map((id) => (
         <li class="flex items-start gap-2">
@@ -86,9 +84,7 @@ const titleId = packageId(category.id, plan.name);
       data-copy-message={packageEnquiryMessage(category, plan)}
       aria-label={`Copy message for ${category.name} ${plan.name}`}>Copy message</button
     >
-    <a
-      href={`#${category.id}-comparison`}
-      class="package-compare"
+    <a href={`#${category.id}-comparison`} class="package-compare"
       >Compare features <span class="sr-only">for {category.name} {plan.name}</span></a
     >
   </div>

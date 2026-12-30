@@ -33,6 +33,12 @@ describe('footer legal links', () => {
     ]);
   });
 
+  it('links the cookie notice when present', () => {
+    expect(legalFooterLinks(['/src/pages/cookie-policy.astro'])).toEqual([
+      { label: 'Cookie Policy', href: '/cookie-policy/' },
+    ]);
+  });
+
   it('supports the current Astro project root, including fixture sites', () => {
     expect(legalFooterLinks(['/src/pages/privacy-policy/index.astro'])).toEqual([
       { label: 'Privacy Policy', href: '/privacy-policy/' },

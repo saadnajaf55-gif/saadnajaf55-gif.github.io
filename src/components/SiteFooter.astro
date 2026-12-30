@@ -15,7 +15,7 @@ const quickLinks = [{ label: 'Home', href: '/' }, ...navigation];
 const legalLinks = legalFooterLinks(
   Object.keys(
     import.meta.glob(
-      '/src/pages/{privacy-policy,terms,terms-and-conditions}{.astro,.md,.mdx,/index.astro,/index.md,/index.mdx}',
+      '/src/pages/{privacy-policy,cookie-policy,terms,terms-and-conditions}{.astro,.md,.mdx,/index.astro,/index.md,/index.mdx}',
     ),
   ),
 );
@@ -123,6 +123,8 @@ const year = new Date().getFullYear();
           </nav>
         )
       }
+      <button hidden data-cookie-settings class="footer-link cursor-pointer">Cookie settings</button
+      >
       <SocialLinks />
     </div>
   </div>

@@ -9,6 +9,14 @@ const ids = [
   'seo-ai-search',
 ];
 
+test('service pages preload the display font used by the main heading', async ({ page }) => {
+  await page.goto('/services/seo-ai-search/texas/');
+  const preload = page.locator('head link[rel="preload"][as="font"]');
+  await expect(preload).toHaveAttribute('href', /source-serif-4-latin-600-normal.*\.woff2$/);
+  await expect(preload).toHaveAttribute('crossorigin', 'anonymous');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('font-family', /Source Serif 4/);
+});
+
 test('all services have dedicated indexable pages with package and location links', async ({
   browser,
 }) => {

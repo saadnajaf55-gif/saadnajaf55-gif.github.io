@@ -1,6 +1,7 @@
 ---
 import '@fontsource/manrope/latin-400.css';
 import '@fontsource/source-serif-4/latin-600.css';
+import headingFont from '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2?no-inline';
 import SiteLayout from './SiteLayout.astro';
 import ServicePackages from '../components/ServicePackages.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
@@ -63,7 +64,20 @@ const faqs = local?.entry.faqs ?? detail.faqs;
     service: { name: service.name, summary: description, areas, crumbs },
   }}
 >
-  <div class="mx-auto max-w-360 px-[clamp(1rem,4vw,3.5rem)] py-[clamp(2rem,5vw,5rem)] font-sans">
+  <link
+    slot="head"
+    rel="preload"
+    as="font"
+    type="font/woff2"
+    href={headingFont}
+    crossorigin="anonymous"
+  />
+  <div
+    data-service={service.id}
+    data-market={local?.market.slug}
+    data-location={local?.area.slug}
+    class="mx-auto max-w-360 px-[clamp(1rem,4vw,3.5rem)] py-[clamp(2rem,5vw,5rem)] font-sans"
+  >
     <nav aria-label="Breadcrumb" class="mb-6 text-sm leading-relaxed">
       <ol role="list" class="flex flex-wrap gap-x-2 gap-y-1">
         {

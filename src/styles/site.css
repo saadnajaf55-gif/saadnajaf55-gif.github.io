@@ -123,3 +123,58 @@
 .package-compare {
   @apply mt-2 flex min-h-11 items-center justify-center text-sm font-bold underline underline-offset-4;
 }
+
+.cookie-panel {
+  @apply rounded-2xl border border-current/20 bg-paper p-5 text-midnight dark:bg-midnight dark:text-white;
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.cookie-panel::backdrop {
+  background: rgb(23 39 61 / 65%);
+}
+.cookie-panel h2 {
+  @apply mb-3 font-serif text-3xl font-semibold;
+}
+.cookie-panel button,
+.cookie-panel a,
+.cookie-panel label {
+  @apply inline-flex min-h-11 cursor-pointer items-center gap-2 font-bold underline underline-offset-4;
+}
+.cookie-panel .cookie-options {
+  @apply mt-4 grid gap-2 sm:grid-cols-2;
+}
+.cookie-panel button[data-choice] {
+  @apply w-full justify-center rounded-md bg-midnight px-3 py-2 text-white no-underline dark:bg-white dark:text-midnight;
+}
+.cookie-panel input {
+  @apply size-5;
+}
+.cookie-panel [data-preferences] p {
+  @apply mb-3 text-sm;
+}
+.cookie-panel form {
+  float: right;
+}
+
+.package-heading {
+  @apply flex min-h-8 flex-wrap items-center justify-between gap-2;
+}
+
+.package-price {
+  @apply font-serif text-4xl font-semibold tracking-tight sm:text-5xl;
+}
+
+.package-features {
+  @apply mt-4 space-y-2 text-sm leading-relaxed sm:text-base;
+}
+
+.package-description {
+  @apply mt-4 text-sm leading-relaxed sm:text-base;
+}
+
+.package-charges {
+  @apply mt-5 border-b border-current/15 pb-4;
+}

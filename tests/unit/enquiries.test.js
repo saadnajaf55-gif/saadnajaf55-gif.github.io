@@ -160,3 +160,99 @@ describe('Apps Script enquiry submission', () => {
     }
   });
 });
+
+describe('CRM extension', () => {
+  const tracking = {
+    type: 'meeting',
+    consent: 'granted',
+    path: '/services/seo-ai-search/bournemouth/',
+    market: 'uk',
+    location: 'bournemouth',
+    category: 'digital-marketing',
+    plan: 'Starter',
+    campaign: {
+      first: {
+        time: Date.now(),
+        landing: '/services/',
+        referrer: 'google.com',
+        params: {
+          gclid: 'abc123',
+          utm_campaign: 'seo',
+          keyword: 'seo bournemouth',
+          campaignid: '1234',
+        },
+      },
+    },
+  };
+  const request = { ...input, tracking: JSON.stringify(tracking) };
+  it('migrates idempotently, preserves existing data and appends one RAW row across retries', () => {
+    const { script, rows, submit, sendEmail, tab } = backend();
+    submit();
+    const before = structuredClone(rows);
+    script.migrateCrm_();
+    script.migrateCrm_();
+    expect(tab.gridProperties.columnCount).toBe(44);
+    expect(rows[0]).toHaveLength(44);
+    expect(rows[0].slice(0, 9)).toEqual(before[0]);
+    expect(rows[1]).toEqual(before[1]);
+    const data = { ...request, submissionId: input.submissionId.slice(0, -1) + '7' };
+    const result = submit(data);
+    expect(result.saved).toBe(true);
+    expect(submit({ ...data, mode: 'html' }).result).toEqual(result);
+    expect(rows).toHaveLength(3);
+    expect(sendEmail).toHaveBeenCalledTimes(2);
+    const row = Object.fromEntries(rows[0].map((key, i) => [key, rows[2][i]]));
+    expect(row).toMatchObject({
+      'Lead status': 'New',
+      'Enquiry type': 'meeting',
+      'Target market': 'uk',
+      'Selected package': 'Starter',
+      GCLID: 'abc123',
+      Keyword: 'seo bournemouth',
+      Notification: 'SENT',
+      Currency: '',
+    });
+    expect(rows[2]).toHaveLength(44);
+    expect(sendEmail.mock.calls[1][0].body).not.toContain('abc123');
+  });
+  it('refuses occupied columns and wrong destinations', () => {
+    const { script, rows, tab } = backend();
+    rows[0].push('Internal notes');
+    expect(() => script.migrateCrm_()).toThrow(/in use/);
+    expect(rows[0][9]).toBe('Internal notes');
+    tab.sheetId = 12;
+    expect(() => script.migrateCrm_()).toThrow(/tab/);
+  });
+  it('rejects internal fields, invalid values and campaign data without permission', () => {
+    const { submit, rows } = backend();
+    for (const invalid of [
+      { ...tracking, status: 'Won' },
+      { ...tracking, consent: 'denied' },
+      { ...tracking, path: '/contact/?name=private' },
+      { ...tracking, category: '=1' },
+      { ...tracking, plan: '@test' },
+      ...['=1', '+123', 'a@example.org', 'a&b', '123456789'].map((keyword) => ({
+        ...tracking,
+        campaign: { first: { ...tracking.campaign.first, params: { keyword } } },
+      })),
+    ])
+      expect(submit({ ...input, tracking: JSON.stringify(invalid) }).saved).toBe(false);
+    expect(submit({ ...request, leadStatus: 'Won' }).saved).toBe(false);
+    expect(rows).toHaveLength(1);
+  });
+  it('accepts legacy and denied submissions with no advertising details', () => {
+    const { script, rows, submit } = backend();
+    script.migrateCrm_();
+    expect(submit().saved).toBe(true);
+    expect(
+      submit({
+        ...input,
+        submissionId: input.submissionId.slice(0, -1) + '8',
+        tracking: JSON.stringify({ type: 'contact', consent: 'denied' }),
+      }).saved,
+    ).toBe(true);
+    expect(rows[2][9]).toBe('contact');
+    expect(rows[2][25]).toBe('');
+    expect(rows[2][34]).toBe('denied');
+  });
+});

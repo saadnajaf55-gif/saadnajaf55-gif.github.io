@@ -1,3 +1,5 @@
+import { track } from './measurement/runtime';
+
 export function enableCopy(button: HTMLButtonElement) {
   button.hidden = false;
   const status = document.createElement('span');
@@ -13,6 +15,7 @@ export function enableCopy(button: HTMLButtonElement) {
     try {
       await navigator.clipboard.writeText(message);
       status.textContent = 'Message copied.';
+      track('copy_whatsapp_message');
     } catch {
       let field = container.querySelector('textarea');
       if (!field) {

@@ -39,6 +39,10 @@ jobs:
     needs: unit-tests
     env:
       SITE_URL: https://skvisualstudio.com
+      PUBLIC_MEASUREMENT: ${{ vars.PUBLIC_MEASUREMENT }}
+      PUBLIC_GTM_ID: ${{ vars.PUBLIC_GTM_ID }}
+      PUBLIC_CRM_VERSION: ${{ vars.PUBLIC_CRM_VERSION }}
+      PUBLIC_VALUETRACK: ${{ vars.PUBLIC_VALUETRACK }}
       PUBLIC_ENQUIRY_URL: ${{ vars.PUBLIC_ENQUIRY_URL }}
     permissions:
       contents: read

@@ -78,8 +78,14 @@ The absence of `data-theme` on the root element means the browser follows the sy
 - Update `src/data/navigation.js` for shared navigation links, `src/data/services.js` for service names and `src/data/booking.js` for verified WhatsApp details. The footer derives its links from these definitions and uses the existing service URL helper.
 - Update social profile URLs in `src/data/brand.js`. `SocialLinks.astro` displays the original vector marks from [Simple Icons 16.38.0](https://github.com/simple-icons/simple-icons) stored locally in `src/assets/social/`, using the active theme colour through CSS masks. The LinkedIn mark comes from Simple Icons 13.21.0, because later versions no longer include it.
 - Maintain confirmed international partner names and website URLs in `src/data/brand.js`.
-- Legal links appear automatically when a dedicated Privacy Policy or Terms page exists at `/privacy-policy/`, `/terms/` or `/terms-and-conditions/`. Use `SiteLayout`, accurate metadata and the publication checklist for new legal pages. The copyright year is calculated at build time.
+- Legal links appear automatically when a dedicated Privacy Policy, Cookie Policy or Terms page exists at `/privacy-policy/`, `/cookie-policy/`, `/terms/` or `/terms-and-conditions/`. Use `SiteLayout`, accurate metadata and the publication checklist for new legal pages. The copyright year is calculated at build time.
 - Run `pnpm test`, the footer browser test (`pnpm exec playwright test --project=chromium tests/browser/footer.spec.js` after a build), the focused design, accessibility and performance checks for representative templates, `pnpm fixture-check` and `pnpm deployment-check` after changing shared footer content or layout.
+
+### Ads readiness and privacy
+
+The [owner setup and event reference](docs/ads-readiness.md) covers GTM, GA4, Ads, consent, attribution and pre-launch checks. The shared layout renders CookieSettings, and the footer provides the settings control and policy links. src/lib/measurement handles consent, validated context, optional campaign storage and event dispatch. Keep account tags in GTM. Use [.env.example](.env.example) and leave measurement disabled until reviewed. Never add tracking directly to a page or send form data to GTM.
+
+The [CRM upgrade guide](docs/crm-upgrade.md) covers the backward-compatible schema, migration and manual checks. Enable PUBLIC_CRM_VERSION only after the script and Sheet are ready. The [private review draft](docs/privacy-review.md) lists unresolved business and legal decisions. The three noindex policy routes contain operational notices and verified package facts. Keep drafts outside src/pages and public. Test the opt-in journey using simulated services in tests/browser/measurement.spec.js and tests/quality/measurement.spec.js.
 
 ### Contact enquiries
 

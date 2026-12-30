@@ -1,3 +1,4 @@
+import { track, refreshAttribution } from './measurement/runtime';
 import { enableCopy } from './copy-message';
 import { bookingHref } from '../data/booking.js';
 import { followUpMessage, submitEnquiry } from './contact.js';
@@ -40,6 +41,11 @@ export function enableContactForm(
   enableCopy(copy);
   let attempt: { signature: string; data: URLSearchParams; endpoint: string } | undefined;
   let pending = false;
+  const formType = options.prepare ? 'meeting' : 'contact';
+  const context = { form: formType } as const;
+  if (formType === 'contact')
+    fields.addEventListener('input', () => track('contact_form_start', context), { once: true });
+  fields.addEventListener('invalid', () => track('enquiry_validation_error', context), true);
 
   fields.addEventListener('input', (event) => {
     if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement)
@@ -52,7 +58,10 @@ export function enableContactForm(
   });
 
   confirm.addEventListener('click', () => {
-    if (attempt) hostedConfirmation(attempt.endpoint, attempt.data);
+    if (attempt) {
+      refreshAttribution(attempt.data, formType);
+      hostedConfirmation(attempt.endpoint, attempt.data);
+    }
   });
 
   form.addEventListener('submit', async (event) => {
@@ -73,6 +82,7 @@ export function enableContactForm(
     }
     const endpoint = form.dataset.enquiryUrl?.trim() ?? '';
     if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)) {
+      track('enquiry_submission_error', context);
       status.textContent =
         'The enquiry form is unavailable. Please contact us directly on WhatsApp.';
       retry.hidden = false;
@@ -88,6 +98,7 @@ export function enableContactForm(
       data.set('mode', 'json');
       attempt = { signature, data, endpoint };
     }
+    refreshAttribution(attempt.data, formType);
     pending = true;
     fields.disabled = true;
     retry.hidden = true;
@@ -95,10 +106,19 @@ export function enableContactForm(
     try {
       const receipt = await submitEnquiry(endpoint, attempt.data);
       if (receipt.saved) {
+        track(formType === 'contact' ? 'generate_lead' : 'meeting_request_submitted', {
+          ...context,
+          service: attempt.data.get('service') ?? '',
+          id: receipt.submissionId,
+        });
         draft.value = followUpMessage(receipt.reference);
         result.hidden = false;
         status.textContent = `Enquiry received. Your reference is ${receipt.reference}.`;
       } else {
+        track(
+          receipt.reason === 'invalid' ? 'enquiry_validation_error' : 'enquiry_submission_error',
+          context,
+        );
         status.textContent =
           receipt.reason === 'limited'
             ? 'Too many enquiries. Please wait ten minutes before trying again.'
@@ -107,6 +127,7 @@ export function enableContactForm(
         retry.hidden = false;
       }
     } catch {
+      track('enquiry_submission_error', context);
       status.textContent =
         'We couldn’t confirm receipt. Your details are still here. Retry with the same details or confirm with Google in a new tab.';
       confirm.hidden = false;

@@ -1,5 +1,6 @@
 const legalPages = [
   { label: 'Privacy Policy', slugs: ['privacy-policy'] },
+  { label: 'Cookie Policy', slugs: ['cookie-policy'] },
   { label: 'Terms', slugs: ['terms', 'terms-and-conditions'] },
 ];
 

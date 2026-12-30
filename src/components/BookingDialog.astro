@@ -42,7 +42,12 @@ const fields = [
         >
         <p class="booking-help">
           SK Visual Studio receives your meeting request before WhatsApp opens. Following up on
-          WhatsApp is optional.
+          WhatsApp is optional. We use your details to respond. <a
+            class="underline"
+            href="/privacy-policy/"
+            target="_blank"
+            rel="noopener noreferrer">Privacy Policy</a
+          >
         </p>
       </fieldset>
       <EnquiryFeedback id="booking-draft-message" />
@@ -51,6 +56,7 @@ const fields = [
 </template>
 
 <script>
+  import { track } from '../lib/measurement/runtime';
   import { enableContactForm } from '../lib/contact-form';
   import { bookingFieldError, meetingEnquiry } from '../lib/booking.js';
 
@@ -84,7 +90,21 @@ const fields = [
           validate: bookingFieldError,
           prepare: (data) => meetingEnquiry(data, context),
         });
+        // WebKit pointer clicks can leave the previously focused control active.
+        trigger.focus({ preventScroll: true });
         dialog.showModal();
+        track('meeting_form_open', {
+          form: 'meeting',
+          position: trigger.closest('footer')
+            ? 'footer'
+            : location.pathname === '/'
+              ? 'hero'
+              : location.pathname.startsWith('/services/')
+                ? 'service'
+                : location.pathname.startsWith('/packages/')
+                  ? 'packages'
+                  : 'blog',
+        });
         form.querySelector<HTMLInputElement>('[name="name"]')!.focus();
       });
     }

@@ -31,12 +31,19 @@ function validEmail_(email) {
 
 function validate_(event) {
   const params = event && event.parameters;
-  if (!params || Object.keys(params).length !== FIELDS.length) return null;
+  if (!params || Object.keys(params).some(key=>!FIELDS.includes(key) && key!=='tracking')) return null;
+  const extended = Object.prototype.hasOwnProperty.call(params,'tracking');
   const data = {};
   for (const field of FIELDS) {
     const values = params[field];
     if (!Array.isArray(values) || values.length !== 1 || typeof values[0] !== 'string') return null;
     data[field] = values[0].replace(/\r\n?/g, '\n').trim();
+  }
+  if (extended) {
+    const values = params.tracking;
+    if (!Array.isArray(values) || values.length!==1 || typeof values[0]!=='string') return null;
+    data.tracking = validateTracking_(values[0]);
+    if (!data.tracking) return null;
   }
   if (data.website || !['json', 'html'].includes(data.mode)) return null;
   if (
@@ -152,12 +159,15 @@ function save_(data) {
   const reference = 'SK-' + Utilities.getUuid().replace(/-/g, '').slice(0, 12).toUpperCase();
   if (rows.some((row) => row[1] === reference)) throw new Error('Reference collision');
   const row = [data.submissionId, reference, new Date(now).toISOString(), ...fields, 'SENDING'];
-  const inserted = Sheets.Spreadsheets.Values.append({ values: [row] }, config.id, TABLE + '!A:I', {
+  const extended = crmReady_(config.id);
+  const end = extended ? CRM_END : 'I';
+  if (extended) row.push(...crmFields_(data));
+  const inserted = Sheets.Spreadsheets.Values.append({ values: [row] }, config.id, TABLE + '!A:'+end, {
     valueInputOption: 'RAW',
     insertDataOption: 'INSERT_ROWS',
   });
-  const range = inserted.updates?.updatedRange?.match(/!A(\d+):I\d+$/);
-  if (inserted.updates?.updatedRows !== 1 || !range) throw new Error('Unconfirmed append');
+  const range = inserted.updates?.updatedRange?.match(new RegExp('!A([0-9]+):'+end+'([0-9]+)$'));
+  if (inserted.updates?.updatedRows !== 1 || !range || range[1] !== range[2]) throw new Error('Unconfirmed append');
   const rowNumber = Number(range[1]);
   // A confirmed append is the receipt boundary. Never repeat an ambiguous send.
   try {

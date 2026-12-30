@@ -47,7 +47,10 @@ async function expectFooter(page) {
   );
   await expect(footer).not.toContainText('923144245331');
   await expect(footer).toContainText(`© ${new Date().getFullYear()} SK Visual Studio`);
-  await expect(footer.getByRole('link', { name: /Privacy Policy|Terms/ })).toHaveCount(0);
+  const legal = footer.getByRole('navigation', { name: 'Legal' });
+  await expect(legal.getByRole('link')).toHaveText(['Privacy Policy', 'Cookie Policy', 'Terms']);
+  for (const path of ['privacy-policy', 'cookie-policy', 'terms-and-conditions'])
+    await expect(legal.locator('a[href="/' + path + '/"]')).toHaveCount(1);
   const social = footer.getByRole('navigation', { name: 'Social media' });
   await expect(social.getByRole('link')).toHaveCount(expectedSocialProfiles.length);
   for (const [platform, href] of expectedSocialProfiles) {
@@ -121,7 +124,9 @@ for (const width of [320, 639, 640, 768, 1023, 1024, 1280]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await page.getByRole('button', { name: 'Dark mode' }).click();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-    const links = footer.getByRole('link');
+    const links = footer
+      .getByRole('link')
+      .or(footer.getByRole('button', { name: 'Cookie settings' }));
     await links.nth(1).focus();
     await page.keyboard.press(option + 'Shift+Tab');
     for (const [index, link] of (await links.all()).entries()) {
