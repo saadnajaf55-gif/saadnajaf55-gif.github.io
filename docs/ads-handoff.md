@@ -1,18 +1,18 @@
 # P0 launch checklist
 
-**Hold spend pending owner sign-off.** The implementation is local. Use [the setup and event reference](ads-readiness.md), [CRM migration and test procedure](crm-upgrade.md) and [private policy review](privacy-review.md) together.
+**Hold spend pending owner sign-off.** See the [Phase 3 inventory](ads-phase-3.md) for the live build and unpublished draft. Use [the setup and event reference](ads-readiness.md), [CRM migration and test procedure](crm-upgrade.md) and [private policy review](privacy-review.md) together.
 
-| Area | Status | Release condition |
-| --- | --- | --- |
-| Shared measurement, event taxonomy and receipt validation | Implemented and tested locally | Simulated tags and receipts only. The site does not contain a live container. |
-| Consent and campaign capture | Implemented and tested locally | Test live vendor network behaviour for each choice, including withdrawal. |
-| Legal routes and form notices | Implemented and tested locally | Three noindex pages show operational facts. Review the final wording before release. |
-| CRM extension and recovery | Implemented and tested locally | Verify the owner migration and existing submissions on a restricted copy before enabling v2. |
-| Google accounts, GTM tags and Ads conversion actions | Awaiting owner configuration | Provide the GTM ID, GA4 stream, Ads account, AW- tag and conversion labels. Configure the consent template, separate tag gates and one conversion source. |
-| Business and privacy disclosures | Awaiting legal review | Confirm identity, privacy contact, provider and transfer arrangements, retention, rights, dates, scope, cancellation and other terms. |
-| Actual tag delivery, paid attribution, CRM row and email | Awaiting production verification | Confirm Tag Assistant, DebugView, Ads diagnostics, one row and one notification per authorised test. |
-| Manual accessibility review | Outstanding | Check screen reader announcements, focus, forced colours, zoom and mobile interaction. Review axe contrast and table header items. |
-| Offline and enhanced conversions | Outside P0 | Leave disabled. Review separately before considering an upload. |
+| Area                                                      | Status                           | Release condition                                                                                                                     |
+| --------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Shared measurement, event taxonomy and receipt validation | Implemented and tested locally   | Simulated tags and receipts only. The site does not contain a live container.                                                         |
+| Consent and campaign capture                              | Implemented and tested locally   | Test live vendor network behaviour for each choice, including withdrawal.                                                             |
+| Legal routes and form notices                             | Implemented and tested locally   | Three noindex pages show operational facts. Review the final wording before release.                                                  |
+| CRM extension and recovery                                | Implemented and tested locally   | Verify the owner migration and existing submissions on a restricted copy before enabling v2.                                          |
+| Google accounts, GTM tags and Ads conversion actions      | Draft consent controls saved     | Complete the destination tags with verified identifiers. Check the two Ads actions and avoid duplicate imports.                       |
+| Business and privacy disclosures                          | Awaiting legal review            | Confirm identity, privacy contact, provider and transfer arrangements, retention, rights, dates, scope, cancellation and other terms. |
+| Actual tag delivery, paid attribution, CRM row and email  | Awaiting production verification | Confirm Tag Assistant, DebugView, Ads diagnostics, one row and one notification per authorised test.                                  |
+| Manual accessibility review                               | Outstanding                      | Check screen reader announcements, focus, forced colours, zoom and mobile interaction. Review axe contrast and table header items.    |
+| Offline and enhanced conversions                          | Outside P0                       | Leave disabled. Review separately before considering an upload.                                                                       |
 
 ## Release sequence
 

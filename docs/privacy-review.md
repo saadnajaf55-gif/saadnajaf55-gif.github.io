@@ -4,6 +4,10 @@
 
 ## Privacy policy draft for review
 
+Phase 3 review remains open. The deployed site has optional measurement and CRM v2 off. The unpublished container includes consent controls and GA4 tags. GA4 still allows personalisation in all regions pending the owner’s change. Verify the regional setting separately from the denied tag signal. The proposed measurement payload includes approved page and service context, package, market, CTA, form type and an opaque submission UUID for a saved request. Treat that UUID as linkable to a CRM record. Confirm access, retention and removal procedures for it. Grant counters stay in memory and are excluded from destination parameters.
+
+Keep names, email, phone, message, preferred time, field values, references, spreadsheet identifiers and private settings out of Google tags. Do not map raw URLs, referrers or campaign identifiers to GA4. With advertising permission the linker can see an approved click ID in the landing address. Verify the actual requests and storage before approval, including any automatic Google collection after withdrawal.
+
 SK Visual Studio responds to enquiries and meeting requests using the details visitors provide. A request can include contact details, a service or package, a preferred contact time and a message. Google Apps Script validates the request and saves a reference and submission ID alongside it in a private Google Sheet. The studio receives an email notification. The visitor can choose to follow up on WhatsApp. The browser may open the chat automatically after a confirmed save.
 
 With permission, the site uses Google Tag Manager to activate Google Analytics and Google Ads measurement. Advertising permission allows campaign details to be linked to the enquiry. The studio uses this information to assess which campaigns bring enquiries. Form details are excluded from measurement events. The website does not require optional advertising permission to reply to an enquiry. Visitors may change cookie choices in the footer and contact the studio to ask about their information. Withdrawal stops future collection for that purpose. It does not automatically remove an existing CRM row.

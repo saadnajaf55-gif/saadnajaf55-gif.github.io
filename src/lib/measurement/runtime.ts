@@ -15,9 +15,12 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     skMeasurementConsent?: ReturnType<typeof googleConsent>;
+    skMeasurementEpoch?: { analytics: number; advertising: number };
   }
 }
 let choice = denied;
+const epoch = { analytics: 0, advertising: 0 };
+const initializedPanels = new WeakSet<HTMLDialogElement>();
 let campaign: Campaign | undefined;
 let page: Context = {};
 let path = '';
@@ -57,7 +60,11 @@ export function track(event: EventName, context: Context = {}) {
     if (Date.now() - packageTime >= 86400000) selected = {};
     const values = eventData(event, path, { ...page, ...selected, ...context });
     if (!values || (values.event_id && !once(values.event_id, storage('sessionStorage')))) return;
-    window.dataLayer?.push(values);
+    window.dataLayer?.push({
+      ...values,
+      analytics_epoch: epoch.analytics,
+      advertising_epoch: epoch.advertising,
+    });
   } catch {
     /* Tracking must never interrupt a visitor action. */
   }
@@ -148,7 +155,7 @@ function onClick(event: MouseEvent) {
     target.href === bookingHref &&
     (!target.hasAttribute('data-booking-trigger') || !event.defaultPrevented)
   ) {
-    track('whatsapp_click', { ...context, position });
+    if (event.isTrusted) track('whatsapp_click', { ...context, position });
   } else if (target.hash.endsWith('-comparison') && target.pathname === '/packages/') {
     track('package_compare', {
       ...packageContext(target.hash.replace(/-comparison$/, '')),
@@ -227,6 +234,8 @@ function safeAddress(landing?: URL) {
 }
 
 export function setupMeasurement(dialog: HTMLDialogElement) {
+  if (initializedPanels.has(dialog)) return;
+  initializedPanels.add(dialog);
   const config = document.querySelector<HTMLElement>('[data-measurement]')!;
   const settings = document.querySelector<HTMLButtonElement>('[data-cookie-settings]')!;
   const analytics = dialog.querySelector<HTMLInputElement>('[name=analytics]')!;
@@ -296,7 +305,13 @@ export function setupMeasurement(dialog: HTMLDialogElement) {
     try {
       const states = googleConsent(next);
       // GTM reads the latest permission, even if it starts processing an older queued event.
-      if (container) window.skMeasurementConsent = states;
+      if (container) {
+        // Invalidate queued events from an earlier grant even after a later re-grant.
+        if (old.analytics !== next.analytics) epoch.analytics++;
+        if (old.advertising !== next.advertising) epoch.advertising++;
+        window.skMeasurementConsent = states;
+        window.skMeasurementEpoch = { ...epoch };
+      }
       cleanup(next);
       if (old.advertising && !next.advertising) advertisingWithdrawn = true;
       let landing: URL | undefined;
@@ -326,7 +341,12 @@ export function setupMeasurement(dialog: HTMLDialogElement) {
         loadContainer();
       } else if (loaded) safeAddress();
       if (!loaded) return;
-      window.dataLayer?.push({ event: 'sk_consent', ...states });
+      window.dataLayer?.push({
+        event: 'sk_consent',
+        ...states,
+        analytics_epoch: epoch.analytics,
+        advertising_epoch: epoch.advertising,
+      });
       const analytics_start = next.analytics && !analyticsStarted;
       const advertising_start = next.advertising && !advertisingStarted;
       if (!analytics_start && !advertising_start) return;

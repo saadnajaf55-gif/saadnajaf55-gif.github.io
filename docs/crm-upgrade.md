@@ -4,6 +4,14 @@ The public website must keep PUBLIC_CRM_VERSION empty until the deployed web app
 
 ## Prepare a restricted copy
 
+Phase 4 can proceed independently of GA4 and GTM. Keep both public switches unset during preparation. Before any production change, record the owner’s approval and check each item against the procedure below.
+
+- [ ] Restrict the test workbook, script and inbox. Back up the original rows, headers and script version and verify recovery.
+- [ ] Confirm script properties and permissions. Migrate a copy twice, verify A:I and existing references, and compare J:AR with the schema. Check a legacy submission, a denied v2 submission and an advertising-approved submission.
+- [ ] Verify attribution fields, one row and one notification per ID, retry after a lost response, and recovery from a mail failure. Check both forms and the hosted fallback.
+- [ ] After separate approval, install the backwards-compatible endpoint first. Check legacy submissions before setting PUBLIC_CRM_VERSION to 2 and rebuilding. Verify both forms on the authorised origin.
+- [ ] For rollback, clear PUBLIC_CRM_VERSION and rebuild first. Keep the compatible endpoint for cached clients. Preserve new rows and IDs, reconcile notifications and verify legacy saves before considering a script rollback.
+
 1. Make a protected backup. For testing, create a separate private spreadsheet with an empty tab named exactly **Sk Visual Studio Enquiries** and use a dedicated test inbox. Use the test spreadsheet ID and tab gid in Script properties SHEET_ID and SHEET_TAB_ID. Set BUSINESS_INBOX to the controlled test address. Restrict editor access.
 2. Use a separate Apps Script project. Install Code.gs, Crm.gs, Confirmation.html and the generated Config.gs from `node scripts/prepare-enquiries.mjs`. Use the repository manifest, enable the Google Sheets advanced service v4 and authorise Sheets and MailApp. Review [the existing setup guide](contact-enquiries.md). Keep recipient and other private settings in Apps Script. No spreadsheet trigger is needed.
 3. Run setupEnquiries_ to initialise an empty tab. Check A:I against the current headers. On an existing tab verify the destination, permissions and empty J:AR range first, including formulas and hidden data. Stop if other data occupies the range. Keep the workbook free of simultaneous edits during migration.

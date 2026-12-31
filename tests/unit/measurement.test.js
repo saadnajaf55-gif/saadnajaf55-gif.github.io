@@ -17,6 +17,44 @@ import {
   campaignLifetime,
 } from '../../src/lib/measurement/attribution';
 import { eventData, once, eventNames } from '../../src/lib/measurement/events';
+import { setupMeasurement } from '../../src/lib/measurement/runtime';
+
+it('registers only one set of listeners when the same consent panel is initialised twice', () => {
+  const button = {};
+  const panel = {
+    querySelector: () => ({}),
+    addEventListener: vi.fn(),
+    showModal: vi.fn(),
+  };
+  const doc = {
+    cookie: '',
+    referrer: '',
+    addEventListener: vi.fn(),
+    querySelector(selector) {
+      if (selector === '[data-measurement]') return { dataset: { measurement: 'GTM-TEST' } };
+      if (selector === '[data-cookie-settings]') return button;
+      if (selector === 'link[rel=canonical]') return { href: 'https://example.test/' };
+      return null;
+    },
+  };
+  vi.stubGlobal('document', doc);
+  vi.stubGlobal('window', { addEventListener: vi.fn() });
+  vi.stubGlobal('navigator', {});
+  vi.stubGlobal('location', new URL('https://example.test/'));
+  try {
+    setupMeasurement(panel);
+    setupMeasurement(panel);
+    expect(panel.showModal).toHaveBeenCalledTimes(1);
+    expect(doc.addEventListener.mock.calls.map(([type]) => type)).toEqual(['click']);
+    expect(window.addEventListener.mock.calls.map(([type]) => type)).toEqual([
+      'focus',
+      'storage',
+      'pageshow',
+    ]);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
 
 function storage() {
   const values = new Map();

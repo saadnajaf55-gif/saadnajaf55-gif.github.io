@@ -388,3 +388,181 @@ test('a repeat consent choice is inert and no post-withdrawal action emits event
   expect(await events(page)).toEqual(before);
   expect(requests).toHaveLength(1);
 });
+
+test('expired permission clears attribution and requires a fresh choice', async ({ page }) => {
+  const requests = await simulatedMeasurement(page);
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'sk-visual-studio:consent',
+      JSON.stringify({
+        version: 1,
+        analytics: true,
+        advertising: true,
+        time: Date.now() - 181 * 86400000,
+      }),
+    );
+    localStorage.setItem('sk-visual-studio:campaign', '{}');
+  });
+  await page.goto('/contact/?gclid=abc123');
+  await expect(consent(page)).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('sk-visual-studio:campaign'))).toBeNull();
+  expect(requests).toEqual([]);
+  await page.keyboard.press('Escape');
+  await expect(consent(page)).toBeHidden();
+  const submissions = await mockEnquiries(page);
+  const form = await fillEnquiry(page);
+  await form.getByRole('button', { name: submitLabel }).click();
+  await expect(form.locator('[data-contact-status]')).toContainText('SK-1042');
+  expect(JSON.parse(submissions[0].tracking).consent).toBe('denied');
+  expect(requests).toEqual([]);
+});
+
+test('invalid container or noncanonical origin cannot start measurement', async ({ page }) => {
+  const requests = [];
+  await page.context().route('https://**/*', (route) => {
+    requests.push(route.request().url());
+    return route.abort();
+  });
+  for (const id of ['GTM-invalid', 'GTM-TEST']) {
+    await page.route('**/contact/', async (route) => {
+      const response = await route.fetch();
+      let body = (await response.text()).replace(
+        /data-measurement(?:="[^"]*")?/,
+        'data-measurement="' + id + '"',
+      );
+      if (id === 'GTM-invalid')
+        body = body.replace(
+          /(<link rel="canonical" href=")https:\/\/[^/]+/,
+          '$1' + new URL(route.request().url()).origin,
+        );
+      await route.fulfill({ response, body });
+    });
+    await page.goto('/contact/');
+    await settings(page).click();
+    await expect(consent(page)).toContainText('Optional tracking is off');
+    expect(await events(page)).toEqual([]);
+    await page.unroute('**/contact/');
+  }
+  expect(requests).toEqual([]);
+});
+
+test('double submit, hosted fallback and retry count only the readable receipt', async ({
+  page,
+}) => {
+  await simulatedMeasurement(page);
+  const submissions = await mockEnquiries(page, (_, count) =>
+    count === 1 ? null : { saved: true, reference: 'SK-1042' },
+  );
+  await page.goto('/contact/');
+  await consent(page).getByRole('button', { name: 'Accept all' }).click();
+  const form = await fillEnquiry(page);
+  await form.evaluate((el) => {
+    window.open = () => null;
+    el.requestSubmit();
+    el.requestSubmit();
+  });
+  await expect(form.locator('[data-contact-status]')).toContainText('couldn’t confirm');
+  expect(submissions).toHaveLength(1);
+  const popup = page.waitForEvent('popup');
+  await form.getByRole('button', { name: 'Confirm with Google' }).click();
+  const tab = await popup;
+  await tab.waitForLoadState();
+  await tab.close();
+  expect(submissions[1]).toEqual({ ...submissions[0], mode: 'html' });
+  expect((await events(page)).map((e) => e.event)).not.toContain('generate_lead');
+  await form.getByRole('button', { name: submitLabel }).click();
+  await expect(form.locator('[data-contact-status]')).toContainText('SK-1042');
+  expect(submissions[2]).toEqual(submissions[0]);
+  expect((await events(page)).filter((e) => e.event === 'generate_lead')).toHaveLength(1);
+  await form.getByRole('link', { name: 'Continue on WhatsApp' }).evaluate((link) => {
+    link.addEventListener('click', (event) => event.preventDefault(), { once: true });
+    link.click();
+  });
+  expect((await events(page)).map((e) => e.event)).not.toContain('whatsapp_click');
+});
+
+test('withdrawal invalidates queued events even after a fresh grant', async ({ page }) => {
+  await simulatedMeasurement(page);
+  await page.goto('/contact/');
+  await consent(page).getByRole('button', { name: 'Accept all' }).click();
+  await fillEnquiry(page);
+  const start = (await events(page)).find((e) => e.event === 'contact_form_start');
+  expect(start.analytics_epoch).toBeGreaterThan(0);
+  await settings(page).click();
+  await consent(page).getByRole('checkbox', { name: 'Advertising' }).uncheck();
+  await consent(page).getByRole('button', { name: 'Save preferences' }).click();
+  const current = () => page.evaluate(() => window.skMeasurementEpoch);
+  expect((await current()).analytics).toBe(start.analytics_epoch);
+  await settings(page).click();
+  await consent(page).getByRole('button', { name: 'Reject all' }).click();
+  await settings(page).click();
+  await consent(page).getByRole('button', { name: 'Accept all' }).click();
+  expect((await current()).analytics).toBeGreaterThan(start.analytics_epoch);
+  expect((await current()).advertising).toBeGreaterThan(start.advertising_epoch);
+  expect((await events(page)).filter((e) => e.event === 'sk_ready')).toHaveLength(1);
+});
+
+// Model the draft's destination conditions without loading Google libraries.
+for (const [choice, analytics, ads] of [
+  ['Reject all', false, false],
+  ['Analytics', true, false],
+  ['Advertising', false, true],
+  ['Accept all', true, true],
+]) {
+  test('isolated destinations for ' + choice, async ({ page }) => {
+    await simulatedMeasurement(page);
+    await mockEnquiries(page);
+    await page.context().route('https://www.googletagmanager.com/**', (route) =>
+      route.fulfill({
+        contentType: 'application/javascript',
+        body: `
+          window.deliveries = [];
+          const layer = window.dataLayer;
+          let queued = {};
+          function process(item) {
+            if (item.event === 'sk_consent') queued = item;
+            const current = window.skMeasurementConsent;
+            const active = name => current[name] === 'granted' && queued[name] === 'granted';
+            if (current.ad_personalization !== 'denied') return;
+            if (active('analytics_storage')) {
+              if (item.event === 'sk_ready' && item.analytics_start) window.deliveries.push('page_view');
+              if (item.analytics_epoch === window.skMeasurementEpoch.analytics &&
+                  ['contact_form_start','generate_lead'].includes(item.event)) window.deliveries.push(item.event);
+            }
+            if (active('ad_storage') && active('ad_user_data') &&
+                item.advertising_epoch === window.skMeasurementEpoch.advertising &&
+                item.event === 'generate_lead' && item.form_type === 'contact' && item.event_id)
+              window.deliveries.push('ads:contact');
+          }
+          layer.forEach(process);
+          layer.push = item => { process(item); return Array.prototype.push.call(layer, item); };
+        `,
+      }),
+    );
+    await page.goto('/contact/?gclid=abc123');
+    const dialog = consent(page);
+    if (choice === 'Analytics' || choice === 'Advertising') {
+      await dialog.getByRole('button', { name: /manage/i }).click();
+      await dialog.getByRole('checkbox', { name: choice }).check();
+      await dialog.getByRole('button', { name: 'Save preferences' }).click();
+    } else await dialog.getByRole('button', { name: choice }).click();
+    const form = await fillEnquiry(page);
+    await page.evaluate(() => {
+      window.open = () => null;
+    });
+    await form.getByRole('button', { name: submitLabel }).click();
+    await expect(form.locator('[data-contact-status]')).toContainText('SK-1042');
+    const expected = analytics ? ['page_view', 'contact_form_start', 'generate_lead'] : [];
+    if (ads) expected.push('ads:contact');
+    const deliveries = () => page.evaluate(() => window.deliveries ?? []);
+    await expect.poll(deliveries).toEqual(expected);
+    expect(await page.evaluate(() => !!localStorage.getItem('sk-visual-studio:campaign'))).toBe(
+      ads,
+    );
+    await settings(page).click();
+    await dialog.getByRole('button', { name: 'Reject all' }).click();
+    await fillEnquiry(page);
+    await expect.poll(deliveries).toEqual(expected);
+    expect(await page.evaluate(() => localStorage.getItem('sk-visual-studio:campaign'))).toBeNull();
+  });
+}
