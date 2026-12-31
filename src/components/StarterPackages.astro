@@ -15,7 +15,7 @@ const { class: className } = Astro.props;
 <section aria-labelledby="starter-packages-title" class={className}>
   <h2
     id="starter-packages-title"
-    class="mb-6 border-t border-current/20 pt-7 text-3xl leading-tight font-bold tracking-tight text-balance sm:mb-8 sm:pt-10 sm:text-4xl"
+    class="mb-6 border-t border-current/20 pt-7 heading-section sm:mb-8 sm:pt-10"
   >
     Get started with our packages
   </h2>
@@ -27,7 +27,7 @@ const { class: className } = Astro.props;
         return (
           <li
             data-starter-preview
-            class="linked-card relative flex min-w-0 flex-col rounded-2xl border border-current/20 bg-paper p-5 sm:p-6 dark:bg-white/5"
+            class="linked-card relative flex min-w-0 flex-col rounded-2xl border border-current/20 bg-paper p-5 sm:max-lg:last:odd:col-span-2 sm:p-6 dark:bg-white/5"
           >
             <h3 class="text-xl leading-tight font-bold text-balance sm:min-h-[4.5rem]">
               {category.name} <span class="block mt-1 text-sm">{plan.name}</span>

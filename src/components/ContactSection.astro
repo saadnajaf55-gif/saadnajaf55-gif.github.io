@@ -20,8 +20,8 @@ const Subheading = isPage ? 'h2' : 'h3';
   id="contact"
   aria-labelledby="contact-section-title"
   class:list={[
-    'mx-auto px-[clamp(1rem,4vw,3.5rem)] font-sans',
-    isPage ? 'max-w-320 py-[clamp(2.75rem,6vw,6rem)]' : 'max-w-360 pb-[clamp(2.75rem,6vw,6rem)]',
+    'mx-auto max-w-360 px-[clamp(1rem,4vw,3.5rem)] font-sans',
+    isPage ? 'py-[clamp(2.75rem,6vw,6rem)]' : 'pb-[clamp(2.75rem,6vw,6rem)]',
   ]}
 >
   <div
@@ -34,10 +34,9 @@ const Subheading = isPage ? 'h2' : 'h3';
       <Heading
         id="contact-section-title"
         class:list={[
-          'tracking-tight text-balance',
           isPage
-            ? 'font-serif text-[clamp(2.5rem,5vw,4.75rem)] leading-[1.06] font-semibold'
-            : 'text-3xl leading-tight font-bold sm:text-4xl',
+            ? 'font-serif text-[clamp(2.5rem,5vw,4.75rem)] leading-[1.06] font-semibold tracking-tight text-balance'
+            : 'heading-section',
         ]}
       >
         Contact SK Visual Studio

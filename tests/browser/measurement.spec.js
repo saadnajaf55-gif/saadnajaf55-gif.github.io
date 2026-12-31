@@ -71,7 +71,7 @@ test('consent precedes GTM, choices persist, and withdrawal stops collection', a
   expect(await page.evaluate(() => localStorage.getItem('sk-visual-studio:campaign'))).toBeNull();
   const after = await events(page);
   expect(after.filter((x) => x.event === 'sk_consent')).toHaveLength(3);
-  await page.getByRole('main').getByRole('link', { name: 'Book a consultation' }).first().click();
+  await page.getByRole('main').getByRole('link', { name: 'Book a meeting' }).first().click();
   expect(await events(page)).toEqual(after);
   await page.goto('/contact/');
   await expect(consent(page)).toBeHidden();

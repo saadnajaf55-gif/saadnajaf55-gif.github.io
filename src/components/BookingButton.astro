@@ -1,0 +1,24 @@
+---
+import { bookingHref } from '../data/booking.js';
+
+interface Props {
+  /** Unique on the page. Names the note that describes the link before scripts run. */
+  id: string;
+  /** What the visitor was reading about, added to the meeting request. */
+  context?: string;
+  class?: string;
+}
+const { id, context, class: className } = Astro.props;
+const noteId = `${id}-booking-note`;
+---
+
+<a
+  href={bookingHref}
+  data-booking-trigger
+  data-booking-context={context}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-describedby={noteId}
+  class:list={['button-primary', className]}>Book a meeting</a
+>
+<span id={noteId} class="sr-only">Opens WhatsApp in a new tab.</span>

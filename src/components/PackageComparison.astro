@@ -25,11 +25,13 @@ const pricing = [
 ---
 
 <div class="mt-12">
-  <h3 id={comparisonId} class="text-2xl font-bold sm:text-3xl">
+  <h3 id={comparisonId} class="heading-panel">
     Compare our packages <span class="sr-only">— {category.name}</span>
   </h3>
   <p class="mt-2 text-sm leading-relaxed">
-    All amounts exclude VAT. Scroll the table to compare features and packages.
+    All amounts exclude VAT.{' '}
+    <span class="min-[44rem]:hidden">Scroll sideways inside the table to see every package.</span>
+    <span class="hidden min-[44rem]:inline">Scroll inside the table to see every feature.</span>
   </p>
   <div
     class="package-comparison mt-5 [--table-surface:var(--color-white)] dark:[--table-surface:var(--color-midnight)]"

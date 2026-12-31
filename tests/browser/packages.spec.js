@@ -179,10 +179,7 @@ test('all ten plans and their comparison are available with JavaScript disabled'
     }
   }
   const generic = new URL(
-    await page
-      .getByRole('main')
-      .getByRole('link', { name: 'Book a meeting on WhatsApp' })
-      .getAttribute('href'),
+    await page.getByRole('main').getByRole('link', { name: 'Book a meeting' }).getAttribute('href'),
   );
   expect(generic.href).toBe(bookingHref);
   await page.close();
@@ -285,8 +282,13 @@ test('the mobile feature comparison scrolls by keyboard while row labels stay vi
   await expect(region).toHaveCSS('outline-style', 'solid');
   const column = region.getByRole('columnheader', { name: 'Feature', exact: true });
   const before = await column.evaluate((el) => el.getBoundingClientRect().left);
-  await page.keyboard.press('ArrowRight');
-  await expect.poll(() => region.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+  // WebKit can drop a key pressed while the jump to the table is still settling.
+  await expect(async () => {
+    await page.keyboard.press('ArrowRight');
+    await expect
+      .poll(() => region.evaluate((el) => el.scrollLeft), { timeout: 500 })
+      .toBeGreaterThan(0);
+  }).toPass({ timeout: 5000 });
   const after = await column.evaluate((el) => el.getBoundingClientRect().left);
   expect(Math.abs(before - after)).toBeLessThan(1);
   await region.evaluate((el) => {

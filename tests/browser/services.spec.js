@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { load } from 'cheerio';
 
-const pageTitle = 'Digital marketing services for businesses in USA';
+const pageTitle = 'Digital marketing services for businesses in the USA';
 const intro =
-  'SK Visual Studio helps businesses in the USA attract customers through branding, websites, search, social media and paid advertising that support inquiries, bookings and sales.';
+  'SK Visual Studio helps businesses in the USA attract customers through branding, websites, search, social media and paid advertising that support enquiries, bookings and sales.';
 const previewTitle = 'How we help your business grow';
 const categories = [
   [
@@ -52,8 +52,8 @@ test('each country lists at least twenty cities, with separate US state pages', 
   page,
 }) => {
   const markets = [
-    ['/', 'USA', 'Oklahoma City'],
-    ['/uk/', 'UK', 'Glasgow'],
+    ['/', 'the USA', 'Oklahoma City'],
+    ['/uk/', 'the UK', 'Glasgow'],
     ['/canada/', 'Canada', 'Barrie'],
     ['/australia/', 'Australia', 'Albury–Wodonga'],
     ['/pakistan/', 'Pakistan', 'Okara'],
@@ -71,7 +71,8 @@ test('each country lists at least twenty cities, with separate US state pages', 
     ['Florida', 'Jacksonville'],
   ]) {
     await page.goto('/services/');
-    const regions = page.getByRole('navigation', { name: 'States in USA' });
+    const regions = page.getByRole('navigation', { name: 'States in the USA' });
+    await regions.getByText('Browse all 50 states').click();
     await regions.getByRole('link', { name: state, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`/services/${state.toLowerCase()}/$`));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
@@ -90,7 +91,8 @@ test('all fifty state pages list major cities and preserve existing city routes'
 }) => {
   test.setTimeout(60_000);
   await page.goto('/services/');
-  const states = page.getByRole('navigation', { name: 'States in USA' });
+  const states = page.getByRole('navigation', { name: 'States in the USA' });
+  await states.getByText('Browse all 50 states').click();
   const links = states.getByRole('link');
   await expect(links).toHaveCount(50);
   const statePaths = await links.evaluateAll((anchors) =>
@@ -130,7 +132,7 @@ test('the Services destination presents six categories and an indexable answer',
 }) => {
   await page.goto('/services/');
   const main = page.getByRole('main');
-  await expect(page).toHaveTitle('Digital marketing services in USA | SK Visual Studio');
+  await expect(page).toHaveTitle('Digital marketing services in the USA | SK Visual Studio');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', intro);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
     'content',
@@ -192,7 +194,7 @@ test('country and city links lead to local services without JavaScript', async (
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/services\/uk\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Digital marketing services for businesses in UK',
+    'Digital marketing services for businesses in the UK',
   );
   const london = page.getByRole('link', { name: 'London', exact: true });
   await expect(london).toHaveAttribute('href', '/services/london/');
@@ -261,7 +263,8 @@ for (const width of [320, 850, 1280]) {
       );
       for (const size of sizes) {
         expect(Math.abs(size.width - sizes[0].width)).toBeLessThan(1);
-        expect(Math.abs(size.height - sizes[0].height)).toBeLessThan(1);
+        // Stacked cards on phones fit their own text instead of matching the tallest card.
+        if (width >= 640) expect(Math.abs(size.height - sizes[0].height)).toBeLessThan(1);
       }
       const details = page.getByRole('region', { name: 'How SEO, AEO and GEO work' });
       await expectCardsToFit(details.getByRole('listitem'), 3);

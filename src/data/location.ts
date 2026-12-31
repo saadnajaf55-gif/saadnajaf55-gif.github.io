@@ -31,10 +31,10 @@ export const locations: readonly [Market, ...Market[]] = [
     slug: 'usa',
     locale: 'en-US',
     description:
-      'SK Visual Studio helps businesses in the USA attract customers through branding, websites, search, social media and paid advertising that support inquiries, bookings and sales.',
-    focus: 'Get inquiries from the areas you serve',
+      'SK Visual Studio helps businesses in the USA attract customers through branding, websites, search, social media and paid advertising that support enquiries, bookings and sales.',
+    focus: 'Get enquiries from the areas you serve',
     guidance:
-      'For a business serving more than one ZIP code, show where your team travels and what customers can book in each area. Use the same coverage in your ad targeting and measure how many inquiries come from locations you can actually serve.',
+      'For a business serving more than one ZIP code, show where your team travels and what customers can book in each area. Use the same coverage in your ad targeting and measure how many enquiries come from locations you can actually serve.',
     regions: usStates,
     // U.S. Census Bureau, incorporated places, July 2025: https://www.census.gov/data/tables/time-series/demo/popest/2020s-total-cities-and-towns.html
     // Oklahoma City and Miami are also included.
@@ -51,7 +51,7 @@ export const locations: readonly [Market, ...Market[]] = [
         name: 'Los Angeles',
         slug: 'los-angeles',
         goal: 'reach customers in the neighborhoods they can serve',
-        focus: 'Qualify inquiries by service area',
+        focus: 'Qualify enquiries by service area',
         guidance:
           'If your team works on location, ask for the customer’s ZIP code and preferred date early in the quote form. Show your travel area on the landing page so customers can check availability before they enquire.',
       },
@@ -66,7 +66,7 @@ export const locations: readonly [Market, ...Market[]] = [
       {
         name: 'Houston',
         slug: 'houston',
-        goal: 'bring in qualified project inquiries and quote requests',
+        goal: 'bring in qualified project enquiries and quote requests',
         focus: 'Make project enquiries easier to assess',
         guidance:
           'For a service that requires an estimate, show the information you need before quoting, such as the property type or project size. Let customers share photos if those help your team respond with a useful estimate.',
@@ -106,7 +106,7 @@ export const locations: readonly [Market, ...Market[]] = [
       {
         name: 'Dallas',
         slug: 'dallas',
-        goal: 'bring in inquiries that match their service area',
+        goal: 'bring in enquiries that match their service area',
         focus: 'Match ad targeting to appointment coverage',
         guidance:
           'Show the ZIP codes your team serves and group ads by actual availability. Measure booked appointments by coverage area so costly campaigns can be improved.',
@@ -162,7 +162,7 @@ export const locations: readonly [Market, ...Market[]] = [
       {
         name: 'Indianapolis',
         slug: 'indianapolis',
-        goal: 'capture inquiries from customers comparing contractors',
+        goal: 'capture enquiries from customers comparing contractors',
         focus: 'Put project examples next to quote requests',
         guidance:
           'Show photos and a concise scope for completed projects you can share. Label what was included so prospects can describe similar work in a quote request.',

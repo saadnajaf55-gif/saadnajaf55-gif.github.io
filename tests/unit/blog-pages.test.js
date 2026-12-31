@@ -48,7 +48,9 @@ describe('blog pages', () => {
   it('always provides a first page, even before anything is published', () => {
     expect(paginatePosts([])).toEqual([{ number: 1, total: 1, posts: [] }]);
     expect(paginatePosts(posts)).toHaveLength(1);
-    expect(postsPerPage).toBeGreaterThan(0);
+    // Whole rows in the two and three column layouts.
+    expect(postsPerPage).toBe(12);
+    expect(postsPerPage % 6).toBe(0);
   });
 
   it('gives each page a distinct title, heading and description', () => {

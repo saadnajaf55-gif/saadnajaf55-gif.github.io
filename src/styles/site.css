@@ -91,6 +91,19 @@
 }
 
 @layer components {
+  /* The single primary action style. Add only spacing or width utilities to it. */
+  .button-primary {
+    @apply inline-flex min-h-12 max-w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-midnight px-5 py-3 text-center font-bold text-white hover:opacity-90 disabled:cursor-default disabled:opacity-50 dark:bg-white dark:text-midnight;
+  }
+
+  /* Section headings on the page, then headings inside panels, forms and articles. */
+  .heading-section {
+    @apply text-3xl leading-tight font-bold tracking-tight text-balance;
+  }
+  .heading-panel {
+    @apply text-2xl leading-tight font-bold tracking-tight text-balance;
+  }
+
   .skip-link {
     position: absolute;
     z-index: 1;
@@ -138,9 +151,6 @@
 .package-features li > [aria-hidden='true'] {
   @apply font-bold;
 }
-.package-cta {
-  @apply flex min-h-12 items-center justify-center gap-2 rounded-md bg-midnight px-3 py-3 text-center text-sm font-bold text-white hover:opacity-90 dark:bg-white dark:text-midnight;
-}
 .package-compare {
   @apply mt-2 flex min-h-11 items-center justify-center text-sm font-bold underline underline-offset-4;
 }
@@ -157,7 +167,7 @@
   background: rgb(23 39 61 / 65%);
 }
 .cookie-panel h2 {
-  @apply mb-3 font-serif text-3xl font-semibold;
+  @apply mb-3 text-2xl leading-tight font-bold tracking-tight;
 }
 .cookie-panel button,
 .cookie-panel a,

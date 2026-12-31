@@ -218,6 +218,78 @@ test('each expanded city overview links to all six locally relevant service page
   await page.close();
 });
 
+test('clicking the submenu button keeps a menu that hover opened, then toggles it', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const disclosure = page.locator('summary[aria-label="Services submenu"]');
+  const panel = page.locator('#services-dropdown');
+  await disclosure.hover();
+  await expect(panel).toBeVisible();
+  await disclosure.click();
+  await expect(panel).toBeVisible();
+  await expect(disclosure).toHaveAttribute('aria-expanded', 'true');
+  await disclosure.click();
+  await expect(panel).toBeHidden();
+  await disclosure.click();
+  await expect(panel).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  await disclosure.click();
+  await expect(panel).toBeVisible();
+});
+
+test('a keyboard press closes a menu that hover opened', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const disclosure = page.locator('summary[aria-label="Services submenu"]');
+  await disclosure.hover();
+  await expect(page.locator('#services-dropdown')).toBeVisible();
+  await disclosure.press('Enter');
+  await expect(page.locator('#services-dropdown')).toBeHidden();
+});
+
+for (const width of [320, 768, 1024, 1440]) {
+  test(`process step numbers stay on one line at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ['branding-design/', 'branding-design/london/']) {
+      await page.goto('/services/' + path);
+      const numbers = page
+        .getByRole('region', { name: 'How we work with you' })
+        .locator('li > span');
+      await expect(numbers).toHaveText(['1.', '2.', '3.']);
+      for (const number of await numbers.all())
+        expect(
+          await number.evaluate((el) => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            return new Set([...range.getClientRects()].map(({ top }) => top)).size;
+          }),
+        ).toBe(1);
+    }
+  });
+}
+
+test('policy headings load the brand display font', async ({ page }) => {
+  for (const path of ['/privacy-policy/', '/cookie-policy/', '/terms-and-conditions/']) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCSS(
+      'font-family',
+      /Source Serif 4/,
+    );
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          [...document.fonts].some(
+            ({ family, status }) => /Source Serif 4/.test(family) && status === 'loaded',
+          ),
+        ),
+      )
+      .toBe(true);
+  }
+});
+
 test('native service disclosure works with JavaScript disabled', async ({ browser }) => {
   const page = await browser.newPage({
     javaScriptEnabled: false,

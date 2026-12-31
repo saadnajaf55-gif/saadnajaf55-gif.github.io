@@ -23,7 +23,7 @@ test('server-rendered hero shows the video still and WhatsApp booking link', asy
   );
   await expect(page.getByText('Packages from $99/month + VAT')).toBeVisible();
   await expect(page.getByText('One-time setup fee from $249 + VAT.')).toBeVisible();
-  const booking = page.getByRole('link', { name: bookingLabel, exact: true });
+  const booking = page.getByRole('main').getByRole('link', { name: bookingLabel, exact: true });
   await expect(booking).toBeVisible();
   await expect(booking).toHaveAttribute('href', bookingUrl);
   await expect(booking).toHaveAttribute('target', '_blank');
@@ -50,7 +50,7 @@ for (const colorScheme of ['light', 'dark']) {
       .route(bookingUrl, (route) => route.fulfill({ body: 'Booking link reached' }));
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
-    const booking = page.getByRole('link', { name: bookingLabel, exact: true });
+    const booking = page.getByRole('main').getByRole('link', { name: bookingLabel, exact: true });
     const packages = page.getByRole('link', { name: 'Explore our packages' });
     await expect(booking).toHaveAttribute('href', bookingUrl);
     await booking.hover();
@@ -78,7 +78,7 @@ for (const colorScheme of ['light', 'dark']) {
 
     await checkFit();
     await page.addStyleTag({
-      content: '.primary { letter-spacing: 0.12em; word-spacing: 0.16em; }',
+      content: '.button-primary { letter-spacing: 0.12em; word-spacing: 0.16em; }',
     });
     await checkFit();
 

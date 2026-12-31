@@ -1,11 +1,11 @@
 ---
+import BookingButton from '../components/BookingButton.astro';
 import '@fontsource/manrope/latin-400.css';
 import '@fontsource/source-serif-4/latin-600.css';
 import headingFont from '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2?no-inline';
 import SiteLayout from './SiteLayout.astro';
 import ServicePackages from '../components/ServicePackages.astro';
 import ServiceHero from '../components/ServiceHero.astro';
-import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { services } from '../data/services.js';
 import { serviceDetails } from '../data/service-details.js';
 import { locationHref } from '../data/location';
@@ -14,8 +14,8 @@ import {
   marketsForService,
   type ServiceLocationPage,
 } from '../lib/service-markets';
+import { placeInText } from '../lib/place.js';
 import { serviceHref, serviceLocationHref, servicesHref } from '../data/navigation.js';
-import { bookingHref } from '../data/booking.js';
 
 interface Props {
   service: (typeof services)[number];
@@ -118,6 +118,7 @@ const faqs = local?.entry.faqs ?? detail.faqs;
         local && (
           <p class="mt-4 text-sm font-bold">
             Available remotely for businesses in{' '}
+            {local.type === 'Country' && placeInText(local.area.name) !== local.area.name && 'the '}
             <span data-service-area={local.type}>{local.area.name}</span>
             {local.type !== 'Country' && (
               <>
@@ -128,23 +129,17 @@ const faqs = local?.entry.faqs ?? detail.faqs;
           </p>
         )
       }
-      <a
-        href={bookingHref}
-        data-booking-trigger
-        data-booking-context={`${service.name}${local ? ` in ${local.area.name}` : ''}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-describedby="service-whatsapp-note"
-        class="mt-6 inline-flex min-h-12 items-center gap-2 rounded-md bg-midnight px-5 py-3 font-bold text-white hover:opacity-90 dark:bg-white dark:text-midnight"
-        ><WhatsAppIcon /> Book a consultation</a
-      >
-      <span id="service-whatsapp-note" class="sr-only">Opens WhatsApp in a new tab.</span>
+      <BookingButton
+        id="service"
+        class="mt-6"
+        context={`${service.name}${local ? ` in ${placeInText(local.area.name)}` : ''}`}
+      />
       <section
         slot="benefits"
         aria-labelledby="service-benefits"
         class="rounded-2xl border border-current/20 bg-paper p-6 sm:p-8 dark:bg-white/5"
       >
-        <h2 id="service-benefits" class="text-2xl font-bold">How this helps your business</h2>
+        <h2 id="service-benefits" class="heading-panel">How this helps your business</h2>
         <ul role="list" class="mt-5 space-y-4">
           {
             detail.benefits.map((benefit) => (
@@ -158,13 +153,12 @@ const faqs = local?.entry.faqs ?? detail.faqs;
       </section>
     </ServiceHero>
     <section aria-labelledby="service-deliverables" class="mt-12 border-t border-current/20 pt-7">
-      <h2 id="service-deliverables" class="text-3xl font-bold tracking-tight">
-        What we can help with
-      </h2>
-      <ul role="list" class="mt-5 grid gap-3 sm:grid-cols-2">
+      <h2 id="service-deliverables" class="heading-section">What we can help with</h2>
+      <ul role="list" class="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-2">
         {
           detail.deliverables.map((item) => (
-            <li class="rounded-xl border border-current/20 p-5 font-bold leading-relaxed">
+            <li class="flex min-w-0 gap-3 font-bold leading-relaxed">
+              <span aria-hidden="true" class="mt-2 size-2 shrink-0 bg-coral" />
               {item}
             </li>
           ))
@@ -174,8 +168,8 @@ const faqs = local?.entry.faqs ?? detail.faqs;
     {
       local && (
         <section aria-labelledby="local-context" class="mt-12 border-t border-current/20 pt-7">
-          <h2 id="local-context" class="text-3xl font-bold tracking-tight text-balance">
-            What matters for businesses in {local.area.name}
+          <h2 id="local-context" class="heading-section">
+            What matters for businesses in {placeInText(local.area.name)}
           </h2>
           <p class="mt-4 max-w-[75ch] leading-relaxed">{local.entry.context}</p>
           <h3 class="mt-6 text-xl font-bold">What we would prioritise</h3>
@@ -203,7 +197,7 @@ const faqs = local?.entry.faqs ?? detail.faqs;
                 href={locationHref(local.area.slug)}
                 class="font-bold underline underline-offset-4"
               >
-                More marketing guidance for {local.area.name}
+                More marketing guidance for {placeInText(local.area.name)}
               </a>
             </p>
           )}
@@ -211,9 +205,7 @@ const faqs = local?.entry.faqs ?? detail.faqs;
       )
     }
     <section aria-labelledby="service-audiences" class="mt-12 border-t border-current/20 pt-7">
-      <h2 id="service-audiences" class="text-3xl font-bold tracking-tight">
-        Who this service is for
-      </h2>
+      <h2 id="service-audiences" class="heading-section">Who this service is for</h2>
       <ul role="list" class="mt-5 grid gap-3 sm:grid-cols-3">
         {
           detail.audiences.map((audience) => (
@@ -225,12 +217,12 @@ const faqs = local?.entry.faqs ?? detail.faqs;
       </ul>
     </section>
     <section aria-labelledby="service-process" class="mt-12 border-t border-current/20 pt-7">
-      <h2 id="service-process" class="text-3xl font-bold tracking-tight">How we work with you</h2>
+      <h2 id="service-process" class="heading-section">How we work with you</h2>
       <ol class="mt-5 grid gap-4 sm:grid-cols-3" role="list">
         {
           detail.process.map((step, index) => (
-            <li class="flex min-w-0 gap-3 rounded-xl border border-current/20 p-5 leading-relaxed">
-              <span class="font-bold">{index + 1}.</span>
+            <li class="flex min-w-0 gap-3 rounded-xl bg-paper p-5 leading-relaxed dark:bg-white/5">
+              <span class="shrink-0 font-bold">{index + 1}.</span>
               {step}
             </li>
           ))
@@ -239,7 +231,7 @@ const faqs = local?.entry.faqs ?? detail.faqs;
     </section>
     <ServicePackages id={service.id} />
     <section aria-labelledby="service-faq" class="mt-12 border-t border-current/20 pt-7">
-      <h2 id="service-faq" class="text-3xl font-bold tracking-tight">Frequently asked questions</h2>
+      <h2 id="service-faq" class="heading-section">Frequently asked questions</h2>
       <div class="mt-5 divide-y divide-current/20 border-y border-current/20">
         {
           faqs.map(({ question, answer }) => (
@@ -256,7 +248,7 @@ const faqs = local?.entry.faqs ?? detail.faqs;
       </div>
     </section>
     <section aria-labelledby="service-related" class="mt-12 border-t border-current/20 pt-7">
-      <h2 id="service-related" class="text-3xl font-bold tracking-tight">Related services</h2>
+      <h2 id="service-related" class="heading-section">Related services</h2>
       <ul role="list" class="mt-5 flex flex-wrap gap-x-6 gap-y-2">
         {
           related.map(({ id, name }) => {
@@ -280,7 +272,7 @@ const faqs = local?.entry.faqs ?? detail.faqs;
       </ul>
     </section>
     <section aria-labelledby="service-locations" class="mt-12 border-t border-current/20 pt-7">
-      <h2 id="service-locations" class="text-3xl font-bold tracking-tight">Service locations</h2>
+      <h2 id="service-locations" class="heading-section">Service locations</h2>
       {
         !local && (
           <>
@@ -319,7 +311,7 @@ const faqs = local?.entry.faqs ?? detail.faqs;
             href={locationHref(local.area.slug)}
             class="mt-3 ml-4 inline-flex min-h-12 items-center font-bold underline underline-offset-4"
           >
-            All digital services in {local.area.name}
+            All digital services in {placeInText(local.area.name)}
           </a>
         )
       }
@@ -332,7 +324,7 @@ const faqs = local?.entry.faqs ?? detail.faqs;
                   href={serviceLocationHref(service.id, entry.location)}
                   class="linked-card relative flex min-h-12 items-center rounded-xl border border-current/20 p-4 font-bold underline underline-offset-4"
                 >
-                  {service.name} in {area.name}
+                  {service.name} in {placeInText(area.name)}
                 </a>
               </li>
             ))}
@@ -344,23 +336,16 @@ const faqs = local?.entry.faqs ?? detail.faqs;
       class="mt-12 rounded-2xl bg-paper p-6 sm:p-9 dark:bg-white/5"
       aria-labelledby="service-consultation"
     >
-      <h2 id="service-consultation" class="text-3xl font-bold tracking-tight text-balance">
-        Let’s discuss your business goals
-      </h2>
+      <h2 id="service-consultation" class="heading-panel">Let’s discuss your business goals</h2>
       <p class="mt-3 max-w-[65ch] leading-relaxed">
         Tell us about your business, the customers you want to reach and the support you need. We
         can help you choose an appropriate next step.
       </p>
-      <a
-        href={bookingHref}
-        data-booking-trigger
-        data-booking-context={`${service.name}${local ? ` in ${local.area.name}` : ''}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-describedby="service-whatsapp-note"
-        class="mt-5 inline-flex min-h-12 items-center gap-2 rounded-md bg-midnight px-5 py-3 font-bold text-white hover:opacity-90 dark:bg-white dark:text-midnight"
-        ><WhatsAppIcon /> Book a consultation</a
-      >
+      <BookingButton
+        id="service-end"
+        class="mt-5"
+        context={`${service.name}${local ? ` in ${placeInText(local.area.name)}` : ''}`}
+      />
     </section>
   </div>
 </SiteLayout>

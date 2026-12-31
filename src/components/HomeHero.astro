@@ -1,8 +1,8 @@
 ---
+import BookingButton from './BookingButton.astro';
 import '@fontsource/source-serif-4/latin-600.css';
 import '@fontsource/manrope/latin-400.css';
 import CampaignPreview from './CampaignPreview.astro';
-import { bookingHref } from '../data/booking.js';
 import { brandTagline } from '../data/brand.js';
 import { packagesHref } from '../data/navigation.js';
 import { money, startingPrice } from '../data/packages.js';
@@ -17,19 +17,9 @@ const { answer } = Astro.props;
     <p class="price">Packages from <strong>{money(startingPrice.monthly)}/month + VAT</strong></p>
     <p class="setup-price">One-time setup fee from {money(startingPrice.setup)} + VAT.</p>
     <div class="actions">
-      <a
-        class="primary bg-midnight text-white dark:bg-white dark:text-midnight"
-        href={bookingHref}
-        data-booking-trigger
-        target="_blank"
-        rel="noopener"
-        aria-describedby="hero-booking-target"
-      >
-        Book a meeting
-      </a>
-      <a href={packagesHref}>Explore our packages <span aria-hidden="true">↗</span></a>
+      <BookingButton id="hero" />
+      <a href={packagesHref}>Explore our packages <span aria-hidden="true">→</span></a>
     </div>
-    <span id="hero-booking-target" class="sr-only">Opens WhatsApp in a new tab.</span>
   </div>
   <CampaignPreview />
 </section>
@@ -87,18 +77,11 @@ const { answer } = Astro.props;
     align-items: center;
     gap: 0.45em;
   }
-  .primary {
-    padding: 0.65rem 1rem;
-    border-radius: 0.4rem;
-    max-inline-size: 100%;
-    cursor: pointer;
-    text-decoration: none;
-  }
-  .actions a:not(.primary) {
+  .actions a {
     text-decoration: underline;
     text-underline-offset: 0.28em;
   }
-  .actions a:not(.primary):hover {
+  .actions a:hover {
     text-decoration-thickness: 2px;
   }
 </style>

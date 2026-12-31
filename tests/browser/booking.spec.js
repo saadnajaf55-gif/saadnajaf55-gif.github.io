@@ -7,10 +7,10 @@ import { endpoint, mockEnquiries, submitLabel } from './enquiry-helper.js';
 const targets = [
   ['/', 'main', 'Book a meeting', 1],
   ['/services/london/', 'main', 'Book a meeting', 1],
-  ['/services/branding-design/london/', 'main', 'Book a consultation', 2],
-  ['/services/branding-design/', 'main', 'Book a consultation', 2],
-  ['/packages/', 'main', 'Book a meeting on WhatsApp', 1],
-  ['/blog/choose-brand-colours/', 'main', 'Book a consultation', 1],
+  ['/services/branding-design/london/', 'main', 'Book a meeting', 2],
+  ['/services/branding-design/', 'main', 'Book a meeting', 2],
+  ['/packages/', 'main', 'Book a meeting', 1],
+  ['/blog/choose-brand-colours/', 'main', 'Book a meeting', 1],
   ['/contact/', 'footer', 'Book a meeting', 1],
 ];
 
@@ -47,7 +47,7 @@ for (const colorScheme of ['light', 'dark']) {
     const app = backend();
     const submissions = await mockEnquiries(page, app.submit);
     await page.goto('/services/branding-design/london/');
-    await page.getByRole('main').getByRole('link', { name: 'Book a consultation' }).first().click();
+    await page.getByRole('main').getByRole('link', { name: 'Book a meeting' }).first().click();
     const dialog = page.getByRole('dialog', { name: 'Book a meeting' });
     await dialog.locator('form').evaluate((form, url) => (form.dataset.enquiryUrl = url), endpoint);
     const send = dialog.getByRole('button', { name: submitLabel });

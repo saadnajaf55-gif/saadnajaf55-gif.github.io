@@ -207,9 +207,12 @@ import ServicesMenu from './ServicesMenu.astro';
   .menu-toggle[aria-expanded='true'] .bars {
     display: none;
   }
-  @media (width < 44rem) {
+  @media (width < 52rem) {
     .header-row {
       grid-template-columns: 1fr auto auto;
+    }
+    .brand-name {
+      font-size: clamp(0.75rem, 3.75vw, 1.125rem);
     }
     nav {
       grid-column: 1 / -1;
@@ -263,6 +266,6 @@ import ServicesMenu from './ServicesMenu.astro';
     document.addEventListener('click', (event) => {
       if (event.target instanceof Element && !event.target.closest('header')) close();
     });
-    window.matchMedia('(min-width: 44rem)').addEventListener('change', close);
+    window.matchMedia('(min-width: 52rem)').addEventListener('change', close);
   }
 </script>

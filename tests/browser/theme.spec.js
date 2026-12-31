@@ -12,10 +12,18 @@ async function expectTheme(page, dark) {
   );
 }
 
-test('the home page keeps a top-right sun button', async ({ page }) => {
+test('the home page keeps a top-right theme button that shows the current theme', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
   const button = themeButton(page);
-  await expect(button.locator('svg')).toBeVisible();
+  const icon = button.locator('svg:visible');
+  await expect(icon).toHaveAttribute('data-theme-icon', 'light');
+  await button.click();
+  await expect(icon).toHaveAttribute('data-theme-icon', 'dark');
+  await button.click();
+  await expect(icon).toHaveAttribute('data-theme-icon', 'light');
 
   for (const width of [1280, 375]) {
     await page.setViewportSize({ width, height: 720 });

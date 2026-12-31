@@ -6,7 +6,7 @@ import { checkPerformance } from '../../scripts/quality.mjs';
 for (const [width, colorScheme] of [
   [320, 'light'],
   [320, 'dark'],
-  [704, 'dark'],
+  [832, 'dark'],
   [1280, 'light'],
 ]) {
   test(
@@ -16,7 +16,7 @@ for (const [width, colorScheme] of [
       await page.setViewportSize({ width, height: 850 });
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
       await page.goto('/');
-      if (width < 704) await page.getByRole('button', { name: 'Menu', exact: true }).click();
+      if (width < 832) await page.getByRole('button', { name: 'Menu', exact: true }).click();
       const toggle = page.getByRole('button', { name: 'Services submenu', exact: true });
       await toggle.focus();
       await page.keyboard.press('Enter');
@@ -67,3 +67,25 @@ test(
     await checkAccessibility(page, info);
   },
 );
+
+for (const [width, colorScheme] of [
+  [320, 'dark'],
+  [1280, 'light'],
+]) {
+  test(
+    `/services/ at ${width}px opened US states list is accessible in ${colorScheme}`,
+    { tag: '@keyboard' },
+    async ({ page }, info) => {
+      test.skip(info.project.name === 'fixture', 'The fixture has no market pages.');
+      await page.setViewportSize({ width, height: 850 });
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await page.goto('/services/');
+      const toggle = page.getByText('Browse all 50 states');
+      expect((await toggle.boundingBox()).height).toBeGreaterThanOrEqual(44);
+      await toggle.focus();
+      await page.keyboard.press('Enter');
+      await expect(page.getByRole('link', { name: 'Wyoming', exact: true })).toBeVisible();
+      await checkAccessibility(page, info);
+    },
+  );
+}

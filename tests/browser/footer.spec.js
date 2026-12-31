@@ -110,6 +110,10 @@ for (const width of [320, 639, 640, 768, 1023, 1024, 1280]) {
       .getByRole('navigation', { name: 'Social media' })
       .locator('[aria-hidden="true"]');
     await expect(footer.locator('img:visible')).toHaveAttribute('src', /symbol-for-light/);
+    const meeting = await footer.getByRole('link', { name: 'Book a meeting' }).boundingBox();
+    const contact = await footer.getByRole('link', { name: 'Contact page' }).boundingBox();
+    expect(contact.y).toBeGreaterThanOrEqual(meeting.y + meeting.height);
+    expect(contact.x).toBeCloseTo(meeting.x, 0);
     for (const icon of await socialIcons.all()) {
       await expect(icon).toHaveCSS('background-color', 'rgb(23, 39, 61)');
       const link = icon.locator('..');

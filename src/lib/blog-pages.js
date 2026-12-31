@@ -1,8 +1,8 @@
 import { blogDescription } from './blog-posts.js';
 import { siteName } from './search.js';
 
-// Divides evenly into the two and three column layouts and keeps each page well under 100 KiB.
-export const postsPerPage = 24;
+// Divides evenly into the two and three column layouts and keeps mobile pages short.
+export const postsPerPage = 12;
 
 /** @param {number} number */
 export function blogPageURL(number) {

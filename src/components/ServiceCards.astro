@@ -1,5 +1,6 @@
 ---
 import '@fontsource/manrope/latin-400.css';
+import { placeInText } from '../lib/place.js';
 import { serviceHref, serviceLocationHref } from '../data/navigation.js';
 
 interface Props {
@@ -17,14 +18,14 @@ const { services, heading: Heading, equalHeight, linkToServices, location } = As
   role="list"
   class:list={[
     'grid gap-4 font-sans sm:grid-cols-2 lg:grid-cols-3',
-    { 'auto-rows-fr': equalHeight },
+    { 'sm:auto-rows-fr': equalHeight },
   ]}
 >
   {
     services.map(({ id, name, expandedName, description }) => (
       <li
         class:list={[
-          'min-w-0 rounded-2xl border border-midnight/15 bg-paper p-5 sm:p-7 dark:border-white/20 dark:bg-white/5',
+          'min-w-0 rounded-2xl border border-midnight/15 bg-paper p-5 sm:max-lg:last:odd:col-span-2 sm:p-7 dark:border-white/20 dark:bg-white/5',
           { 'linked-card relative': linkToServices },
         ]}
       >
@@ -32,7 +33,7 @@ const { services, heading: Heading, equalHeight, linkToServices, location } = As
           {linkToServices ? (
             <a
               href={location ? serviceLocationHref(id, location.slug) : serviceHref(id)}
-              aria-label={location ? `${name} in ${location.name}` : undefined}
+              aria-label={location ? `${name} in ${placeInText(location.name)}` : undefined}
               class="after:absolute after:inset-0 after:rounded-2xl underline decoration-current/40 underline-offset-4 hover:decoration-current focus-visible:decoration-current"
             >
               {expandedName ? (

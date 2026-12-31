@@ -1,14 +1,13 @@
 ---
+import BookingButton from '../components/BookingButton.astro';
 import '@fontsource/source-serif-4/latin-600.css';
 import '@fontsource/manrope/latin-400.css';
 import PackageEnquiry from '../components/PackageEnquiry.astro';
 import PackageCard from '../components/PackageCard.astro';
 import PackageComparison from '../components/PackageComparison.astro';
-import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { categories, defaultCategory, money, startingPrice } from '../data/packages.js';
 import { packageFaq } from '../data/package-faq.js';
-import { bookingHref } from '../data/booking.js';
 import { servicesHref } from '../data/navigation.js';
 
 const title = `Digital Marketing & Website Packages from ${money(startingPrice.monthly)} | SK Visual Studio`;
@@ -58,14 +57,13 @@ const panels = [
             href={`#${category.id}`}
             data-category={category.id}
             aria-current={category.id === defaultCategory ? 'location' : undefined}
-            class="flex min-h-12 items-center justify-center rounded-lg px-3 py-2 text-center text-sm font-bold sm:text-base"
+            class="flex min-h-12 items-center justify-center rounded-lg px-3 py-2 text-center text-sm font-bold aria-[current=location]:bg-midnight aria-[current=location]:text-white sm:text-base dark:aria-[current=location]:bg-white dark:aria-[current=location]:text-midnight"
           >
             {category.name}
           </a>
         ))
       }
     </nav>
-    <p id="package-new-tab" class="sr-only">Opens WhatsApp in a new tab.</p>
 
     {
       panels.map((category) => (
@@ -75,10 +73,7 @@ const panels = [
           aria-labelledby={`${category.id}-heading`}
           class="category-panel mt-7 scroll-mt-8"
         >
-          <h2
-            id={`${category.id}-heading`}
-            class="text-3xl font-bold tracking-tight text-balance sm:text-4xl"
-          >
+          <h2 id={`${category.id}-heading`} class="heading-section">
             {category.name}
           </h2>
           <p class="mt-3 max-w-[72ch] leading-relaxed">{category.description}</p>
@@ -104,9 +99,7 @@ const panels = [
     }
 
     <section class="mt-14 border-t border-current/20 pt-9" aria-labelledby="setup-heading">
-      <h2 id="setup-heading" class="text-3xl font-bold tracking-tight sm:text-4xl">
-        What does the setup fee cover?
-      </h2>
+      <h2 id="setup-heading" class="heading-section">What does the setup fee cover?</h2>
       <p class="mt-4 max-w-[70ch] leading-relaxed">
         The one-time fee covers the initial work needed to prepare your selected services. The exact
         scope depends on the package you choose.
@@ -130,9 +123,7 @@ const panels = [
     </section>
 
     <section id="faq" class="mt-14" aria-labelledby="faq-heading">
-      <h2 id="faq-heading" class="text-3xl font-bold tracking-tight sm:text-4xl">
-        Frequently asked questions
-      </h2>
+      <h2 id="faq-heading" class="heading-section">Frequently asked questions</h2>
       <div class="mt-6 divide-y divide-current/15 border-y border-current/15">
         {
           packageFaq.map(([question, answer]) => (
@@ -151,24 +142,13 @@ const panels = [
       class="mt-14 rounded-2xl bg-paper p-[clamp(1.25rem,4vw,3rem)] dark:bg-white/5"
       aria-labelledby="package-contact"
     >
-      <h2 id="package-contact" class="text-3xl font-bold tracking-tight text-balance">
-        Not sure which package is right for you?
-      </h2>
+      <h2 id="package-contact" class="heading-panel">Not sure which package is right for you?</h2>
       <p class="mt-3 max-w-[65ch] leading-relaxed">
         Tell us about your business and what you want to achieve. We'll help you choose a package
         that fits your goals and budget.
       </p>
       <div class="mt-6 flex flex-wrap items-center gap-3">
-        <a
-          href={bookingHref}
-          data-booking-trigger
-          data-booking-context="Help choosing a package"
-          target="_blank"
-          rel="noopener"
-          aria-describedby="package-new-tab"
-          class="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-md bg-midnight px-4 py-3 text-center font-bold text-white dark:bg-white dark:text-midnight"
-          ><WhatsAppIcon /> Book a meeting on WhatsApp</a
-        >
+        <BookingButton id="packages" context="Help choosing a package" />
         <a
           href={servicesHref}
           class="inline-flex min-h-12 items-center font-bold underline underline-offset-4"
@@ -228,8 +208,6 @@ const panels = [
 
 <style is:global>
   .packages-page .category-nav a[aria-current='location'] {
-    background: var(--color-midnight);
-    color: white;
     box-shadow: inset 0 -3px var(--color-coral);
   }
   .packages-page .category-nav a:not([aria-current]):hover {

@@ -5,7 +5,7 @@ const menu = (page) => page.getByRole('button', { name: 'Menu', exact: true });
 const home = (page) => page.getByRole('link', { name: 'SK Visual Studio', exact: true });
 const nav = (page) => page.getByRole('navigation', { name: 'Main' });
 
-for (const width of [320, 390, 768, 1366]) {
+for (const width of [320, 390, 768, 831, 832, 1366]) {
   test(`header at ${width}px uses the approved mark for each theme`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.emulateMedia({ colorScheme: 'light' });
@@ -22,12 +22,15 @@ for (const width of [320, 390, 768, 1366]) {
     await expect(mark).toHaveJSProperty('complete', true);
     expect(await mark.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
     expect(await mark.boundingBox()).toEqual(box);
-    if (width < 768) {
+    if (width < 832) {
       await expect(nav(page)).toBeHidden();
       await menu(page).click();
       await expect(menu(page)).toHaveAttribute('aria-expanded', 'true');
     } else {
       await expect(menu(page)).toBeHidden();
+      const name = await page.locator('[data-brand-name]').boundingBox();
+      const links = await nav(page).boundingBox();
+      expect(links.x - (name.x + name.width)).toBeGreaterThanOrEqual(24);
     }
     await expect(nav(page).getByRole('link')).toHaveText(labels);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
@@ -65,7 +68,7 @@ test('mobile menu supports keyboard dismissal, outside click and resize', async 
 test('every menu link opens its section and the symbol returns home', async ({ page }) => {
   await page.goto('/');
   for (const [label, heading] of [
-    ['Services', 'Digital marketing services for businesses in USA'],
+    ['Services', 'Digital marketing services for businesses in the USA'],
     ['Packages', 'Simple pricing for growing businesses'],
     ['Blog', 'Blog'],
     ['Contact', 'Contact SK Visual Studio'],

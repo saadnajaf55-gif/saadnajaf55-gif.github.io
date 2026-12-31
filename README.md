@@ -53,20 +53,22 @@ The pre-push hook and GitHub Actions test job run `pnpm test`. After CI unit tes
 
 The layout and testing conventions follow the FinTaxTech website. This project has its own assets, theme and dependencies.
 
-| Path                               | Responsibility                                                       |
-| ---------------------------------- | -------------------------------------------------------------------- |
-| `src/pages/`                       | Map URLs to pages and compose layouts                                |
-| `src/layouts/SiteLayout.astro`     | Own the HTML document and restore saved preferences before paint     |
-| `src/components/SiteHeader.astro`  | Render the themed logo and responsive navigation                     |
-| `src/components/SiteFooter.astro`  | Render shared branding, navigation, service and contact information  |
-| `src/data/brand.js`                | Define the studio name, business-growth tagline and social profiles  |
-| `src/data/footer.js`               | Resolve available legal page links                                   |
-| `src/data/navigation.js`           | Define menu labels, order and routes                                 |
-| `src/components/ThemeToggle.astro` | Render the button, handle input and synchronise its accessible state |
-| `src/lib/theme.js`                 | Resolve a selection against the system preference                    |
-| `src/styles/site.css`              | Define Tailwind tokens, the dark variant and page defaults           |
-| `src/assets/brand/`                | Store the approved logo variants and favicon artwork                 |
-| `tests/unit/` and `tests/browser/` | Test logic and production browser behaviour                          |
+| Path                                 | Responsibility                                                       |
+| ------------------------------------ | -------------------------------------------------------------------- |
+| `src/pages/`                         | Map URLs to pages and compose layouts                                |
+| `src/layouts/SiteLayout.astro`       | Own the HTML document and restore saved preferences before paint     |
+| `src/components/SiteHeader.astro`    | Render the themed logo and responsive navigation                     |
+| `src/components/SiteFooter.astro`    | Render shared branding, navigation, service and contact information  |
+| `src/data/brand.js`                  | Define the studio name, business-growth tagline and social profiles  |
+| `src/data/footer.js`                 | Resolve available legal page links                                   |
+| `src/data/navigation.js`             | Define menu labels, order and routes                                 |
+| `src/components/ThemeToggle.astro`   | Render the button, handle input and synchronise its accessible state |
+| `src/components/BookingButton.astro` | Render every “Book a meeting” action with one label and style        |
+| `src/lib/place.js`                   | Add the article to country names in sentences, such as “the UK”      |
+| `src/lib/theme.js`                   | Resolve a selection against the system preference                    |
+| `src/styles/site.css`                | Define Tailwind tokens, the dark variant and page defaults           |
+| `src/assets/brand/`                  | Store the approved logo variants and favicon artwork                 |
+| `tests/unit/` and `tests/browser/`   | Test logic and production browser behaviour                          |
 
 The absence of `data-theme` on the root element means the browser follows the system, including live changes. An explicit selection sets the attribute to `light` or `dark` and saves it under `sk-visual-studio:theme`. If storage is blocked, the selection lasts for the current page. Use Tailwind's `dark:` variant for theme-specific styling.
 
@@ -103,9 +105,10 @@ The homepage, Contact page, service heroes and package enquiries submit to a pri
 
 For every design or artwork task, first check `/Users/janshair/Business Setup/Clients/sk-visual-studio/branding/final/`. The current reference is `documents/sk-visual-studio-brand-spec.json` v1.1, dated 16 December 2026. Use the current files outside the archive. Keep approved assets in `src/assets/brand/` and verify the hashes against the asset registry when updating them.
 
-All designs must support phones, tablets and laptops in both themes. At widths below 44rem the header uses a menu button with Escape dismissal. With JavaScript disabled the links remain expanded. Wider screens show the links in a row. The logo returns to the home page, and the active section is underlined.
+All designs must support phones, tablets and laptops in both themes. At widths below 52rem the header uses a menu button with Escape dismissal. With JavaScript disabled the links remain expanded. Wider screens show the links in a row. The logo returns to the home page, and the active section is underlined.
 
 - Use Midnight navy `#17273D` on white `#FFFFFF` and reverse them for dark mode. Reserve Coral `#CB543E` for accents and Warm paper `#F4F3F0` for supporting surfaces.
+- Use the shared classes in `src/styles/site.css`: `button-primary` for main actions, `heading-section` (30px) for page sections and `heading-panel` (24px) for headings inside panels, forms and articles. Reserve outlined boxes for links and use a paper fill or coral markers for plain information.
 - Use Manrope for body copy and controls, and Source Serif 4 for display headings. The site serves Manrope Latin 700 locally for navigation. Load additional licensed weights when the content needs them.
 - Use the transparent Focus Frame symbol for the header, with navy and coral on light surfaces and white and coral on dark surfaces. Allow at least 24 px visible width and one accent-square width of clear space. Use the dedicated SVG favicon with its ICO fallback.
 - Keep the full logo and “Driving Value Through Visuals.” tagline intact wherever the full lockup is used. Allow a minimum visible width of 320 px plus one coral square of clear space on each side.
@@ -171,7 +174,7 @@ Articles use Astro Content Collections with Markdown in `src/content/blog/` and 
 
 Keep `draft: true` until a real author and editor have reviewed the content. A publication requires valid metadata, a unique slug and a publication date at or before the build date. Set `draft: false` after approval. Run `pnpm test`, `pnpm deployment-check` and the focused design, accessibility and performance commands for `/blog/` and the affected article route. Use `pnpm fixture-check` to validate the populated blog templates without introducing test articles into the live site. A scheduled article becomes public only after an eligible build.
 
-The blog lists 24 articles per page, newest first. `/blog/` holds the newest and earlier ones continue at `/blog/page/2/` onwards, so each page stays within the HTML budget as the blog grows. `src/lib/blog-pages.js` sets the page size and routes, and the build checks that every published article is listed once. The blog index automatically becomes indexable when the first eligible article is published. Article routes, RSS at `/rss.xml`, sitemap and llms.txt use the same publication selection.
+The blog lists 12 articles per page, newest first. `/blog/` holds the newest and earlier ones continue at `/blog/page/2/` onwards, so each page stays short on mobile and within the HTML budget as the blog grows. `src/lib/blog-pages.js` sets the page size and routes, and the build checks that every published article is listed once. The blog index automatically becomes indexable when the first eligible article is published. Article routes, RSS at `/rss.xml`, sitemap and llms.txt use the same publication selection.
 
 Every feature goes through an automated build check and a human review of the content. These are project requirements for SEO, AEO and GEO. They cannot guarantee rankings, featured answers or citations.
 

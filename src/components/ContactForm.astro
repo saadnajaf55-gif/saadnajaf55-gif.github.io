@@ -21,10 +21,7 @@ const { heading: Heading = 'h2', hero = false, packageForm = false, service } = 
   method="post"
   class="rounded-2xl border border-current/15 bg-paper p-5 sm:p-8 dark:bg-white/5"
 >
-  <Heading
-    id="contact-form-title"
-    class:list={['text-2xl font-bold tracking-tight', !hero && 'sm:text-3xl']}
-  >
+  <Heading id="contact-form-title" class="heading-panel">
     {
       packageForm
         ? 'Enquire about a package'
@@ -107,12 +104,7 @@ const { heading: Heading = 'h2', hero = false, packageForm = false, service } = 
       </p>
     </div>
     <div class="sm:col-span-2">
-      <button
-        type="submit"
-        class="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-midnight px-6 py-3 font-bold text-white hover:opacity-90 disabled:cursor-default disabled:opacity-50 sm:w-auto dark:bg-white dark:text-midnight"
-      >
-        Send enquiry
-      </button>
+      <button type="submit" class="button-primary w-full sm:w-auto"> Send enquiry </button>
       <p class="mt-3 text-sm leading-relaxed">
         Once your enquiry is saved, you can follow up on WhatsApp for a quick response. We use your
         details to respond. <a

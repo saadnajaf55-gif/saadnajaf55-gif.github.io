@@ -4,6 +4,7 @@ import { serviceDetails } from '../data/service-details.js';
 import { marketAvailability, type ServiceLocation } from '../data/service-locations.js';
 import { serviceLocationGuidance } from '../data/service-location-guidance.js';
 import { serviceLocationHref } from '../data/navigation.js';
+import { placeInText } from './place.js';
 import { publishedLocationPages } from './service-pages.js';
 import { siteName } from '../data/brand.js';
 
@@ -18,24 +19,25 @@ function locationContent(
 ): LocationEntry {
   const guidance = serviceLocationGuidance[service.id];
   if (!guidance) throw new Error(`Missing location guidance for ${service.id}`);
+  const place = placeInText(area.name);
   const goal = 'goal' in area ? area.goal : guidance.outcome;
   return {
     service: service.id,
     market: market.slug,
     location: area.slug,
     published: true,
-    title: `${service.name} in ${area.name} | ${siteName}`,
-    headline: `${service.name} for businesses in ${area.name}`,
-    description: `${siteName} provides remote ${guidance.offer} for businesses in ${area.name} to help them ${goal}.`,
+    title: `${service.name} in ${place} | ${siteName}`,
+    headline: `${service.name} for businesses in ${place}`,
+    description: `${siteName} provides remote ${guidance.offer} for businesses in ${place} to help them ${goal}.`,
     context: `${area.guidance} ${guidance.context}`,
     priorities: [area.focus, ...guidance.priorities],
     examples: [
-      `A business in ${area.name} looking to ${goal} could ${guidance.example}.`,
+      `A business in ${place} looking to ${goal} could ${guidance.example}.`,
       guidance.secondExample,
     ],
     faqs: [
       {
-        question: `Can you work with my business in ${area.name} remotely?`,
+        question: `Can you work with my business in ${place} remotely?`,
         answer: `Yes. We provide ${guidance.offer} remotely, using your approved business information and agreed project requirements. We coordinate communication and feedback online.`,
       },
       ...serviceDetails[service.id].faqs,

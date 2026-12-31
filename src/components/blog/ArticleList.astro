@@ -7,12 +7,15 @@ interface Props {
   prioritiseFirst?: boolean;
 }
 const { posts, heading = 'h2', prioritiseFirst = false } = Astro.props;
+// On tablets an odd last card fills its row, with its image beside the text.
+const fillRow =
+  'sm:max-lg:last:odd:col-span-2 sm:max-lg:last:odd:[&>article]:flex-row sm:max-lg:last:odd:[&_img]:w-1/2';
 ---
 
 <ul role="list" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
   {
     posts.map((post, index) => (
-      <li class="min-w-0">
+      <li class:list={['min-w-0', fillRow]}>
         <ArticleCard {post} {heading} priority={prioritiseFirst && index === 0} />
       </li>
     ))

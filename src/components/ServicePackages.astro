@@ -1,5 +1,5 @@
 ---
-import { servicePackages } from '../lib/service-pages.js';
+import { servicePackageGroups } from '../lib/service-pages.js';
 import { serviceDetails } from '../data/service-details.js';
 import { packagesHref } from '../data/navigation.js';
 import { featureSummary } from '../data/package-features.js';
@@ -9,58 +9,67 @@ interface Props {
   id?: string;
 }
 const { id } = Astro.props;
-const plans = servicePackages(id);
+const groups = servicePackageGroups(id);
 const detail = id ? serviceDetails[id] : undefined;
+// Columns follow the group size so that no card is left alone on a row.
+const columns = (count: number) =>
+  count === 4 ? 'min-[74rem]:grid-cols-4' : count === 3 ? 'lg:grid-cols-3' : '';
 ---
 
 <section aria-labelledby="service-packages" class="mt-12 border-t border-current/20 pt-7">
-  <h2 id="service-packages" class="text-3xl font-bold tracking-tight">
+  <h2 id="service-packages" class="heading-section">
     {id ? 'Relevant packages' : 'Our packages'}
   </h2>
   {detail && <p class="mt-3 max-w-[70ch] leading-relaxed">{detail.packageNote}</p>}
-  <ul role="list" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    {
-      plans.map(({ category, plan }) => (
-        <li
-          data-service-package
-          class="linked-card relative flex min-w-0 flex-col rounded-2xl border border-current/20 bg-paper p-5 sm:p-6 dark:bg-white/5"
-        >
-          <h3 class="text-xl font-bold">
-            {category.name} {plan.name}
-          </h3>
-          <p class="mt-4">
-            <strong class="font-serif text-4xl font-semibold">{money(plan.monthly)}</strong>{' '}
-            <span class="text-sm font-bold">/ month + VAT</span>
-          </p>
-          <p class="mt-2 text-sm">
-            One-time setup fee of <strong>{money(plan.setup)} + VAT</strong>
-          </p>
-          <p class="mt-4 leading-relaxed">{plan.description}</p>
-          {detail && (
-            <p class="mt-3 text-sm font-bold">
-              {detail.packageFeatures
-                .filter((key) => plan.features[key])
-                .map((key) => featureSummary(key, plan.features[key]))
-                .join(' · ')}
-            </p>
-          )}
-          <a
-            href={`${packagesHref}#${packageId(category.id, plan.name)}`}
-            class="mt-auto flex min-h-12 items-center gap-2 pt-4 font-bold underline underline-offset-4 after:absolute after:inset-0 after:rounded-2xl"
-          >
-            View package{' '}
-            <>
-              <span class="sr-only">
-                {' '}
-                — {category.name} {plan.name}
-              </span>
-              <span aria-hidden="true">→</span>
-            </>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+  {
+    groups.map(({ category, plans }) => (
+      <div data-service-package-group>
+        <h3 class="mt-8 text-xl font-bold">{category.name}</h3>
+        <ul role="list" class:list={['mt-4 grid gap-4 sm:grid-cols-2', columns(plans.length)]}>
+          {plans.map((plan) => (
+            <li
+              data-service-package
+              class:list={[
+                'linked-card relative flex min-w-0 flex-col rounded-2xl border border-current/20 bg-paper p-5 sm:p-6 dark:bg-white/5',
+                { 'sm:max-lg:last:odd:col-span-2': plans.length === 3 },
+              ]}
+            >
+              <h4 class="text-lg font-bold">{plan.name}</h4>
+              <p class="mt-3">
+                <strong class="font-serif text-4xl font-semibold">{money(plan.monthly)}</strong>{' '}
+                <span class="text-sm font-bold">/ month + VAT</span>
+              </p>
+              <p class="mt-2 text-sm">
+                One-time setup fee of <strong>{money(plan.setup)} + VAT</strong>
+              </p>
+              <p class="mt-4 leading-relaxed">{plan.description}</p>
+              {detail && (
+                <p class="mt-3 text-sm font-bold">
+                  {detail.packageFeatures
+                    .filter((key) => plan.features[key])
+                    .map((key) => featureSummary(key, plan.features[key]))
+                    .join(' · ')}
+                </p>
+              )}
+              <a
+                href={`${packagesHref}#${packageId(category.id, plan.name)}`}
+                class="mt-auto flex min-h-12 items-center gap-2 pt-4 font-bold underline underline-offset-4 after:absolute after:inset-0 after:rounded-2xl"
+              >
+                View package{' '}
+                <>
+                  <span class="sr-only">
+                    {' '}
+                    — {category.name} {plan.name}
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
   <a
     href={packagesHref}
     class="mt-4 inline-flex min-h-12 items-center font-bold underline underline-offset-4"

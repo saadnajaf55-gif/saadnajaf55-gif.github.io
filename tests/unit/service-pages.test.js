@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { services } from '../../src/data/services.js';
 import { serviceDetails } from '../../src/data/service-details.js';
 import { serviceLocationEntries, marketAvailability } from '../../src/data/service-locations.js';
-import { publishedLocationPages, servicePackages } from '../../src/lib/service-pages.js';
+import {
+  publishedLocationPages,
+  servicePackageGroups,
+  servicePackages,
+} from '../../src/lib/service-pages.js';
 import { serviceHref, serviceLocationHref } from '../../src/data/navigation.js';
 import { locations } from '../../src/data/location';
 import { serviceLocationPage, serviceLocations } from '../../src/lib/service-markets';
@@ -36,6 +40,21 @@ describe('service publication', () => {
     ]);
     expect(ids('seo-ai-search')).toEqual([...web.slice(1), ...bundle.slice(1)]);
   });
+  it('groups the matching packages by category without losing or reordering any', () => {
+    for (const id of [undefined, ...services.map(({ id }) => id)]) {
+      const groups = servicePackageGroups(id);
+      expect(groups.every(({ plans }) => plans.length > 0)).toBe(true);
+      expect(
+        groups.flatMap(({ category, plans }) => plans.map((plan) => ({ category, plan }))),
+      ).toEqual(servicePackages(id));
+    }
+    expect(servicePackageGroups().map(({ plans }) => plans.length)).toEqual([3, 3, 4]);
+    expect(servicePackageGroups('seo-ai-search').map(({ category }) => category.name)).toEqual([
+      'Web Development',
+      'All-in-One',
+    ]);
+  });
+
   it('has details and applicable package prices for every service', () => {
     expect(Object.keys(serviceDetails).sort()).toEqual(services.map(({ id }) => id).sort());
     for (const { id } of services) {

@@ -9,8 +9,8 @@ export const usStates: readonly Region[] = [
   {
     name: 'Alabama',
     slug: 'alabama',
-    goal: 'earn stronger inquiries from the communities they cover',
-    focus: 'Use county coverage to qualify local inquiries',
+    goal: 'earn stronger enquiries from the communities they cover',
+    focus: 'Use county coverage to qualify local enquiries',
     guidance:
       'For on-site services, list the counties you regularly cover and any travel charges. Ask for the customer’s ZIP code before they spend time describing the job.',
     cities: [
@@ -69,10 +69,10 @@ export const usStates: readonly Region[] = [
   {
     name: 'California',
     slug: 'california',
-    goal: 'reach customers in the cities they serve and track the inquiries each campaign generates',
+    goal: 'reach customers in the cities they serve and track the enquiries each campaign generates',
     focus: 'Build campaigns around the California cities you serve',
     guidance:
-      'Group ads by actual service area. If your business covers more than one region, give visitors the right branch, local inventory or booking calendar from the first click. Compare confirmed inquiries by city before moving budget between campaigns.',
+      'Group ads by actual service area. If your business covers more than one region, give visitors the right branch, local inventory or booking calendar from the first click. Compare confirmed enquiries by city before moving budget between campaigns.',
     cities: [
       { name: 'Los Angeles', slug: 'los-angeles' },
       { name: 'San Diego', slug: 'san-diego' },
@@ -144,10 +144,10 @@ export const usStates: readonly Region[] = [
   {
     name: 'Georgia',
     slug: 'georgia',
-    goal: 'receive inquiries from buyers who can use their services',
+    goal: 'receive enquiries from buyers who can use their services',
     focus: 'Tie each campaign to the area your team actually serves',
     guidance:
-      'If your team quotes work in several cities, track which inquiries are accepted by location. Adjust coverage or ad spend from actual job data so customers see offers relevant to them.',
+      'If your team quotes work in several cities, track which enquiries are accepted by location. Adjust coverage or ad spend from actual job data so customers see offers relevant to them.',
     cities: [
       { name: 'Atlanta' },
       { name: 'Columbus' },
@@ -399,7 +399,7 @@ export const usStates: readonly Region[] = [
   {
     name: 'Nebraska',
     slug: 'nebraska',
-    goal: 'turn project research into useful supplier and trade inquiries',
+    goal: 'turn project research into useful supplier and trade enquiries',
     focus: 'Show order quantities and lead times',
     guidance:
       'List typical quantities, available sizes and preparation time for trade orders. Offer a place to send specifications when customers need a custom quote.',
@@ -477,7 +477,7 @@ export const usStates: readonly Region[] = [
     goal: 'reach the right customers across distinct local markets',
     focus: 'Segment city and statewide marketing by service coverage',
     guidance:
-      'If you serve several regions, group offers by city and send customers to the location or coverage information relevant to them. Report inquiries and confirmed bookings by region.',
+      'If you serve several regions, group offers by city and send customers to the location or coverage information relevant to them. Report enquiries and confirmed bookings by region.',
     cities: [
       { name: 'New York', slug: 'new-york' },
       { name: 'Buffalo' },
@@ -639,10 +639,10 @@ export const usStates: readonly Region[] = [
   {
     name: 'Texas',
     slug: 'texas',
-    goal: 'reach customers across several metros without losing track of qualified inquiries',
+    goal: 'reach customers across several metros without losing track of qualified enquiries',
     focus: 'Measure campaigns by the metro they serve',
     guidance:
-      'Group ads around each branch or crew’s coverage area. Track whether inquiries turn into jobs in that metro before using the results to adjust budgets.',
+      'Group ads around each branch or crew’s coverage area. Track whether enquiries turn into jobs in that metro before using the results to adjust budgets.',
     cities: [
       { name: 'Houston', slug: 'houston' },
       { name: 'San Antonio', slug: 'san-antonio' },

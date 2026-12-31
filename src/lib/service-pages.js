@@ -14,6 +14,16 @@ export function servicePackages(id) {
   );
 }
 
+/** The matching plans under one heading per category. Categories without a match are left out.
+ * @param {string} [id] */
+export function servicePackageGroups(id) {
+  const matches = servicePackages(id);
+  return categories.flatMap((category) => {
+    const plans = matches.filter((match) => match.category === category).map(({ plan }) => plan);
+    return plans.length ? [{ category, plans }] : [];
+  });
+}
+
 /** @param {import('../data/service-locations.js').ServiceLocation[]} [entries] */
 export function publishedLocationPages(entries = serviceLocationEntries) {
   const published = entries.filter(({ published }) => published === true);
