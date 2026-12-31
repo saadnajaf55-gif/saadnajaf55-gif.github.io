@@ -6,8 +6,36 @@ import { publishedLocationPages, servicePackages } from '../../src/lib/service-p
 import { serviceHref, serviceLocationHref } from '../../src/data/navigation.js';
 import { locations } from '../../src/data/location';
 import { serviceLocationPage, serviceLocations } from '../../src/lib/service-markets';
+import { packageId } from '../../src/lib/package-navigation.js';
 
 describe('service publication', () => {
+  it('lists all matching subscriptions once, in catalogue order', () => {
+    const web = ['web-development-starter', 'web-development-essential', 'web-development-premium'];
+    const social = [
+      'digital-marketing-starter',
+      'digital-marketing-essential',
+      'digital-marketing-premium',
+    ];
+    const bundle = [
+      'all-in-one-starter',
+      'all-in-one-essential',
+      'all-in-one-premium',
+      'all-in-one-elite',
+    ];
+    const ids = (service) =>
+      servicePackages(service).map(({ category, plan }) => packageId(category.id, plan.name));
+    expect(ids()).toEqual([...web, ...social, ...bundle]);
+    expect(ids('branding-design')).toEqual([...social, ...bundle.slice(1)]);
+    expect(ids('social-media-video')).toEqual([...social, ...bundle]);
+    expect(ids('websites-online-shops')).toEqual([...web, ...bundle]);
+    expect(ids('paid-advertising')).toEqual([...social.slice(1), ...bundle.slice(2)]);
+    expect(ids('local-marketing')).toEqual([
+      ...web.slice(1),
+      ...social.slice(1),
+      ...bundle.slice(1),
+    ]);
+    expect(ids('seo-ai-search')).toEqual([...web.slice(1), ...bundle.slice(1)]);
+  });
   it('has details and applicable package prices for every service', () => {
     expect(Object.keys(serviceDetails).sort()).toEqual(services.map(({ id }) => id).sort());
     for (const { id } of services) {

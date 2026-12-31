@@ -5,6 +5,19 @@ import { measurePage } from './measure.js';
 
 test.skip(() => test.info().project.name === 'fixture', 'The fixture has no Packages page.');
 
+test('service package keyboard focus meets mobile interaction budgets', async ({ page }, info) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  const metrics = await measurePage(page, '/services/branding-design/perth/', async () => {
+    const links = page.locator('[data-service-package] a');
+    await links.first().focus();
+    await page.keyboard.press('Tab');
+    await expect(links.nth(1)).toBeFocused();
+    await expect(links.nth(1)).toBeInViewport();
+  });
+  checkPerformance(metrics);
+  await checkAccessibility(page, info);
+});
+
 for (const [width, colorScheme] of [
   [320, 'light'],
   [320, 'dark'],

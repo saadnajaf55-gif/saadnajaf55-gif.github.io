@@ -4,14 +4,14 @@ import { serviceDetails } from '../data/service-details.js';
 import { marketAvailability, serviceLocationEntries } from '../data/service-locations.js';
 import { serviceLocationHref } from '../data/navigation.js';
 
-/** @param {string} id */
+/** @param {string} [id] */
 export function servicePackages(id) {
-  return serviceDetails[id].packages.map(({ category, plan }) => {
-    const group = categories.find(({ id }) => id === category);
-    const item = group?.plans.find(({ name }) => name === plan);
-    if (!group || !item) throw new Error(`Unknown package for service ${id}: ${category}/${plan}`);
-    return { category: group, plan: item };
-  });
+  const features = id ? serviceDetails[id].packageFeatures : [];
+  return categories.flatMap((category) =>
+    category.plans
+      .filter((plan) => !id || features.some((key) => plan.features[key]))
+      .map((plan) => ({ category, plan })),
+  );
 }
 
 /** @param {import('../data/service-locations.js').ServiceLocation[]} [entries] */

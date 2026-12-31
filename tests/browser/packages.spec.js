@@ -4,30 +4,31 @@ const heading = 'Simple pricing for growing businesses';
 import { bookingHref } from '../../src/data/booking.js';
 const categoryNav = (page) => page.getByRole('navigation', { name: 'Package categories' });
 
-test('homepage and Services feature three Starter packages with direct, accessible links', async ({
+test('the homepage features three Starter packages with direct, accessible links', async ({
   page,
   browser,
 }) => {
   const names = ['Web Development', 'Digital Marketing & Social Media', 'All-in-One'];
   const ids = ['web-development', 'digital-marketing', 'all-in-one'];
-  for (const [selected, route] of ['/', '/services/', '/services/london/'].entries()) {
-    await page.goto(route);
-    const preview = page.getByRole('region', { name: 'Get started with our packages' });
-    const cards = preview.locator('[data-starter-preview]');
-    await expect(cards).toHaveCount(3);
-    for (const [index, card] of (await cards.all()).entries()) {
-      await expect(card).toContainText(names[index]);
-      await expect(card).toContainText('$99');
-      await expect(card).toContainText('$249 + VAT');
-      await expect(card.getByRole('link')).toHaveAttribute(
-        'href',
-        `/packages/#${ids[index]}-starter`,
-      );
-    }
-    await expect(preview.getByRole('link', { name: 'View all packages' })).toHaveAttribute(
+  await page.goto('/');
+  const preview = page.getByRole('region', { name: 'Get started with our packages' });
+  const cards = preview.locator('[data-starter-preview]');
+  await expect(cards).toHaveCount(3);
+  for (const [index, card] of (await cards.all()).entries()) {
+    await expect(card).toContainText(names[index]);
+    await expect(card).toContainText('$99');
+    await expect(card).toContainText('$249 + VAT');
+    await expect(card.getByRole('link')).toHaveAttribute(
       'href',
-      '/packages/',
+      `/packages/#${ids[index]}-starter`,
     );
+  }
+  await expect(preview.getByRole('link', { name: 'View all packages' })).toHaveAttribute(
+    'href',
+    '/packages/',
+  );
+  for (const selected of [0, 1, 2]) {
+    await page.goto('/');
     const card = cards.nth(selected).getByRole('link');
     await card.focus();
     await expect(card).toHaveCSS('outline-style', 'solid');
@@ -44,6 +45,45 @@ test('homepage and Services feature three Starter packages with direct, accessib
   await noJS.locator('[data-starter-preview]').nth(1).click();
   await expect(noJS.locator('#digital-marketing-starter')).toBeInViewport();
   await noJS.close();
+});
+
+test('service overviews list the entire catalogue and open the selected plan', async ({ page }) => {
+  for (const route of ['/services/', '/services/london/']) {
+    await page.goto(route);
+    const cards = page.locator('[data-service-package]');
+    await expect(cards).toHaveCount(10);
+    await expect(cards.nth(7)).toContainText('$169');
+    await cards.last().getByRole('link').click();
+    await expect(page).toHaveURL('/packages/#all-in-one-elite');
+    await expect(page.locator('#all-in-one-elite')).toBeInViewport();
+  }
+});
+
+test('a service package card opens its exact plan from the card body or keyboard', async ({
+  page,
+}) => {
+  for (const [width, colorScheme] of [
+    [320, 'dark'],
+    [1280, 'light'],
+  ]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.emulateMedia({ colorScheme });
+    await page.goto('/services/branding-design/perth/');
+    const card = page.locator('[data-service-package]').last();
+    const link = card.getByRole('link');
+    await expect(link).toHaveAttribute('href', '/packages/#all-in-one-elite');
+    if (width === 320) {
+      await link.focus();
+      await expect(link).toHaveCSS('outline-style', 'solid');
+      await page.keyboard.press('Enter');
+    } else {
+      await card.hover();
+      await expect(card).toHaveCSS('border-top-color', 'rgb(203, 84, 62)');
+      await card.click();
+    }
+    await expect(page).toHaveURL('/packages/#all-in-one-elite');
+    await expect(page.locator('#all-in-one-elite')).toBeInViewport();
+  }
 });
 
 test('linked package and service cards use the coral hover cue and respect reduced motion', async ({

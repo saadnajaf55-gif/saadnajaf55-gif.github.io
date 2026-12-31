@@ -74,10 +74,11 @@ test('all services have dedicated indexable pages with package and location link
   await page.goto('/services/');
   const cards = page.getByRole('main').getByRole('list').first();
   for (const id of ids) await expect(cards.locator(`a[href="/services/${id}/"]`)).toBeVisible();
-  for (const id of ids) {
+  for (const [index, id] of ids.entries()) {
     await page.goto(`/services/${id}/`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     await expect(page.locator('main p[data-answer]')).toBeVisible();
+    await expect(page.locator('[data-service-package]')).toHaveCount([6, 7, 7, 4, 7, 5][index]);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       'content',
       'index, follow, max-image-preview:large',
@@ -93,6 +94,7 @@ test('all services have dedicated indexable pages with package and location link
   await link.click();
   await expect(page).toHaveURL('/services/websites-online-shops/london/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('London');
+  await expect(page.locator('[data-service-package]')).toHaveCount(7);
   const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())[
     '@graph'
   ];

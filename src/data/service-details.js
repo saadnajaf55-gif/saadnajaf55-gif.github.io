@@ -1,4 +1,4 @@
-/** @typedef {{headline:string, intro:string, deliverables:string[], benefits:string[], audiences:string[], process:string[], packages:{category:string,plan:string}[], packageNote:string, faqs:{question:string,answer:string}[], related:string[]}} ServiceDetail */
+/** @typedef {{headline:string, intro:string, deliverables:string[], benefits:string[], audiences:string[], process:string[], packageFeatures:string[], packageNote:string, faqs:{question:string,answer:string}[], related:string[]}} ServiceDetail */
 
 /** @type {Record<string, ServiceDetail>} */
 export const serviceDetails = {
@@ -27,9 +27,9 @@ export const serviceDetails = {
       'Agree a visual direction and the assets you need.',
       'Develop designs, gather feedback and prepare approved assets for their intended channels.',
     ],
-    packages: [{ category: 'digital-marketing', plan: 'Starter' }],
+    packageFeatures: ['branding'],
     packageNote:
-      'The Starter subscription includes ongoing branded social graphics. Logo, packaging and signage design are scoped and quoted separately.',
+      'These plans include branded graphics for social media. Logo, packaging and signage design are scoped and quoted separately.',
     faqs: [
       {
         question: 'Can you improve an existing brand?',
@@ -69,12 +69,9 @@ export const serviceDetails = {
       'Plan and prepare graphics and edited clips from your assets.',
       'Review, publish and improve the next content calendar using the available results.',
     ],
-    packages: [
-      { category: 'digital-marketing', plan: 'Starter' },
-      { category: 'digital-marketing', plan: 'Essential' },
-    ],
+    packageFeatures: ['posts', 'reels'],
     packageNote:
-      'Monthly allowances are set by the selected subscription. On-site photography and filming require a separate quote.',
+      'All-in-One Starter covers social posts only, with no video editing. Other plans include short videos. On-site photography and filming require a separate quote.',
     faqs: [
       {
         question: 'How are social posts counted?',
@@ -114,12 +111,9 @@ export const serviceDetails = {
       'Design and build the site with your approved content.',
       'Test the customer journey, connect agreed tools and prepare the website for launch.',
     ],
-    packages: [
-      { category: 'web-development', plan: 'Starter' },
-      { category: 'web-development', plan: 'Premium' },
-    ],
+    packageFeatures: ['pages'],
     packageNote:
-      'Starter covers a small professional website. The Premium website subscription includes ecommerce functionality and an initial product allowance.',
+      'Choose a plan by the number of pages you need. Web Development Premium and All-in-One Elite include ecommerce and initial product listings.',
     faqs: [
       {
         question: 'Can you build an online shop?',
@@ -159,10 +153,7 @@ export const serviceDetails = {
       'Prepare creative, destinations and tracking requirements.',
       'Review campaign activity and refine targeting and messages when evidence supports a change.',
     ],
-    packages: [
-      { category: 'digital-marketing', plan: 'Essential' },
-      { category: 'digital-marketing', plan: 'Premium' },
-    ],
+    packageFeatures: ['metaAds', 'googleAds'],
     packageNote:
       'Advertising management is included in applicable plans. Advertising spend is paid separately to the platform.',
     faqs: [
@@ -204,12 +195,9 @@ export const serviceDetails = {
       'Review listings and pages for gaps or inconsistencies.',
       'Agree changes and measure relevant local enquiries over time.',
     ],
-    packages: [
-      { category: 'digital-marketing', plan: 'Essential' },
-      { category: 'web-development', plan: 'Essential' },
-    ],
+    packageFeatures: ['localSeo', 'businessProfile'],
     packageNote:
-      'These subscriptions include Local SEO and Google Business Profile support. Eligibility and verification remain subject to the platform requirements.',
+      'All-in-One Essential includes Google Business Profile setup. The other plans also include local SEO. Eligibility and verification remain subject to the platform requirements.',
     faqs: [
       {
         question: 'Can you help with a Google Business Profile?',
@@ -249,12 +237,9 @@ export const serviceDetails = {
       'Prioritise technical, content and local discovery improvements.',
       'Implement agreed changes and review available search and enquiry data.',
     ],
-    packages: [
-      { category: 'web-development', plan: 'Essential' },
-      { category: 'all-in-one', plan: 'Premium' },
-    ],
+    packageFeatures: ['seo', 'aeo', 'geo'],
     packageNote:
-      'SEO, AEO and GEO are included in these plans. Starter subscriptions exclude these services.',
+      'All-in-One Essential includes basic SEO. The other plans include SEO, AEO and GEO.',
     faqs: [
       {
         question: 'What is the difference between SEO, AEO and GEO?',
