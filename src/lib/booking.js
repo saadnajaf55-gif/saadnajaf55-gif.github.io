@@ -1,5 +1,7 @@
 import { services } from '../data/services.js';
 
+const messageLimit = 600;
+
 /** @param {string} field @param {string} value */
 export function bookingFieldError(field, value) {
   const input = value.trim();
@@ -37,12 +39,17 @@ export function meetingEnquiry(fields, context = '') {
   const service = services.find(
     ({ name }) => context === name || context.startsWith(name + ' in '),
   );
+  const message = buildBookingMessage(booking, context);
   return new URLSearchParams({
     name: booking.name,
     email: booking.email,
     phone: booking.phone,
     website: '',
     service: service?.name ?? 'Not sure yet',
-    message: buildBookingMessage(booking, context),
+    // Long contact details can exceed the saved message limit. They have their own fields.
+    message:
+      message.length <= messageLimit
+        ? message
+        : message.replace(/\n\nName: .*\nEmail: .*\nPhone: .*/, '\n'),
   });
 }

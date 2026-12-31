@@ -14,6 +14,13 @@ With permission, the site uses Google Tag Manager to activate Google Analytics a
 
 Before approval, add the responsible legal identity, business and privacy contact, provider roles, actual processing countries and transfer safeguards, purpose-specific legal bases, retention and deletion schedules, relevant rights and complaint routes, effective date and update procedure. Confirm whether messages, backups and sales records have separate retention periods. Verify how requests are authenticated and answered. Review the hosting, Google and WhatsApp agreements and any other providers with access. A partner link is not evidence of a data-sharing relationship.
 
+Phase 4 did not change what the website collects or sends. The script now writes fixed error messages to the Apps Script execution log, without names, contact details, messages or spreadsheet IDs. Include these logs when reviewing retention. The owner should also decide:
+
+- Who can open the workbook. The enquiry tab sits in a shared CRM workbook, and anyone with access to that workbook can read every enquiry. A separate workbook would limit this.
+- Whether the workbook’s link sharing is restricted. Its address appeared in this public repository’s documentation and remains in the Git history. The address alone gives no access if sharing is restricted.
+- How to find and remove a person’s details on request, across the tab, the inbox, backups and any sales notes.
+- Whether the script’s access is acceptable. It asks for all of the account’s spreadsheets and permission to send mail. Google’s narrower per-file permission only covers files the script created or was given through a file picker, so it would need a different setup. No permission was added in Phase 4.
+
 ## Cookie policy review
 
 Check the live storage inventory against /cookie-policy/. Confirm actual cookie names, domains, lifetimes and renewal behaviour for each consent state. Check analytics retention and Google Ads conversion windows separately from browser expiry. The site uses a versioned consent choice, a theme setting and optional campaign, package and receipt records. Confirm whether the local record provides sufficient consent evidence. Decide whether to maintain separate evidence of policy versions and withdrawal. Test privacy signals and cross-tab changes.

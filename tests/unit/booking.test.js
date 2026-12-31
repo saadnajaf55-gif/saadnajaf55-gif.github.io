@@ -33,6 +33,27 @@ describe('meeting enquiry', () => {
     );
   });
 
+  it('stays within the saved message limit when contact details are very long', () => {
+    const data = new URLSearchParams({
+      name: 'N'.repeat(120),
+      email: 'e'.repeat(242) + '@example.com',
+      phone: '+44 123 456 789',
+      preferredTime: 'T'.repeat(120),
+    });
+    const context = 'SEO & AI Search in Newfoundland and Labrador';
+    const enquiry = meetingEnquiry(data, context);
+    expect(enquiry.get('message')).toBe(
+      [
+        'Hi SK Visual Studio! I would like to book a meeting.',
+        '',
+        'Preferred time to contact: ' + 'T'.repeat(120),
+        'Interested in: ' + context,
+      ].join('\n'),
+    );
+    expect(enquiry.get('name')).toBe(data.get('name'));
+    expect(enquiry.get('email')).toBe(data.get('email'));
+  });
+
   it('rejects whitespace, malformed email and phone numbers, while accepting international formatting', () => {
     for (const field of Object.keys(booking)) expect(bookingFieldError(field, '  ')).toBeTruthy();
     expect(bookingFieldError('email', 'alex-at-example')).toBeTruthy();

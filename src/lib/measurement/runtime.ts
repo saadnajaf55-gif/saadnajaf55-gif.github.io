@@ -103,11 +103,12 @@ function restorePackage() {
   } catch {}
 }
 
-function enquiryContext(form: 'contact' | 'meeting', service: string) {
+function enquiryContext(form: 'contact' | 'meeting', service: string, packageId: string) {
   current();
   if (Date.now() - packageTime >= 86400000) selected = {};
   campaign = currentCampaign(campaign);
-  const context = { ...page, ...selected, form, service };
+  // The package shown on the form is more specific than an earlier package click.
+  const context = { ...page, ...selected, ...packageContext('#' + packageId), form, service };
   const fields = eventData('contact_form_start', path, context);
   return JSON.stringify({
     type: form,
@@ -124,9 +125,13 @@ function enquiryContext(form: 'contact' | 'meeting', service: string) {
   });
 }
 
-export function refreshAttribution(data: URLSearchParams, form: 'contact' | 'meeting') {
+export function refreshAttribution(
+  data: URLSearchParams,
+  form: 'contact' | 'meeting',
+  packageId = '',
+) {
   if (!crm) return;
-  const value = enquiryContext(form, data.get('service') ?? '');
+  const value = enquiryContext(form, data.get('service') ?? '', packageId);
   data.set(
     'tracking',
     value.length <= 4096 ? value : JSON.stringify({ type: form, consent: 'denied' }),
@@ -255,12 +260,14 @@ export function setupMeasurement(dialog: HTMLDialogElement) {
   const active = !!path && canonical.origin === location.origin && !privacy;
   // Do not let a vendor read a personalised referrer or a query string.
   const canMeasure = active && !/[?#@]/.test(document.referrer);
-  container =
-    canMeasure && /^GTM-[A-Z0-9]{4,16}$/.test(config.dataset.measurement ?? '')
-      ? config.dataset.measurement!
-      : '';
+  const validContainer = /^GTM-[A-Z0-9]{4,16}$/.test(config.dataset.measurement ?? '');
+  container = canMeasure && validContainer ? config.dataset.measurement! : '';
   crm = config.dataset.crm === '2';
+  const configured = validContainer || crm;
   const enabled = !!container || (active && crm);
+  // Some pages, such as numbered blog pages, sit outside the measured path format. They collect
+  // nothing, but the visitor's permission and permitted campaign still apply elsewhere.
+  const unmeasured = !path && !privacy && canonical.origin === location.origin;
   const metadata = document.querySelector<HTMLElement>('[data-market], [data-service]');
   page = {
     service: metadata?.dataset.service,
@@ -386,7 +393,7 @@ export function setupMeasurement(dialog: HTMLDialogElement) {
     preferences.remove();
     manage.remove();
     settings.onclick = () => dialog.showModal();
-    cleanup(denied);
+    cleanup((unmeasured && configured && local && readChoice(local)) || denied);
     return;
   }
   dialog.addEventListener('click', (event) => {

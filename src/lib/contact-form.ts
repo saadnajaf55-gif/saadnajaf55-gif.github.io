@@ -86,7 +86,7 @@ export function enableContactForm(
 
   confirm.addEventListener('click', () => {
     if (attempt) {
-      refreshAttribution(attempt.data, formType);
+      refreshAttribution(attempt.data, formType, form.dataset.packageId);
       hostedConfirmation(attempt.endpoint, attempt.data);
     }
   });
@@ -127,7 +127,7 @@ export function enableContactForm(
       data.set('mode', 'json');
       attempt = { signature, data, endpoint };
     }
-    refreshAttribution(attempt.data, formType);
+    refreshAttribution(attempt.data, formType, form.dataset.packageId);
     pending = true;
     fields.disabled = true;
     retry.hidden = true;

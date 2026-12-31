@@ -87,6 +87,11 @@ function valid(touch: Touch | undefined, now: number, enabled: string[]) {
   };
 }
 
+// The page address keeps only the click ID, so a reload would otherwise replace the full campaign.
+function sameClick(touch: Touch, last: Touch | undefined) {
+  return clicks.some((key) => touch.params[key] && touch.params[key] === last?.params[key]);
+}
+
 export function capture(
   storage: Storage | undefined,
   url: URL,
@@ -111,7 +116,7 @@ export function capture(
   };
   const first = valid(previous?.first, now, enabled) ?? last ?? touch;
   const nonDirect = Object.keys(touch.params).length || touch.referrer;
-  const campaign = { first, last: nonDirect ? touch : last };
+  const campaign = { first, last: nonDirect && !sameClick(touch, last) ? touch : last };
   try {
     storage?.setItem(campaignKey, JSON.stringify(campaign));
   } catch {

@@ -131,6 +131,39 @@ it('retains first and last non-direct touches across internal and direct visits 
   forgetCampaign(store);
   expect(store.getItem(campaignKey)).toBeUndefined();
 });
+it('keeps the full campaign when the same click is seen again on reload', () => {
+  const store = storage();
+  const now = Date.now();
+  const page = 'https://studio.example/services/';
+  const landing = new URL(page + '?gclid=abc123&utm_campaign=summer&campaignid=42');
+  const original = capture(store, landing, 'https://google.com/', undefined, now);
+  const reload = new URL(page + '?gclid=abc123');
+  expect(capture(store, reload, '', undefined, now + 1000)).toEqual(original);
+  const next = capture(store, new URL(page + '?gclid=def456'), '', undefined, now + 2000);
+  expect(next.first).toEqual(original.first);
+  expect(next.last).toMatchObject({ time: now + 2000, params: { gclid: 'def456' } });
+  // Without a click ID, a repeated label is a new visit.
+  const labelled = new URL(page + '?utm_campaign=summer');
+  capture(store, labelled, '', undefined, now + 3000);
+  expect(capture(store, labelled, '', undefined, now + 4000).last.time).toBe(now + 4000);
+});
+it('keeps the largest permitted attribution within the request limit', () => {
+  const long = 'a'.repeat(80);
+  const params = Object.fromEntries([
+    ...['gclid', 'gbraid', 'wbraid'].map((key) => [key, 'b'.repeat(128)]),
+    ...['source', 'medium', 'campaign', 'id', 'term', 'content'].map((key) => ['utm_' + key, long]),
+    ...['campaignid', 'adgroupid', 'creative'].map((key) => [key, '1'.repeat(20)]),
+    ...Object.entries({ keyword: long, matchtype: 'e', device: 'm', network: 'abc' }),
+  ]);
+  const path = '/' + ('p'.repeat(48) + '/').repeat(4);
+  const url = new URL('https://studio.example' + path + '?' + new URLSearchParams(params));
+  const referrer = 'https://' + 'r'.repeat(110) + '.example/';
+  const { first } = capture(storage(), url, referrer);
+  expect(Object.keys(first.params)).toHaveLength(16);
+  const tracking = { type: 'meeting', consent: 'granted', path, campaign: { first, last: first } };
+  // Leaves room for the market, location and package labels.
+  expect(JSON.stringify(tracking).length).toBeLessThan(4096 - 200);
+});
 it('works when browser storage is blocked', () => {
   const blocked = {
     getItem: vi.fn(() => {
