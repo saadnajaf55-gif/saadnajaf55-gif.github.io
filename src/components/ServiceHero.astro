@@ -1,0 +1,20 @@
+---
+import ContactForm from './ContactForm.astro';
+
+interface Props {
+  service?: string;
+}
+const { service } = Astro.props;
+---
+
+<header
+  class="grid gap-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start lg:gap-x-12"
+>
+  <div class="min-w-0">
+    <slot />
+  </div>
+  <div class="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+    <ContactForm hero {service} />
+  </div>
+  <slot name="benefits" />
+</header>

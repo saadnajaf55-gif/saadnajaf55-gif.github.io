@@ -89,7 +89,9 @@ The [CRM upgrade guide](docs/crm-upgrade.md) covers the backward-compatible sche
 
 ### Contact enquiries
 
-The homepage and Contact page submit to a private Google Sheet through Apps Script. The owner configures the inbox and authorises the script. Set `PUBLIC_ENQUIRY_URL` at build time. See the [owner setup and verification guide](docs/contact-enquiries.md) for deployment, retrying notifications and testing the actual origin.
+The homepage, Contact page and service heroes submit to a private Google Sheet through Apps Script. The owner configures the inbox and authorises the script. Set `PUBLIC_ENQUIRY_URL` at build time. See the [owner setup and verification guide](docs/contact-enquiries.md) for deployment, retrying notifications and testing the actual origin.
+
+`ServiceHero.astro` places the shared `ContactForm.astro` beside the introduction on wide screens and below it on narrow screens. Individual service pages supply the service name from the catalogue. Overview pages let visitors select a service. Keep one contact form per page and use the shared receipt, retry and WhatsApp flow.
 
 `src/data/booking.js` is the shared WhatsApp destination. The short link opens the business chat. Visitors can copy the reference follow-up or a package-specific message and paste it into WhatsApp. Regenerate the Apps Script configuration when the destination or service catalogue changes.
 

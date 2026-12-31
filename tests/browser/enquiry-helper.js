@@ -25,7 +25,8 @@ export async function fillEnquiry(page) {
   await form.getByLabel('Name', { exact: true }).fill('Alex Khan');
   await form.getByLabel('Email', { exact: true }).fill('alex@example.com');
   await form.getByLabel('Phone number').fill('+44 123 456 789');
-  await form.getByLabel('Service required').selectOption({ label: 'Websites & Online Shops' });
+  const service = form.getByLabel('Service required');
+  if (await service.count()) await service.selectOption({ label: 'Websites & Online Shops' });
   await form.getByLabel('Short message').fill('A website for my café.');
   await expect(form.getByRole('button', { name: submitLabel })).toBeEnabled();
   return form;

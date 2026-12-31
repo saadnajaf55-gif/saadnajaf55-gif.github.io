@@ -2,6 +2,7 @@
 import '@fontsource/source-serif-4/latin-600.css';
 import MarketLinks from './MarketLinks.astro';
 import ServiceCards from './ServiceCards.astro';
+import ServiceHero from './ServiceHero.astro';
 import StarterPackages from './StarterPackages.astro';
 import { bookingHref } from '../data/booking.js';
 import { defaultMarket, marketAlternates, type LocalArea, type Market } from '../data/location';
@@ -45,38 +46,42 @@ const generalOverview = !area && market.slug === defaultMarket.slug;
     data-location={area?.slug}
     class="mx-auto max-w-360 px-[clamp(1rem,4vw,3.5rem)] py-[clamp(2.75rem,6vw,6rem)] font-sans"
   >
-    <h1
-      class="max-w-[21ch] font-serif text-[clamp(2.5rem,5vw,5rem)] leading-[1.06] font-semibold tracking-tight text-balance"
-    >
-      {title}
-    </h1>
-    <p data-answer class="mt-5 max-w-[52ch] text-base leading-relaxed sm:text-xl">
-      {description}
-    </p>
-    <a
-      href="#services-countries"
-      class="mt-2 mb-5 inline-flex min-h-11 items-center rounded-sm font-bold underline underline-offset-4 hover:decoration-2 sm:mb-8"
-    >
-      View service locations
-    </a>
-    {
-      generalOverview ? (
-        <ServiceCards services={services} heading="h2" equalHeight linkToServices />
-      ) : (
-        <section aria-labelledby="market-specific-services">
-          <h2 id="market-specific-services" class="sr-only">
-            Explore services by location
-          </h2>
-          <ServiceCards
-            services={localServices}
-            heading="h3"
-            equalHeight
-            linkToServices
-            location={place}
-          />
-        </section>
-      )
-    }
+    <ServiceHero>
+      <h1
+        class="max-w-[21ch] font-serif text-[clamp(2.5rem,5vw,5rem)] leading-[1.06] font-semibold tracking-tight text-balance"
+      >
+        {title}
+      </h1>
+      <p data-answer class="mt-5 max-w-[52ch] text-base leading-relaxed sm:text-xl">
+        {description}
+      </p>
+      <a
+        href="#services-countries"
+        class="mt-2 mb-5 inline-flex min-h-11 items-center rounded-sm font-bold underline underline-offset-4 hover:decoration-2 sm:mb-8"
+      >
+        View service locations
+      </a>
+    </ServiceHero>
+    <div class="mt-10">
+      {
+        generalOverview ? (
+          <ServiceCards services={services} heading="h2" equalHeight linkToServices />
+        ) : (
+          <section aria-labelledby="market-specific-services">
+            <h2 id="market-specific-services" class="sr-only">
+              Explore services by location
+            </h2>
+            <ServiceCards
+              services={localServices}
+              heading="h3"
+              equalHeight
+              linkToServices
+              location={place}
+            />
+          </section>
+        )
+      }
+    </div>
     {
       generalOverview && relatedLocations.length > 0 && (
         <section

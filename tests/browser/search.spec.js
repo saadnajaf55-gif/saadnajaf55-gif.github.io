@@ -127,6 +127,10 @@ test('search engines can read indexing decisions and public answers without Java
           );
           expect(document('main h1').length).toBe(1);
           expect(document('main p[data-answer]').text().trim()).toBeTruthy();
+          if (location.pathname.startsWith('/services/')) {
+            expect(document('main header [data-contact-form]').length, location.pathname).toBe(1);
+            expect(document('main [data-contact-form]').length, location.pathname).toBe(1);
+          }
           expect(document('body > main + footer').length).toBe(1);
           expect(document('body > footer nav[aria-label="Our services"] a').length).toBe(
             services.length,

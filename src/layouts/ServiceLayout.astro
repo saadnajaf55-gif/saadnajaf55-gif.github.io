@@ -4,6 +4,7 @@ import '@fontsource/source-serif-4/latin-600.css';
 import headingFont from '@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2?no-inline';
 import SiteLayout from './SiteLayout.astro';
 import ServicePackages from '../components/ServicePackages.astro';
+import ServiceHero from '../components/ServiceHero.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { services } from '../data/services.js';
 import { serviceDetails } from '../data/service-details.js';
@@ -106,41 +107,40 @@ const faqs = local?.entry.faqs ?? detail.faqs;
         }
       </ol>
     </nav>
-    <header class="grid gap-7 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-12">
-      <div>
-        <h1
-          class="max-w-[25ch] font-serif text-[clamp(2.4rem,4.7vw,4.6rem)] leading-[1.08] font-semibold tracking-tight text-balance"
-        >
-          {headline}
-        </h1>
-        <p data-answer class="mt-5 max-w-[57ch] leading-relaxed sm:text-xl">{description}</p>
-        {
-          local && (
-            <p class="mt-4 text-sm font-bold">
-              Available remotely for businesses in{' '}
-              <span data-service-area={local.type}>{local.area.name}</span>
-              {local.type !== 'Country' && (
-                <>
-                  , <span data-service-country>{local.market.name}</span>
-                </>
-              )}
-              .
-            </p>
-          )
-        }
-        <a
-          href={bookingHref}
-          data-booking-trigger
-          data-booking-context={`${service.name}${local ? ` in ${local.area.name}` : ''}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-describedby="service-whatsapp-note"
-          class="mt-6 inline-flex min-h-12 items-center gap-2 rounded-md bg-midnight px-5 py-3 font-bold text-white hover:opacity-90 dark:bg-white dark:text-midnight"
-          ><WhatsAppIcon /> Book a consultation</a
-        >
-        <span id="service-whatsapp-note" class="sr-only">Opens WhatsApp in a new tab.</span>
-      </div>
+    <ServiceHero service={service.name}>
+      <h1
+        class="max-w-[25ch] font-serif text-[clamp(2.4rem,4.7vw,4.6rem)] leading-[1.08] font-semibold tracking-tight text-balance"
+      >
+        {headline}
+      </h1>
+      <p data-answer class="mt-5 max-w-[57ch] leading-relaxed sm:text-xl">{description}</p>
+      {
+        local && (
+          <p class="mt-4 text-sm font-bold">
+            Available remotely for businesses in{' '}
+            <span data-service-area={local.type}>{local.area.name}</span>
+            {local.type !== 'Country' && (
+              <>
+                , <span data-service-country>{local.market.name}</span>
+              </>
+            )}
+            .
+          </p>
+        )
+      }
+      <a
+        href={bookingHref}
+        data-booking-trigger
+        data-booking-context={`${service.name}${local ? ` in ${local.area.name}` : ''}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-describedby="service-whatsapp-note"
+        class="mt-6 inline-flex min-h-12 items-center gap-2 rounded-md bg-midnight px-5 py-3 font-bold text-white hover:opacity-90 dark:bg-white dark:text-midnight"
+        ><WhatsAppIcon /> Book a consultation</a
+      >
+      <span id="service-whatsapp-note" class="sr-only">Opens WhatsApp in a new tab.</span>
       <section
+        slot="benefits"
         aria-labelledby="service-benefits"
         class="rounded-2xl border border-current/20 bg-paper p-6 sm:p-8 dark:bg-white/5"
       >
@@ -156,7 +156,7 @@ const faqs = local?.entry.faqs ?? detail.faqs;
           }
         </ul>
       </section>
-    </header>
+    </ServiceHero>
     <section aria-labelledby="service-deliverables" class="mt-12 border-t border-current/20 pt-7">
       <h2 id="service-deliverables" class="text-3xl font-bold tracking-tight">
         What we can help with

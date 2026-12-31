@@ -1,4 +1,54 @@
 import { expect, test } from '@playwright/test';
+import { services } from '../../src/data/services.js';
+import { endpoint, mockEnquiries, submitLabel } from './enquiry-helper.js';
+
+test('service heroes include one enquiry form and a WhatsApp fallback without scripts', async ({
+  browser,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  for (const path of ['/services/', '/services/uk/', '/services/london/']) {
+    await page.goto(path);
+    const form = page.locator('main header [data-contact-form]');
+    await expect(form.getByLabel('Service required')).toBeDisabled();
+    await expect(form.getByRole('link', { name: /WhatsApp/ })).toBeVisible();
+  }
+  for (const { id, name } of services) {
+    for (const suffix of ['', 'perth/']) {
+      await page.goto('/services/' + id + '/' + suffix);
+      const form = page.locator('main header [data-contact-form]');
+      await expect(page.locator('[data-contact-form]')).toHaveCount(1);
+      await expect(form.getByRole('heading')).toContainText(name);
+      await expect(form.locator('[name=service]')).toHaveValue(name);
+      await expect(form.getByRole('link', { name: /WhatsApp/ })).toBeVisible();
+    }
+  }
+  await page.close();
+});
+
+test('a service enquiry submits the selected service once and opens WhatsApp after confirmation', async ({
+  page,
+}) => {
+  const submissions = await mockEnquiries(page);
+  await page.goto('/services/branding-design/perth/');
+  const form = page.locator('main header [data-contact-form]');
+  await form.evaluate((el, url) => {
+    el.dataset.enquiryUrl = url;
+  }, endpoint);
+  await form.getByRole('button', { name: submitLabel }).click();
+  await expect(form.getByLabel('Name', { exact: true })).toBeFocused();
+  expect(submissions).toHaveLength(0);
+  await form.getByLabel('Name', { exact: true }).fill('Test Client');
+  await form.getByLabel('Email').fill('client@example.test');
+  await form.getByLabel('Phone number').fill('+44 123 456 789');
+  await form.getByLabel('Short message').fill('I need a new logo.');
+  const popup = page.waitForEvent('popup');
+  await form.getByRole('button', { name: submitLabel }).press('Enter');
+  await expect(form.getByRole('status').first()).toContainText('SK-1042');
+  await expect(form.getByRole('link', { name: 'Continue on WhatsApp' })).toBeFocused();
+  await (await popup).close();
+  expect(submissions).toHaveLength(1);
+  expect(submissions[0].service).toBe('Branding & Design');
+});
 
 const ids = [
   'branding-design',

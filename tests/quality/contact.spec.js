@@ -18,6 +18,8 @@ async function prepareEnquiry(page) {
 for (const [route, tagPrefix] of [
   ['/contact/', 'contact'],
   ['/', 'home'],
+  ['/services/branding-design/perth/', 'service-hero'],
+  ['/services/', 'services'],
 ]) {
   for (const colorScheme of ['light', 'dark']) {
     test(
