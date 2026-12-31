@@ -58,7 +58,10 @@ for (const colorScheme of ['light', 'dark']) {
       await dialog.getByRole('button', { name: submitLabel }).click();
       await expect(dialog.getByRole('link', { name: 'Continue on WhatsApp' })).toBeVisible();
       await checkAccessibility(page, info);
-      await dialog.getByRole('button', { name: 'Close' }).click();
+      await page
+        .getByRole('dialog', { name: 'Enquiry received' })
+        .getByRole('button', { name: 'Close' })
+        .click();
       await expect(dialog).toBeHidden();
     },
   );

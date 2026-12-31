@@ -37,7 +37,7 @@ async function expectFooter(page) {
     'href',
     'https://fintaxtech.co.uk/',
   );
-  const meeting = footer.getByRole('link', { name: 'Book a meeting on WhatsApp' });
+  const meeting = footer.getByRole('link', { name: 'Book a meeting', exact: true });
   await expect(meeting).toHaveAttribute('href', bookingHref);
   await expect(meeting).toHaveAttribute('target', '_blank');
   await expect(meeting).toHaveAttribute('rel', /noopener/);

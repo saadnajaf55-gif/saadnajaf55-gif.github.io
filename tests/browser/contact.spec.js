@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { backend } from '../support/apps-script.js';
 import { endpoint, mockEnquiries, fillEnquiry, submitLabel } from './enquiry-helper.js';
 
-test('the homepage confirms a saved enquiry before opening the exact business link', async ({
+test('the homepage blocks interaction while saving and opens WhatsApp only on request', async ({
   page,
 }) => {
   let release;
@@ -27,6 +27,11 @@ test('the homepage confirms a saved enquiry before opening the exact business li
   await send.focus();
   await page.keyboard.press('Enter');
   await expect(send).toBeDisabled();
+  const progress = page.getByRole('dialog', { name: 'Sending your enquiry' });
+  await expect(progress).toBeVisible();
+  expect(await progress.boundingBox()).toEqual({ x: 0, y: 0, ...page.viewportSize() });
+  await page.keyboard.press('Escape');
+  await expect(progress).toBeVisible();
   await expect(form.locator('[data-contact-status]')).toContainText('Sending');
   await form.evaluate((el) => el.requestSubmit());
   await expect.poll(() => submissions.length).toBe(1);
@@ -38,19 +43,26 @@ test('the homepage confirms a saved enquiry before opening the exact business li
     message: 'A website for my café.',
   });
   expect(page.context().pages()).toHaveLength(1);
-  const popup = page.waitForEvent('popup');
   release();
+  const result = page.getByRole('dialog', { name: 'Enquiry received' });
+  await expect(result).toBeVisible();
+  await expect(progress).toBeHidden();
+  await expect(result).toContainText('SK-1042');
+  await expect(result).toContainText('quick response');
+  expect(page.context().pages()).toHaveLength(1);
+  const link = result.getByRole('link', { name: 'Continue on WhatsApp' });
+  const draft = 'Hi SK Visual Studio! I’ve submitted an enquiry. My reference is SK-1042.';
+  await expect(result.getByLabel('Your WhatsApp message')).toHaveValue(draft);
+  const href = 'https://wa.me/447884594929?text=' + encodeURIComponent(draft);
+  await expect(link).toHaveAttribute('href', href);
+  const popup = page.waitForEvent('popup');
+  await link.click();
   const chat = await popup;
-  await expect(chat).toHaveURL(bookingHref);
+  await expect(chat).toHaveURL(href);
   await chat.close();
-  await expect(form.locator('[data-contact-status]')).toContainText('SK-1042');
-  await expect(form.getByRole('link', { name: 'Continue on WhatsApp' })).toHaveAttribute(
-    'href',
-    bookingHref,
-  );
-  await expect(form.getByLabel('Your WhatsApp message')).toHaveValue(
-    'Hi SK Visual Studio! I’ve submitted an enquiry. My reference is SK-1042.',
-  );
+  await result.getByRole('button', { name: 'Close' }).click();
+  await expect(result).toBeHidden();
+  await expect(form.locator('[data-contact-status]')).toBeFocused();
   await expect(page).toHaveURL('/');
 });
 
@@ -77,6 +89,7 @@ test('the Contact page preserves input after uncertainty and retries with the sa
   await fillEnquiry(page);
   await send.click();
   await expect(form.locator('[data-contact-status]')).toContainText('couldn’t confirm');
+  await expect(form.locator('[data-enquiry-progress]')).toBeHidden();
   await expect(form.getByLabel('Short message')).toHaveValue('A website for my café.');
   await expect(form.getByRole('link', { name: 'Chat directly on WhatsApp' })).toHaveAttribute(
     'href',
@@ -189,6 +202,7 @@ test('a real cross-origin redirect only confirms a readable matching response', 
     const send = form.getByRole('button', { name: submitLabel });
     await send.click();
     await expect(form.locator('[data-contact-status]')).toContainText('couldn’t confirm');
+    await expect(form.locator('[data-enquiry-progress]')).toBeHidden();
     expect(receipt.saved).toBe(true);
     expect(app.rows).toHaveLength(2);
     expect(app.emails).toHaveLength(1);

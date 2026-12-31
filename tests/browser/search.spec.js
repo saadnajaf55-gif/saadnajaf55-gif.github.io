@@ -78,7 +78,7 @@ test('search engines can read indexing decisions and public answers without Java
   for (const file of readdirSync('dist', { recursive: true }).filter((name) =>
     name.endsWith('.js'),
   )) {
-    expect(readFileSync(`dist/${file}`, 'utf8').includes('923144245331'), file).toBe(false);
+    expect(readFileSync(`dist/${file}`, 'utf8'), file).not.toMatch(/923144245331|7Y66ROVV2FLCC1/);
   }
   const sitemapURLs = new Set(urls);
   for (const route of ['/privacy-policy/', '/cookie-policy/', '/terms-and-conditions/']) {
@@ -120,7 +120,7 @@ test('search engines can read indexing decisions and public answers without Java
           expect(html.includes('923144245331'), location.pathname).toBe(false);
           const document = load(html, { scriptingEnabled: false });
           for (const link of document('a[href^="https://wa.me/"]').toArray())
-            expect(document(link).attr('href')).toBe('https://wa.me/message/7Y66ROVV2FLCC1');
+            expect(document(link).attr('href')).toBe('https://wa.me/447884594929');
           expect(document('head link[rel="canonical"]').attr('href'), location.pathname).toBe(url);
           expect(document('head meta[name="robots"]').attr('content')).toBe(
             'index, follow, max-image-preview:large',

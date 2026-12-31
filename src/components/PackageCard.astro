@@ -1,7 +1,5 @@
 ---
-import { packageEnquiryMessage } from '../lib/package-enquiry.js';
-import { bookingHref } from '../data/booking.js';
-import WhatsAppIcon from './WhatsAppIcon.astro';
+import { contactHref } from '../data/navigation.js';
 import { firstPayment, money, type Package, type Category } from '../data/packages.js';
 import { featureSummary } from '../data/package-features.js';
 import { packageId } from '../lib/package-navigation.js';
@@ -52,11 +50,9 @@ const titleId = packageId(category.id, plan.name);
   <ul role="list" class="package-features">
     {
       plan.highlights.map((id) => (
-        <li class="flex items-start gap-2">
+        <li>
           <>
-            <span aria-hidden="true" class="font-bold">
-              ✓
-            </span>
+            <span aria-hidden="true">✓</span>
             <span>{featureSummary(id, plan.features[id])}</span>
           </>
         </li>
@@ -66,24 +62,13 @@ const titleId = packageId(category.id, plan.name);
   {plan.exclusions && <p class="mt-4 text-sm leading-relaxed">{plan.exclusions}</p>}
   <div class="mt-auto pt-6">
     <a
-      data-package-cta
-      href={bookingHref}
-      target="_blank"
-      rel="noopener"
-      aria-label={`Get started on WhatsApp — ${category.name} ${plan.name}`}
-      aria-describedby="package-new-tab"
+      data-package-cta={titleId}
+      href={`${contactHref}?package=${titleId}#contact`}
+      aria-label={`Get started — ${category.name} ${plan.name}`}
       class="package-cta"
     >
-      <WhatsAppIcon />
-      <span>Get started on WhatsApp</span>
+      Get started
     </a>
-    <button
-      type="button"
-      hidden
-      class="copy-message"
-      data-copy-message={packageEnquiryMessage(category, plan)}
-      aria-label={`Copy message for ${category.name} ${plan.name}`}>Copy message</button
-    >
     <a href={`#${category.id}-comparison`} class="package-compare"
       >Compare features <span class="sr-only">for {category.name} {plan.name}</span></a
     >

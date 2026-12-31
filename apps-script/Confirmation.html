@@ -17,7 +17,7 @@
     <strong>SK Visual Studio</strong>
     <? if (result.saved) { ?>
       <h1>Enquiry received</h1>
-      <p>Your reference is <strong><?= result.reference ?></strong>. Following up on WhatsApp is optional.</p>
+      <p>Your reference is <strong><?= result.reference ?></strong>. For a quick response, send us a message on WhatsApp. This is optional.</p>
       <label for="message">Your WhatsApp message</label>
       <textarea rows="4" readonly id="message">Hi SK Visual Studio! I’ve submitted an enquiry. My reference is <?= result.reference ?>.</textarea>
       <button id="copy" type="button">Copy message</button>
@@ -36,7 +36,8 @@
             status.textContent = 'Copy the selected text manually.';
           }
         };
-        window.open(document.getElementById('chat').href, '_blank', 'noopener,noreferrer');
+        const chat = document.getElementById('chat');
+        chat.href += '?text=' + encodeURIComponent(message.value);
       </script>
     <? } else { ?>
       <h1>We couldn’t confirm your enquiry</h1>

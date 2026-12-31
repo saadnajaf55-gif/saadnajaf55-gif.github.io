@@ -16,7 +16,7 @@ const fields = [
 
 <template id="booking-template">
   <dialog
-    class="booking-dialog bg-paper text-midnight dark:bg-midnight dark:text-white"
+    class="booking-dialog enquiry-dialog bg-paper text-midnight dark:bg-midnight dark:text-white"
     aria-labelledby="booking-title"
     aria-describedby="booking-intro"
   >
@@ -38,11 +38,11 @@ const fields = [
         <button
           type="submit"
           class="booking-submit bg-midnight text-white dark:bg-white dark:text-midnight"
-          >Send enquiry and continue to WhatsApp</button
+          >Send enquiry</button
         >
         <p class="booking-help">
-          SK Visual Studio receives your meeting request before WhatsApp opens. Following up on
-          WhatsApp is optional. We use your details to respond. <a
+          Once your request is saved, you can follow up on WhatsApp for a quick response. We use
+          your details to respond. <a
             class="underline"
             href="/privacy-policy/"
             target="_blank"
@@ -112,21 +112,6 @@ const fields = [
 </script>
 
 <style is:global>
-  .booking-dialog {
-    position: fixed;
-    inset: 0;
-    margin: auto;
-    width: min(28rem, calc(100% - 2rem));
-    max-height: calc(100dvh - 2rem);
-    overflow: auto;
-    padding: clamp(1rem, 4vw, 1.5rem);
-    border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
-    border-radius: 1rem;
-    font-family: var(--font-sans);
-  }
-  .booking-dialog::backdrop {
-    background: rgb(23 39 61 / 65%);
-  }
   .booking-heading {
     display: flex;
     flex-wrap: wrap;
@@ -189,20 +174,5 @@ const fields = [
   }
   .booking-dialog [role='status']:empty {
     position: absolute;
-  }
-  .booking-dialog textarea {
-    width: 100%;
-    padding: 0.5rem;
-    background: transparent;
-    color: inherit;
-    border: 1px solid currentColor;
-    border-radius: 0.375rem;
-  }
-  .booking-dialog [data-contact-draft] a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    font-weight: 700;
-    text-decoration: underline;
   }
 </style>

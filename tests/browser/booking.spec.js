@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { backend } from '../support/apps-script.js';
-import { bookingHref } from '../../src/data/booking.js';
+import { whatsappHref } from '../../src/data/booking.js';
 
 import { endpoint, mockEnquiries, submitLabel } from './enquiry-helper.js';
 
@@ -11,7 +11,7 @@ const targets = [
   ['/services/branding-design/', 'main', 'Book a consultation', 2],
   ['/packages/', 'main', 'Book a meeting on WhatsApp', 1],
   ['/blog/choose-brand-colours/', 'main', 'Book a consultation', 1],
-  ['/contact/', 'footer', 'Book a meeting on WhatsApp', 1],
+  ['/contact/', 'footer', 'Book a meeting', 1],
 ];
 
 test('every meeting and consultation action opens the same dialog and restores keyboard focus', async ({
@@ -74,12 +74,9 @@ for (const colorScheme of ['light', 'dark']) {
     await expect(time).toBeFocused();
     await time.fill('Tomorrow at 3 pm GMT');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-    const popup = page.waitForEvent('popup');
     await send.click();
     await expect(dialog.locator('[data-contact-status]')).toContainText('SK-');
-    const chat = await popup;
-    await expect(chat).toHaveURL(bookingHref);
-    await chat.close();
+    expect(page.context().pages()).toHaveLength(1);
     expect(submissions).toHaveLength(1);
     expect(submissions[0]).toMatchObject({
       name: 'Alex Khan',
@@ -97,10 +94,13 @@ for (const colorScheme of ['light', 'dark']) {
     await expect(draft).toHaveValue(new RegExp(app.rows[1][1]));
     await expect(dialog.getByRole('link', { name: 'Continue on WhatsApp' })).toHaveAttribute(
       'href',
-      bookingHref,
+      whatsappHref(await draft.inputValue()),
     );
     await expect(dialog.getByRole('button', { name: 'Copy message' })).toBeVisible();
-    await dialog.getByRole('button', { name: 'Close' }).click();
+    await page
+      .getByRole('dialog', { name: 'Enquiry received' })
+      .getByRole('button', { name: 'Close' })
+      .click();
     await expect(dialog).toBeHidden();
   });
 }

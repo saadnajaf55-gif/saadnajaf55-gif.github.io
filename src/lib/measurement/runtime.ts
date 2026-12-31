@@ -152,7 +152,7 @@ function onClick(event: MouseEvent) {
   const hash = card ? '#' + card.querySelector('h3')?.id : target.hash;
   const context = packageContext(hash);
   if (
-    target.href === bookingHref &&
+    (target.href === bookingHref || target.href.startsWith(bookingHref + '?text=')) &&
     (!target.hasAttribute('data-booking-trigger') || !event.defaultPrevented)
   ) {
     if (event.isTrusted) track('whatsapp_click', { ...context, position });
@@ -161,7 +161,10 @@ function onClick(event: MouseEvent) {
       ...packageContext(target.hash.replace(/-comparison$/, '')),
       position,
     });
-  } else if (target.pathname === '/packages/' && context.category) {
+  } else if (
+    (target.pathname === '/packages/' || target.hasAttribute('data-package-cta')) &&
+    context.category
+  ) {
     rememberPackage(context);
     track('package_select', { ...context, position });
   }

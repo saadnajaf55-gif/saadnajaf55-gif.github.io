@@ -559,6 +559,10 @@ for (const [choice, analytics, ads] of [
     expect(await page.evaluate(() => !!localStorage.getItem('sk-visual-studio:campaign'))).toBe(
       ads,
     );
+    await page
+      .getByRole('dialog', { name: 'Enquiry received' })
+      .getByRole('button', { name: 'Close' })
+      .click();
     await settings(page).click();
     await dialog.getByRole('button', { name: 'Reject all' }).click();
     await fillEnquiry(page);

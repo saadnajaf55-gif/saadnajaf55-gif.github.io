@@ -79,7 +79,7 @@ it('identifies the organisation with its logo, profiles, contact link and verifi
     sameAs: [...socialProfiles.map(({ href }) => href), googleMapsHref],
     description: expect.stringContaining('digital marketing agency'),
     contactPoint: {
-      url: 'https://wa.me/message/7Y66ROVV2FLCC1',
+      url: 'https://wa.me/447884594929',
       '@type': 'ContactPoint',
       hoursAvailable: {
         '@type': 'OpeningHoursSpecification',

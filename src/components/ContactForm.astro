@@ -6,10 +6,11 @@ import { bookingHref } from '../data/booking.js';
 interface Props {
   heading?: 'h2' | 'h3';
   hero?: boolean;
+  packageForm?: boolean;
   service?: string;
 }
 
-const { heading: Heading = 'h2', hero = false, service } = Astro.props;
+const { heading: Heading = 'h2', hero = false, packageForm = false, service } = Astro.props;
 ---
 
 <form
@@ -24,8 +25,15 @@ const { heading: Heading = 'h2', hero = false, service } = Astro.props;
     id="contact-form-title"
     class:list={['text-2xl font-bold tracking-tight', !hero && 'sm:text-3xl']}
   >
-    {service ? `Enquire about ${service}` : 'Tell us about your project'}
+    {
+      packageForm
+        ? 'Enquire about a package'
+        : service
+          ? `Enquire about ${service}`
+          : 'Tell us about your project'
+    }
   </Heading>
+  <p class="mt-2 text-sm font-bold" data-package-summary hidden></p>
   <p class="mt-2 text-sm leading-relaxed">All fields are required.</p>
   <fieldset disabled data-contact-fields class="mt-6 grid min-w-0 gap-x-4 gap-y-5 sm:grid-cols-2">
     <legend class="sr-only">Enquiry details</legend>
@@ -103,11 +111,11 @@ const { heading: Heading = 'h2', hero = false, service } = Astro.props;
         type="submit"
         class="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-midnight px-6 py-3 font-bold text-white hover:opacity-90 disabled:cursor-default disabled:opacity-50 sm:w-auto dark:bg-white dark:text-midnight"
       >
-        Send enquiry and continue to WhatsApp
+        Send enquiry
       </button>
       <p class="mt-3 text-sm leading-relaxed">
-        SK Visual Studio receives your enquiry before WhatsApp opens in a new tab. Following up on
-        WhatsApp is optional. We use your details to respond. <a
+        Once your enquiry is saved, you can follow up on WhatsApp for a quick response. We use your
+        details to respond. <a
           class="underline"
           href="/privacy-policy/"
           target="_blank"
@@ -128,9 +136,14 @@ const { heading: Heading = 'h2', hero = false, service } = Astro.props;
 </form>
 
 <script>
-  import { enableContactForm } from '../lib/contact-form';
+  import { enableContactForm, selectPackage } from '../lib/contact-form';
   const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
-  if (form) enableContactForm(form);
+  if (form) {
+    if (location.pathname === '/contact/') {
+      selectPackage(form, new URLSearchParams(location.search).get('package') ?? '');
+    }
+    enableContactForm(form);
+  }
 </script>
 
 <style>

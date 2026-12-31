@@ -6,15 +6,15 @@ import {
   defaultCategory,
 } from '../../src/data/packages.js';
 import { categoryForHash, packageId } from '../../src/lib/package-navigation.js';
-import { packageEnquiryMessage } from '../../src/lib/package-enquiry.js';
+import { packageSummary } from '../../src/lib/package-enquiry.js';
 
 describe('package catalogue', () => {
-  it('prepares copyable package details', () => {
-    const category = categories[2];
-    const plan = category.plans[3];
-    expect(packageEnquiryMessage(category, plan)).toBe(
-      "Hi SK Visual Studio! I'm interested in your All-in-One Elite package at $499 per month + VAT, with a one-time setup fee of $1,499 + VAT. I'd like to discuss how this package could help my business.",
+  it('resolves only known package IDs to catalogue details', () => {
+    expect(packageSummary('all-in-one-elite')).toBe(
+      'All-in-One Elite package at $499 per month + VAT, with a one-time setup fee of $1,499 + VAT',
     );
+    expect(packageSummary('all-in-one-essential')).toContain('$169 per month');
+    expect(packageSummary('unknown')).toBe('');
   });
   it('lists all plans in ascending order with accurate initial charges', () => {
     expect(categories.map(({ name }) => name)).toEqual([

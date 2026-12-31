@@ -1,6 +1,13 @@
-import { money } from '../data/packages.js';
+import { categories, money } from '../data/packages.js';
+import { packageId } from './package-navigation.js';
 
-/** @param {{name: string}} category @param {{name: string, monthly: number, setup: number}} plan */
-export function packageEnquiryMessage(category, plan) {
-  return `Hi SK Visual Studio! I'm interested in your ${category.name} ${plan.name} package at ${money(plan.monthly)} per month + VAT, with a one-time setup fee of ${money(plan.setup)} + VAT. I'd like to discuss how this package could help my business.`;
+/** @param {string} id */
+export function packageSummary(id) {
+  for (const category of categories) {
+    const plan = category.plans.find((item) => packageId(category.id, item.name) === id);
+    if (plan) {
+      return `${category.name} ${plan.name} package at ${money(plan.monthly)} per month + VAT, with a one-time setup fee of ${money(plan.setup)} + VAT`;
+    }
+  }
+  return '';
 }

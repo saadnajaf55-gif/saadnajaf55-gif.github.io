@@ -1,4 +1,5 @@
 import { it, expect, vi } from 'vitest';
+import { whatsappNumber, bookingHref, whatsappHref } from '../../src/data/booking.js';
 import { submitEnquiry, followUpMessage } from '../../src/lib/contact.js';
 
 const data = new URLSearchParams({ submissionId: 'test-id' });
@@ -39,4 +40,13 @@ it('treats opaque, malformed, mismatched and failed responses as uncertain', asy
       throw Error('timeout');
     }),
   ).rejects.toThrow();
+});
+
+it('builds the international chat URL with one encoded draft', () => {
+  expect(whatsappNumber).toBe('+44 7884 594929');
+  expect(bookingHref).toBe('https://wa.me/447884594929');
+  const draft = followUpMessage('SK-1042', 'Branding & Design + VAT');
+  const url = new URL(whatsappHref(draft));
+  expect(url.searchParams.get('text')).toBe(draft);
+  expect([...url.searchParams.keys()]).toEqual(['text']);
 });

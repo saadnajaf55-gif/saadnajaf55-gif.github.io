@@ -15,7 +15,7 @@ test('footer stays at the bottom of a short page and outside the main landmark',
   expect(Math.abs(box.y + box.height - 1200)).toBeLessThanOrEqual(1);
   const legal = footer.getByRole('navigation', { name: 'Legal' });
   await expect(legal.getByRole('link')).toHaveCount(1);
-  const meeting = footer.getByRole('link', { name: 'Book a meeting on WhatsApp' });
+  const meeting = footer.getByRole('link', { name: 'Book a meeting', exact: true });
   await meeting.click();
   const dialog = page.getByRole('dialog', { name: 'Book a meeting' });
   await expect(dialog).toBeVisible();

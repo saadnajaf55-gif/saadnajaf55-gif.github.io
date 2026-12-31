@@ -1,0 +1,40 @@
+---
+import ContactForm from './ContactForm.astro';
+---
+
+<dialog
+  data-package-dialog
+  class="enquiry-dialog bg-paper text-midnight dark:bg-midnight dark:text-white"
+  aria-labelledby="contact-form-title"
+>
+  <button
+    type="button"
+    data-close-package
+    class="mb-3 min-h-11 cursor-pointer font-bold underline underline-offset-4">Close</button
+  >
+  <ContactForm packageForm />
+</dialog>
+
+<script>
+  import { selectPackage } from '../lib/contact-form';
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-package-dialog]')!;
+  const form = dialog.querySelector('form')!;
+  const triggers = document.querySelectorAll<HTMLAnchorElement>('[data-package-cta]');
+  if (typeof dialog.showModal === 'function') {
+    dialog.querySelector('[data-close-package]')!.addEventListener('click', () => dialog.close());
+    for (const trigger of triggers) {
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+          return;
+        event.preventDefault();
+        form.reset();
+        selectPackage(form, trigger.dataset.packageCta!);
+        trigger.focus({ preventScroll: true });
+        dialog.showModal();
+        form.querySelector<HTMLInputElement>('[name="name"]')!.focus();
+      });
+    }
+  }
+</script>

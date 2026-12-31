@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const bookingLabel = 'Book a meeting';
-const bookingUrl = 'https://wa.me/message/7Y66ROVV2FLCC1';
+const bookingUrl = 'https://wa.me/447884594929';
 
 test('server-rendered hero shows the video still and WhatsApp booking link', async ({
   browser,

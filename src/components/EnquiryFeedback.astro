@@ -16,15 +16,60 @@ const { id } = Astro.props;
     class="block min-h-11 font-bold underline underline-offset-4">Chat directly on WhatsApp</a
   >
 </div>
-<div data-contact-draft hidden class="mt-4 border-t border-current/20 pt-5">
-  <label for={id} class="block text-sm font-bold">Your WhatsApp message</label>
-  <textarea id={id} rows="3" readonly></textarea>
-  <button type="button" class="copy-message" data-copy-message>Copy message</button>
-  <a
-    href={bookingHref}
-    target="_blank"
-    rel="noopener noreferrer"
-    class="flex min-h-12 items-center font-bold underline underline-offset-4"
+<dialog
+  data-enquiry-progress
+  aria-label="Sending your enquiry"
+  class="bg-paper text-midnight dark:bg-midnight dark:text-white"
+>
+  <div role="status" class="flex flex-col items-center gap-5 text-center">
+    <span
+      aria-hidden="true"
+      class="size-10 rounded-full border-4 border-current/20 border-t-coral motion-safe:animate-spin"
+    ></span>
+    <p class="text-xl font-bold">Sending your enquiry…</p>
+  </div>
+</dialog>
+<dialog
+  data-contact-draft
+  aria-labelledby={id + '-title'}
+  class="enquiry-dialog bg-paper text-midnight dark:bg-midnight dark:text-white"
+>
+  <h2 id={id + '-title'} class="font-serif text-3xl font-semibold">Enquiry received</h2>
+  <p class="mt-3">Your reference is <strong data-reference></strong>.</p>
+  <p class="mt-3">For a quick response, send us a message on WhatsApp. This is optional.</p>
+  <a href={bookingHref} target="_blank" rel="noopener noreferrer" class="package-cta mt-5"
     >Continue on WhatsApp</a
   >
-</div>
+  <label for={id} class="mt-5 block text-sm font-bold">Your WhatsApp message</label>
+  <textarea
+    id={id}
+    rows="4"
+    class="mt-2 w-full rounded-md border border-current/50 bg-transparent p-3 text-sm"
+    readonly></textarea>
+  <button type="button" class="copy-message" data-copy-message>Copy message</button>
+  <button
+    type="button"
+    class="min-h-11 cursor-pointer font-bold underline underline-offset-4"
+    data-close-enquiry>Close</button
+  >
+</dialog>
+
+<style>
+  [data-enquiry-progress] {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 1rem;
+    font-family: var(--font-sans);
+  }
+  [data-enquiry-progress][open] {
+    display: grid;
+    place-items: center;
+  }
+  [data-contact-draft] {
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -206,7 +206,7 @@ test('country and city links lead to local services without JavaScript', async (
   ).toBeVisible();
   await expect(
     page.getByRole('main').getByRole('link', { name: 'Book a meeting', exact: true }),
-  ).toHaveAttribute('href', 'https://wa.me/message/7Y66ROVV2FLCC1');
+  ).toHaveAttribute('href', 'https://wa.me/447884594929');
 });
 
 test('the homepage renders the three service highlights after the hero', async ({ page }) => {

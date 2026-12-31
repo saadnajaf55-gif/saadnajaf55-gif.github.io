@@ -25,7 +25,7 @@ test('service heroes include one enquiry form and a WhatsApp fallback without sc
   await page.close();
 });
 
-test('a service enquiry submits the selected service once and opens WhatsApp after confirmation', async ({
+test('a service enquiry submits the selected service once and offers WhatsApp after confirmation', async ({
   page,
 }) => {
   const submissions = await mockEnquiries(page);
@@ -41,11 +41,10 @@ test('a service enquiry submits the selected service once and opens WhatsApp aft
   await form.getByLabel('Email').fill('client@example.test');
   await form.getByLabel('Phone number').fill('+44 123 456 789');
   await form.getByLabel('Short message').fill('I need a new logo.');
-  const popup = page.waitForEvent('popup');
   await form.getByRole('button', { name: submitLabel }).press('Enter');
   await expect(form.getByRole('status').first()).toContainText('SK-1042');
   await expect(form.getByRole('link', { name: 'Continue on WhatsApp' })).toBeFocused();
-  await (await popup).close();
+  expect(page.context().pages()).toHaveLength(1);
   expect(submissions).toHaveLength(1);
   expect(submissions[0].service).toBe('Branding & Design');
 });

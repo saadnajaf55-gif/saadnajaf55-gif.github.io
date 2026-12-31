@@ -1,6 +1,7 @@
 ---
 import '@fontsource/source-serif-4/latin-600.css';
 import '@fontsource/manrope/latin-400.css';
+import PackageEnquiry from '../components/PackageEnquiry.astro';
 import PackageCard from '../components/PackageCard.astro';
 import PackageComparison from '../components/PackageComparison.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
@@ -176,17 +177,15 @@ const panels = [
       </div>
     </section>
   </div>
+  <PackageEnquiry />
 </SiteLayout>
 
 <script>
-  import { enableCopy } from '../lib/copy-message';
   import { categoryForHash } from '../lib/package-navigation.js';
   const root = document.querySelector('[data-packages]');
   if (root instanceof HTMLElement) {
     const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-category]')];
     const panels = [...root.querySelectorAll<HTMLElement>('[data-package-panel]')];
-    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-copy-message]'))
-      enableCopy(button);
     const destinations = panels.map((panel) => ({
       id: panel.id,
       packageIds: [...panel.querySelectorAll<HTMLElement>('[data-package-card] h3[id]')].map(

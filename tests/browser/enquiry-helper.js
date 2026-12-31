@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 
 export const endpoint = 'https://script.google.com/macros/s/test/exec';
-export const submitLabel = 'Send enquiry and continue to WhatsApp';
+export const submitLabel = 'Send enquiry';
 
 export async function mockEnquiries(page, respond = () => ({ saved: true, reference: 'SK-1042' })) {
   const submissions = [];

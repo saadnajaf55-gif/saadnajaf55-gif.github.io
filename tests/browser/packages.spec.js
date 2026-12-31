@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const heading = 'Simple pricing for growing businesses';
 import { bookingHref } from '../../src/data/booking.js';
+import { fillEnquiry, mockEnquiries, submitLabel } from './enquiry-helper.js';
 const categoryNav = (page) => page.getByRole('navigation', { name: 'Package categories' });
 
 test('the homepage features three Starter packages with direct, accessible links', async ({
@@ -151,10 +152,9 @@ test('all ten plans and their comparison are available with JavaScript disabled'
         `$${setup[index].toLocaleString('en-US')} + VAT`,
       );
       await expect(card.getByText('Cancel anytime', { exact: true })).toBeVisible();
-      const enquiry = card.getByRole('link', { name: /Get started on WhatsApp/ });
-      const url = new URL(await enquiry.getAttribute('href'));
-      expect(url.href).toBe(bookingHref);
-      await expect(enquiry).toHaveAttribute('target', '_blank');
+      const enquiry = card.getByRole('link', { name: /Get started/ });
+      const plan = await card.locator('h3').getAttribute('id');
+      await expect(enquiry).toHaveAttribute('href', '/contact/?package=' + plan + '#contact');
       await expect(card.getByRole('link', { name: /Compare/ })).toHaveAttribute(
         'href',
         `#${id}-comparison`,
@@ -188,31 +188,50 @@ test('all ten plans and their comparison are available with JavaScript disabled'
   await page.close();
 });
 
-test('copies the selected package details without changing the WhatsApp link', async ({ page }) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, 'clipboard', {
-      value: {
-        writeText: async (text) => {
-          window.copied = text;
-        },
-      },
-    });
-  });
+test('package enquiry saves plan details and offers an optional prefilled chat', async ({
+  page,
+}) => {
+  const submissions = await mockEnquiries(page);
   await page.goto('/packages/#all-in-one-elite');
-  const card = page
-    .locator('[data-package-card]')
-    .filter({ has: page.locator('#all-in-one-elite') });
-  const copy = card.getByRole('button', { name: /Copy message/ });
-  await copy.focus();
+  const trigger = page.locator('[data-package-cta=all-in-one-elite]');
+  await trigger.focus();
   await page.keyboard.press('Enter');
-  await expect(card.getByRole('status')).toContainText('Message copied');
-  expect(await page.evaluate(() => window.copied)).toContain(
-    'All-in-One Elite package at $499 per month + VAT, with a one-time setup fee of $1,499 + VAT',
-  );
-  await expect(card.getByRole('link', { name: /Get started on WhatsApp/ })).toHaveAttribute(
-    'href',
-    bookingHref,
-  );
+  const dialog = page.getByRole('dialog', { name: 'Enquire about a package' });
+  const summary =
+    'All-in-One Elite package at $499 per month + VAT, with a one-time setup fee of $1,499 + VAT';
+  await expect(dialog).toContainText(summary);
+  await expect(dialog.getByLabel('Name', { exact: true })).toBeFocused();
+  const form = await fillEnquiry(page);
+  await form.getByRole('button', { name: submitLabel }).click();
+  const result = page.getByRole('dialog', { name: 'Enquiry received' });
+  await expect(result).toBeVisible();
+  expect(submissions).toHaveLength(1);
+  expect(submissions[0].message).toBe(summary + '\n\nA website for my café.');
+  expect(page.context().pages()).toHaveLength(1);
+  const link = result.getByRole('link', { name: 'Continue on WhatsApp' });
+  const url = new URL(await link.getAttribute('href'));
+  expect(url.origin + url.pathname).toBe(bookingHref);
+  const draft = url.searchParams.get('text');
+  expect(draft).toContain(summary);
+  expect(draft).toContain('SK-1042');
+  expect(draft).not.toMatch(/Alex|example.com|123 456|café/);
+  await expect(result.getByLabel('Your WhatsApp message')).toHaveValue(draft);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await page.locator('[data-package-cta=all-in-one-essential]').click();
+  await expect(dialog).toContainText('$169 per month');
+  await expect(dialog.getByLabel('Short message')).toHaveValue('');
+  await expect(dialog.getByRole('button', { name: submitLabel })).toBeEnabled();
+});
+
+test('a direct package contact link carries only a recognised catalogue selection', async ({
+  page,
+}) => {
+  await page.goto('/contact/?package=web-development-premium#contact');
+  await expect(page.locator('[data-package-summary]')).toContainText('Web Development Premium');
+  await page.goto('/contact/?package=unknown#contact');
+  await expect(page.locator('[data-package-summary]')).toBeHidden();
 });
 
 test('categories switch with keyboard, support deep links and browser history', async ({

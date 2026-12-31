@@ -1,6 +1,7 @@
 import { track, refreshAttribution } from './measurement/runtime';
 import { enableCopy } from './copy-message';
-import { bookingHref } from '../data/booking.js';
+import { whatsappHref } from '../data/booking.js';
+import { packageSummary } from './package-enquiry.js';
 import { followUpMessage, submitEnquiry } from './contact.js';
 
 function hostedConfirmation(endpoint: string, data: URLSearchParams) {
@@ -22,6 +23,19 @@ function hostedConfirmation(endpoint: string, data: URLSearchParams) {
   post.remove();
 }
 
+export function selectPackage(form: HTMLFormElement, id: string) {
+  const summary = packageSummary(id);
+  if (!summary) return;
+  const label = form.querySelector<HTMLElement>('[data-package-summary]')!;
+  label.textContent = summary;
+  label.hidden = false;
+  form.dataset.packageId = id;
+  const limit = 600 - summary.length - 2;
+  form.querySelector<HTMLTextAreaElement>('[name=message]')!.maxLength = limit;
+  form.querySelector('#contact-message-help')!.textContent =
+    `Tell us what you need in up to ${limit} characters.`;
+}
+
 export function enableContactForm(
   form: HTMLFormElement,
   options: {
@@ -32,13 +46,22 @@ export function enableContactForm(
   const fields = form.querySelector('fieldset')!;
   const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
   const status = form.querySelector<HTMLElement>('[data-contact-status]')!;
-  const result = form.querySelector<HTMLElement>('[data-contact-draft]')!;
+  const progress = form.querySelector<HTMLDialogElement>('[data-enquiry-progress]')!;
+  const result = form.querySelector<HTMLDialogElement>('[data-contact-draft]')!;
   const retry = form.querySelector<HTMLElement>('[data-contact-retry]')!;
   const confirm = retry.querySelector('button')!;
   const draft = result.querySelector('textarea')!;
   const copy = result.querySelector<HTMLButtonElement>('[data-copy-message]')!;
   const link = result.querySelector('a')!;
   enableCopy(copy);
+  progress.addEventListener('cancel', (event) => event.preventDefault());
+  result.querySelector('[data-close-enquiry]')!.addEventListener('click', () => result.close());
+  result.addEventListener('close', () => {
+    const parent = form.closest('dialog');
+    if (parent?.open) parent.close();
+    else status.focus();
+  });
+  status.tabIndex = -1;
   let attempt: { signature: string; data: URLSearchParams; endpoint: string } | undefined;
   let pending = false;
   const formType = options.prepare ? 'meeting' : 'contact';
@@ -47,14 +70,18 @@ export function enableContactForm(
     fields.addEventListener('input', () => track('contact_form_start', context), { once: true });
   fields.addEventListener('invalid', () => track('enquiry_validation_error', context), true);
 
-  fields.addEventListener('input', (event) => {
-    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement)
-      event.target.setCustomValidity('');
+  function clearFeedback() {
     if (pending) return;
-    result.hidden = retry.hidden = true;
+    retry.hidden = true;
     button.disabled = false;
     status.textContent = '';
     draft.value = '';
+  }
+  form.addEventListener('reset', clearFeedback);
+  fields.addEventListener('input', (event) => {
+    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement)
+      event.target.setCustomValidity('');
+    clearFeedback();
   });
 
   confirm.addEventListener('click', () => {
@@ -66,7 +93,7 @@ export function enableContactForm(
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (pending || !result.hidden) return;
+    if (pending || button.disabled) return;
     for (const field of fields.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
       'input, textarea',
     )) {
@@ -92,6 +119,8 @@ export function enableContactForm(
     const values = new URLSearchParams();
     for (const [name, value] of new FormData(form)) values.set(name, String(value).trim());
     const data = options.prepare?.(values) ?? values;
+    const summary = packageSummary(form.dataset.packageId ?? '');
+    if (summary) data.set('message', summary + '\n\n' + data.get('message'));
     const signature = data.toString();
     if (!attempt || attempt.signature !== signature || attempt.endpoint !== endpoint) {
       data.set('submissionId', crypto.randomUUID());
@@ -103,6 +132,8 @@ export function enableContactForm(
     fields.disabled = true;
     retry.hidden = true;
     status.textContent = 'Sending your enquiry…';
+    progress.showModal();
+    let saved = false;
     try {
       const receipt = await submitEnquiry(endpoint, attempt.data);
       if (receipt.saved) {
@@ -111,8 +142,10 @@ export function enableContactForm(
           service: attempt.data.get('service') ?? '',
           id: receipt.submissionId,
         });
-        draft.value = followUpMessage(receipt.reference);
-        result.hidden = false;
+        draft.value = followUpMessage(receipt.reference, summary);
+        link.href = whatsappHref(draft.value);
+        result.querySelector('[data-reference]')!.textContent = receipt.reference;
+        saved = true;
         status.textContent = `Enquiry received. Your reference is ${receipt.reference}.`;
       } else {
         track(
@@ -135,12 +168,13 @@ export function enableContactForm(
     } finally {
       pending = false;
       fields.disabled = false;
-      button.disabled = !result.hidden;
+      button.disabled = saved;
+      progress.close();
     }
     if (!form.isConnected) return;
-    if (!result.hidden) {
+    if (saved) {
+      result.showModal();
       link.focus();
-      window.open(bookingHref, '_blank', 'noopener,noreferrer');
     } else {
       button.focus();
     }

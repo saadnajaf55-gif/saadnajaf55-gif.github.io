@@ -1,5 +1,7 @@
-/** @param {string} reference */
-export function followUpMessage(reference) {
+/** @param {string} reference @param {string} [summary] */
+export function followUpMessage(reference, summary) {
+  if (summary)
+    return `Hi SK Visual Studio! I’ve submitted an enquiry about your ${summary}. My reference is ${reference}.`;
   return `Hi SK Visual Studio! I’ve submitted an enquiry. My reference is ${reference}.`;
 }
 

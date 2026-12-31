@@ -8,7 +8,6 @@ import { bookingHref } from '../data/booking.js';
 import { navigation, contactHref, serviceHref } from '../data/navigation.js';
 import { services } from '../data/services.js';
 import { legalFooterLinks } from '../data/footer.js';
-import WhatsAppIcon from './WhatsAppIcon.astro';
 import SocialLinks from './SocialLinks.astro';
 
 const quickLinks = [{ label: 'Home', href: '/' }, ...navigation];
@@ -97,8 +96,7 @@ const year = new Date().getFullYear();
           aria-describedby="footer-whatsapp-note"
           class="mt-4 inline-flex min-h-12 max-w-full items-center gap-2 rounded-md bg-midnight px-4 py-3 text-sm font-bold text-white hover:opacity-90 dark:bg-white dark:text-midnight"
         >
-          <WhatsAppIcon />
-          <span class="min-w-0 wrap-anywhere">Book a meeting on WhatsApp</span>
+          Book a meeting
         </a>
         <span id="footer-whatsapp-note" class="sr-only">Opens WhatsApp in a new tab.</span>
         <a class="footer-link mt-1" href={contactHref}>Contact page</a>

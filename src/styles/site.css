@@ -109,6 +109,21 @@
   }
 }
 
+.enquiry-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(28rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 1rem;
+  font-family: var(--font-sans);
+}
+.enquiry-dialog::backdrop {
+  background: rgb(23 39 61 / 65%);
+}
 .copy-message {
   min-height: 2.75rem;
   font-weight: 700;
@@ -117,6 +132,12 @@
   cursor: pointer;
 }
 
+.package-features li {
+  @apply flex items-start gap-2;
+}
+.package-features li > [aria-hidden='true'] {
+  @apply font-bold;
+}
 .package-cta {
   @apply flex min-h-12 items-center justify-center gap-2 rounded-md bg-midnight px-3 py-3 text-center text-sm font-bold text-white hover:opacity-90 dark:bg-white dark:text-midnight;
 }
