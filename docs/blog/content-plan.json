@@ -4172,7 +4172,7 @@
       "order": 60,
       "status": "published",
       "plannedPublishDate": "2027-01-07",
-      "publishedDate": "2027-01-07",
+      "publishedDate": "2027-01-01",
       "file": "src/content/blog/google-local-services-ads.md",
       "title": "Google Local Services Ads: are they worth it?",
       "seoTitle": "Google Local Services Ads: are they worth it?",
@@ -4201,7 +4201,8 @@
         "https://support.google.com/localservices/answer/6226575",
         "https://support.google.com/localservices/answer/7195435",
         "https://support.google.com/localservices/answer/15100654",
-        "https://support.google.com/localservices/answer/7527305"
+        "https://support.google.com/localservices/answer/7527305",
+        "https://support.google.com/google-ads/answer/17213585"
       ],
       "media": [
         {
@@ -4240,7 +4241,7 @@
           "alt": "An electrician tests an open electrical panel with a multimeter."
         }
       ],
-      "statusNote": "Written and committed on 2026-12-25 with a pubDate of 2027-01-07. The site shows it from the first build on or after that date."
+      "statusNote": "Written and committed on 2026-12-25 with a pubDate of 2027-01-07. Updated on 2027-01-01 with the move to Google Ads, and the owner asked for it to go live that day, so the pubDate is now 2027-01-01."
     },
     {
       "order": 61,

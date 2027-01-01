@@ -131,7 +131,7 @@ Google is moving Local Services Ads into Google Ads, under the Performance Max n
 
 The move began with some home service businesses in the United States in August 2026. Google says businesses outside the US, and the remaining categories, will follow in 2027. It should email you 14 days before your account moves.
 
-If you use these ads, download your old reports before the move, because they won't carry over.
+If you use these ads, download your old reports before the move, because they won't carry over. Our guide to [Local Services Ads](/blog/google-local-services-ads/) explains who can use them and what they cost.
 
 Don't confuse the two. The ordinary version of Performance Max, which the rest of this article covers, shows ads in many more places and doesn't work on a pay-per-lead basis.
 
