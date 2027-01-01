@@ -5274,12 +5274,12 @@
     },
     {
       "order": 75,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2027-01-29",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2027-01-01",
+      "file": "src/content/blog/performance-max-small-business.md",
       "title": "Google Performance Max: is it right for a small business?",
-      "seoTitle": "Performance Max for small businesses: is it worth it?",
+      "seoTitle": "Is Performance Max right for a small business?",
       "slug": "performance-max-small-business",
       "category": "Paid Advertising",
       "primaryQuestion": "Should a small business use Google Performance Max?",
@@ -5303,8 +5303,10 @@
       ],
       "primarySourcesToVerify": [
         "https://support.google.com/google-ads/answer/10724817",
-        "https://support.google.com/google-ads/answer/14951594",
-        "https://support.google.com/google-ads/answer/17326561"
+        "https://support.google.com/google-ads/answer/11385582",
+        "https://support.google.com/google-ads/answer/1722038",
+        "https://support.google.com/google-ads/answer/15726455",
+        "https://support.google.com/google-ads/answer/17213585"
       ],
       "media": [
         {
@@ -5316,18 +5318,18 @@
           "photographerUrl": "https://www.pexels.com/@gustavo-fring/",
           "license": "pexels",
           "originalSize": "5760x3840 landscape",
-          "treatment": "Crop to 3:2 if needed, resized.",
+          "treatment": "Used as is, resized.",
           "plannedFile": "src/assets/blog/performance-max-small-business-hero.webp",
-          "alt": "Two people discuss a bar chart on a laptop during a meeting."
+          "alt": "Two people at a desk discuss a bar chart on a laptop."
         },
         {
           "role": "inline",
           "type": "branded-graphic",
           "source": "Generated locally",
           "license": "original",
-          "brief": "Side-by-side comparison of Search ads and Performance Max: control, places shown, what you supply and when each suits.",
+          "brief": "Table comparing Search ads and Performance Max on six points.",
           "plannedFile": "src/assets/blog/performance-max-small-business-graphic.webp",
-          "alt": "A comparison of Google Search ads and Performance Max for a small business."
+          "alt": "A table comparing Search ads and Performance Max by where ads show, how people are found, what you supply, tracking, how easy each is to check and who should start with it."
         },
         {
           "role": "inline",
@@ -5338,12 +5340,12 @@
           "photographerUrl": "https://www.pexels.com/@olia-danilevich/",
           "license": "pexels",
           "originalSize": "5263x3509 landscape",
-          "treatment": "Crop to 3:2 if needed, resized.",
+          "treatment": "Used as is, resized.",
           "plannedFile": "src/assets/blog/performance-max-small-business-photo.webp",
-          "alt": "Two people work on laptops surrounded by printed charts."
+          "alt": "People work on laptops on a table covered with printed charts."
         }
       ],
-      "statusNote": "Planned on 2026-12-25. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2027-01-01. The owner asked for the next blog for 1 January, so the pubDate is 2027-01-01 instead of the planned 2027-01-29."
     },
     {
       "order": 76,
