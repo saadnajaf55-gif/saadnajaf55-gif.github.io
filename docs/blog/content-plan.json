@@ -1,7 +1,7 @@
 {
   "$comment": "Editorial plan for upcoming SK Visual Studio blog articles. Not read by the site build. Status values: unpublished, drafted, published. When 5 or fewer unpublished articles remain, run a new research round (competitors, topics, media) before adding more.",
   "version": 1,
-  "lastResearched": "2026-12-25",
+  "lastResearched": "2027-01-01",
   "refreshThreshold": 5,
   "workflow": [
     "Write articles in plan order with docs/blog/article-template.md and docs/blog/authoring-guide.md.",
@@ -15,7 +15,8 @@
     "Internal links in the plan may point to articles that are not published yet. When writing, keep only links to articles already published, and add the rest once their target goes live.",
     "Articles 16-50 are dated one per working day backwards from 2026-11-25 to 2026-10-05, skipping weekends and 2026-11-26 (Thanksgiving Day (US)), 2026-11-11 (Veterans Day (US) and Remembrance Day (Canada)), 2026-11-09 (Iqbal Day (Pakistan)), 2026-10-12 (Columbus Day (US) and Thanksgiving Day (Canada)).",
     "Articles 51-65 were planned on 2026-12-19 and scheduled one per working day forward from 2026-12-21 to 2027-01-14, skipping weekends and 2026-12-25 (Christmas Day and Quaid-e-Azam Day), 2026-12-28 (Boxing Day substitute, UK), 2027-01-01 (New Year’s Day) and 2027-01-04 (2 January substitute, Scotland). Portrait photos are cropped to 3:2 landscape when written.",
-    "Articles 66-80 were planned on 2026-12-25 and scheduled one per working day from 2027-01-15 to 2027-02-08, skipping weekends and 2027-01-18 (Martin Luther King Jr. Day, US) and 2027-02-05 (Kashmir Day, Pakistan)."
+    "Articles 66-80 were planned on 2026-12-25 and scheduled one per working day from 2027-01-15 to 2027-02-08, skipping weekends and 2027-01-18 (Martin Luther King Jr. Day, US) and 2027-02-05 (Kashmir Day, Pakistan).",
+    "Articles 81-95 were planned on 2027-01-01 and scheduled one per working day from 2027-02-09 to 2027-03-02, skipping weekends and 2027-02-15 (Presidents’ Day, US, and Family Day in parts of Canada)."
   ],
   "licenses": {
     "pexels": {
@@ -181,6 +182,46 @@
       "name": "StudioBinder",
       "focus": "Short video scripts",
       "url": "https://www.studiobinder.com/blog/how-to-write-a-script-for-a-short-video/"
+    },
+    {
+      "name": "ManyChat",
+      "focus": "Finding local customers on Instagram",
+      "url": "https://manychat.com/blog/find-local-customers-on-instagram/"
+    },
+    {
+      "name": "HoneyBook",
+      "focus": "Do-it-yourself SEO audits for small businesses",
+      "url": "https://www.honeybook.com/blog/diy-audit-small-business-seo"
+    },
+    {
+      "name": "Joist",
+      "focus": "Before and after photos for trades",
+      "url": "https://www.joist.com/blog/before-after-photo-tips-for-contractors/"
+    },
+    {
+      "name": "Boulevard",
+      "focus": "Salon marketing and before and after photos",
+      "url": "https://www.joinblvd.com/blog/before-and-after-photos"
+    },
+    {
+      "name": "BigCommerce",
+      "focus": "Product descriptions and online shops",
+      "url": "https://www.bigcommerce.com/articles/ecommerce/ecommerce-product-description/"
+    },
+    {
+      "name": "Chase for Business",
+      "focus": "Naming and starting a small business",
+      "url": "https://www.chase.com/business/knowledge-center/start/business-name"
+    },
+    {
+      "name": "Social Media Examiner",
+      "focus": "Local targeting for Facebook ads",
+      "url": "https://www.socialmediaexaminer.com/how-to-target-local-customers-with-facebook-ads/"
+    },
+    {
+      "name": "Markel UK",
+      "focus": "Website compliance for UK small businesses",
+      "url": "https://www.markeluk.com/knowledge-centre/website-compliance-for-uk-small-businesses"
     }
   ],
   "articles": [
@@ -5701,6 +5742,1068 @@
         }
       ],
       "statusNote": "Planned on 2026-12-25. Verify primary sources and photo pages again before writing."
+    },
+    {
+      "order": 81,
+      "status": "unpublished",
+      "plannedPublishDate": "2027-02-09",
+      "publishedDate": null,
+      "file": null,
+      "title": "Mother’s Day marketing ideas for local businesses",
+      "slug": "mothers-day-marketing-ideas",
+      "category": "Local Marketing",
+      "primaryQuestion": "How can a local business prepare for Mother’s Day?",
+      "searchTerms": [
+        "mother’s day marketing ideas",
+        "mother’s day promotion ideas",
+        "mother’s day small business"
+      ],
+      "angle": "Both dates explained: Mothering Sunday in the UK on 7 March 2027 and Mother’s Day in the US, Canada, Australia and Pakistan on 9 May 2027. Work back from the day with a simple timeline, pick one offer, take early bookings, sell gift cards, team up with a neighbour, update Google hours and let customers opt out of Mother’s Day emails.",
+      "internalLinks": [
+        "/blog/ramadan-eid-marketing-ideas/",
+        "/blog/email-marketing-local-business/",
+        "/blog/google-business-profile-posts/",
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://www.wordstream.com/blog/ws/2022/04/25/mothers-day-marketing-ideas",
+        "https://www.sba.gov/blog/12-ways-your-business-can-make-most-mothers-day"
+      ],
+      "primarySourcesToVerify": [
+        "https://support.google.com/business/answer/3038177",
+        "https://www.gov.uk/marketing-advertising-law/regulations-that-affect-advertising"
+      ],
+      "media": [
+        {
+          "role": "hero",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/flowers-looking-indoors-conversation-6720594/",
+          "photographer": "Gustavo Fring",
+          "photographerUrl": "https://www.pexels.com/@gustavo-fring/",
+          "license": "pexels",
+          "originalSize": "6000x4000 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/mothers-day-marketing-ideas-hero.webp",
+          "alt": "A florist helps a customer choose a bunch of flowers in the shop."
+        },
+        {
+          "role": "inline",
+          "type": "branded-graphic",
+          "source": "Generated locally",
+          "license": "original",
+          "brief": "Four-week countdown for a made-up florist: choose the offer, open bookings, send reminders, last orders.",
+          "plannedFile": "src/assets/blog/mothers-day-marketing-ideas-graphic.webp",
+          "alt": "A four-week Mother’s Day countdown for a made-up florist, from choosing an offer to last orders."
+        },
+        {
+          "role": "inline",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/women-making-flower-arrangement-6764301/",
+          "photographer": "Pavel Danilyuk",
+          "photographerUrl": "https://www.pexels.com/@pavel-danilyuk/",
+          "license": "pexels",
+          "originalSize": "5389x3597 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/mothers-day-marketing-ideas-photo.webp",
+          "alt": "Two florists wrap a red flower arrangement at a shop table."
+        }
+      ],
+      "statusNote": "Planned on 2027-01-01. Verify primary sources and photo pages again before writing."
+    },
+    {
+      "order": 82,
+      "status": "unpublished",
+      "plannedPublishDate": "2027-02-10",
+      "publishedDate": null,
+      "file": null,
+      "title": "How to write an About page customers trust",
+      "slug": "about-page-small-business",
+      "category": "Websites & Online Shops",
+      "primaryQuestion": "What should a small business put on its About page?",
+      "searchTerms": [
+        "how to write an about us page",
+        "about us page small business",
+        "about page examples"
+      ],
+      "angle": "Say who you help first, then the story, the real people, proof such as qualifications and genuine reviews, and one next step. Before-and-after example for a made-up joiner, what to leave out, and how clear business details help visitors and search engines.",
+      "internalLinks": [
+        "/blog/what-to-write-on-homepage/",
+        "/blog/write-service-page-that-gets-enquiries/",
+        "/blog/simple-brand-style-guide/",
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://buffer.com/resources/about-us-page-examples/",
+        "https://www.wordstream.com/blog/about-us-page"
+      ],
+      "primarySourcesToVerify": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      ],
+      "media": [
+        {
+          "role": "hero",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/small-business-owners-displaying-open-sign-36729522/",
+          "photographer": "Vitaly Gariev",
+          "photographerUrl": "https://www.pexels.com/@silverkblack/",
+          "license": "pexels",
+          "originalSize": "3800x2138 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/about-page-small-business-hero.webp",
+          "alt": "Two business owners stand outside their shop with an open sign."
+        },
+        {
+          "role": "inline",
+          "type": "branded-graphic",
+          "source": "Generated locally",
+          "license": "original",
+          "brief": "Annotated About page for a made-up joiner: who you help, short story, team photo, proof and a button.",
+          "plannedFile": "src/assets/blog/about-page-small-business-graphic.webp",
+          "alt": "An annotated About page for a made-up joiner, with five numbered parts."
+        },
+        {
+          "role": "inline",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/5894255/",
+          "photographer": "Anna Shvets",
+          "photographerUrl": "https://www.pexels.com/@shvetsa/",
+          "license": "pexels",
+          "originalSize": "6043x4029 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/about-page-small-business-photo.webp",
+          "alt": "A man sews at a machine in a bright workshop."
+        }
+      ],
+      "statusNote": "Planned on 2027-01-01. Verify primary sources and photo pages again before writing."
+    },
+    {
+      "order": 83,
+      "status": "unpublished",
+      "plannedPublishDate": "2027-02-11",
+      "publishedDate": null,
+      "file": null,
+      "title": "How much do Google Ads cost for a small business?",
+      "slug": "google-ads-cost-small-business",
+      "category": "Paid Advertising",
+      "primaryQuestion": "How much should a small business expect to pay for Google Ads?",
+      "searchTerms": [
+        "google ads cost",
+        "how much do google ads cost",
+        "google ads budget small business"
+      ],
+      "angle": "You set the budget; clicks are priced by auction. Explain average daily budgets and monthly limits, what changes the price of a click, and how to work backwards from the value of a job with made-up sums. Quote published benchmarks only with source, country and date, and do not promise results.",
+      "internalLinks": [
+        "/blog/facebook-ads-budget-small-business/",
+        "/blog/google-ads-keywords-negative-keywords/",
+        "/blog/track-ad-conversions/",
+        "/blog/landing-page-for-ads/",
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://www.wordstream.com/blog/2026-google-ads-benchmarks",
+        "https://www.webfx.com/blog/ppc/google-ads-benchmarks/"
+      ],
+      "primarySourcesToVerify": [
+        "https://support.google.com/google-ads/answer/2375420",
+        "https://support.google.com/google-ads/answer/10486637",
+        "https://support.google.com/google-ads/answer/6167118",
+        "https://support.google.com/google-ads/answer/1704424"
+      ],
+      "media": [
+        {
+          "role": "hero",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/a-person-sitting-a-wooden-table-with-a-notepad-and-laptop-using-a-calculator-6963847/",
+          "photographer": "Mikhail Nilov",
+          "photographerUrl": "https://www.pexels.com/@mikhail-nilov/",
+          "license": "pexels",
+          "originalSize": "3771x2463 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/google-ads-cost-small-business-hero.webp",
+          "alt": "A person uses a calculator beside a laptop and notebook."
+        },
+        {
+          "role": "inline",
+          "type": "branded-graphic",
+          "source": "Generated locally",
+          "license": "original",
+          "brief": "Worked sum for a made-up roofer: monthly budget, cost per click, clicks, enquiries, jobs and cost per job.",
+          "plannedFile": "src/assets/blog/google-ads-cost-small-business-graphic.webp",
+          "alt": "A worked sum for a made-up roofer, from monthly budget to cost per job."
+        },
+        {
+          "role": "inline",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/pensive-black-manager-with-laptop-and-papers-in-cafe-5648423/",
+          "photographer": "Ono Kosuki",
+          "photographerUrl": "https://www.pexels.com/@ono-kosuki/",
+          "license": "pexels",
+          "originalSize": "6000x4000 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/google-ads-cost-small-business-photo.webp",
+          "alt": "A man writes notes next to his laptop at a café table."
+        }
+      ],
+      "statusNote": "Planned on 2027-01-01. Verify primary sources and photo pages again before writing."
+    },
+    {
+      "order": 84,
+      "status": "unpublished",
+      "plannedPublishDate": "2027-02-12",
+      "publishedDate": null,
+      "file": null,
+      "title": "Google Business Profile suspended: what to do next",
+      "slug": "google-business-profile-suspended",
+      "category": "Local Marketing",
+      "primaryQuestion": "What should you do if your Google Business Profile is suspended?",
+      "searchTerms": [
+        "google business profile suspended",
+        "google my business suspended",
+        "reinstate google business profile"
+      ],
+      "angle": "Stay calm and do not create a new profile. Read the notice, check the profile against Google’s rules, fix the problem, gather evidence, then appeal through the official tool. Cover common causes, documents, timing as Google states it, and avoiding paid fixes that promise reinstatement.",
+      "internalLinks": [
+        "/blog/google-business-profile-setup-guide/",
+        "/blog/rank-in-google-maps-near-me/",
+        "/blog/local-seo-checklist/",
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://whitespark.ca/guides/ultimate-guide-to-recovering-from-gbp-suspension/",
+        "https://searchengineland.com/google-business-profile-suspension-reappeal-440524"
+      ],
+      "primarySourcesToVerify": [
+        "https://support.google.com/business/answer/4569145",
+        "https://support.google.com/business/answer/13597551",
+        "https://support.google.com/business/answer/3038177"
+      ],
+      "media": [
+        {
+          "role": "hero",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/confused-man-looking-at-the-laptop-screen-6517090/",
+          "photographer": "RDNE Stock project",
+          "photographerUrl": "https://www.pexels.com/@rdne/",
+          "license": "pexels",
+          "originalSize": "5742x3828 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/google-business-profile-suspended-hero.webp",
+          "alt": "A man frowns at his laptop while on the phone."
+        },
+        {
+          "role": "inline",
+          "type": "branded-graphic",
+          "source": "Generated locally",
+          "license": "original",
+          "brief": "Step-by-step route: read the notice, check the rules, fix, gather evidence, appeal, wait for the decision.",
+          "plannedFile": "src/assets/blog/google-business-profile-suspended-graphic.webp",
+          "alt": "A six-step route for dealing with a suspended Google Business Profile."
+        },
+        {
+          "role": "inline",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/a-person-using-a-magnifying-glass-on-a-document-7821674/",
+          "photographer": "RDNE Stock project",
+          "photographerUrl": "https://www.pexels.com/@rdne/",
+          "license": "pexels",
+          "originalSize": "6720x4480 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/google-business-profile-suspended-photo.webp",
+          "alt": "A hand holds a magnifying glass over printed documents."
+        }
+      ],
+      "statusNote": "Planned on 2027-01-01. Verify primary sources and photo pages again before writing."
+    },
+    {
+      "order": 85,
+      "status": "unpublished",
+      "plannedPublishDate": "2027-02-16",
+      "publishedDate": null,
+      "file": null,
+      "title": "How to get more local followers on Instagram",
+      "slug": "local-instagram-followers",
+      "category": "Social Media & Video",
+      "primaryQuestion": "How can a small business get more local followers on Instagram?",
+      "searchTerms": [
+        "get more local followers on instagram",
+        "instagram for local business",
+        "grow instagram small business"
+      ],
+      "angle": "Aim for nearby people who could buy, not a big number. Location in the name and bio, location tags, neighbours and community accounts, asking customers in person, local topics, replying, and a small local ad. Why bought followers and follow-for-follow do not help, and what to measure instead.",
+      "internalLinks": [
+        "/blog/optimise-instagram-business-profile/",
+        "/blog/instagram-stories-for-business/",
+        "/blog/local-influencer-marketing/",
+        "/blog/user-generated-content-small-business/",
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://www.brightlocal.com/learn/instagram-for-local-businesses/",
+        "https://manychat.com/blog/find-local-customers-on-instagram/"
+      ],
+      "primarySourcesToVerify": [
+        "https://help.instagram.com/1038071743007909"
+      ],
+      "media": [
+        {
+          "role": "hero",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/capturing-a-coffee-moment-at-a-cozy-cafe-34720400/",
+          "photographer": "Jesus Carlon",
+          "photographerUrl": "https://www.pexels.com/@jesus-carlon-2148935388/",
+          "license": "pexels",
+          "originalSize": "6000x4000 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/local-instagram-followers-hero.webp",
+          "alt": "A person photographs coffee and a croissant with a phone."
+        },
+        {
+          "role": "inline",
+          "type": "branded-graphic",
+          "source": "Generated locally",
+          "license": "original",
+          "brief": "Made-up café profile with notes on town in the name, bio, location tag, local partner and reply habit.",
+          "plannedFile": "src/assets/blog/local-instagram-followers-graphic.webp",
+          "alt": "A made-up café’s Instagram profile with five notes on reaching local people."
+        },
+        {
+          "role": "inline",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/liking-a-photo-on-instagram-5052877/",
+          "photographer": "cottonbro studio",
+          "photographerUrl": "https://www.pexels.com/@cottonbro/",
+          "license": "pexels",
+          "originalSize": "4160x6240 portrait",
+          "treatment": "Crop to 3:2 landscape around the main subject.",
+          "plannedFile": "src/assets/blog/local-instagram-followers-photo.webp",
+          "alt": "A hand scrolls through Instagram on a phone beside a coffee."
+        }
+      ],
+      "statusNote": "Planned on 2027-01-01. Verify primary sources and photo pages again before writing."
+    },
+    {
+      "order": 86,
+      "status": "unpublished",
+      "plannedPublishDate": "2027-02-17",
+      "publishedDate": null,
+      "file": null,
+      "title": "How to write a slogan for your small business",
+      "slug": "write-business-slogan",
+      "category": "Branding & Design",
+      "primaryQuestion": "How do you write a good slogan or tagline for a small business?",
+      "searchTerms": [
+        "how to write a slogan",
+        "tagline for small business",
+        "business slogan ideas"
+      ],
+      "angle": "Slogan and tagline explained simply. Start from what you do, for whom and why you, write twenty rough lines, cut them down, say them aloud and test with customers. Made-up before-and-after examples, claims you must be able to prove, checking nobody else uses it, and where to put it.",
+      "internalLinks": [
+        "/blog/simple-brand-style-guide/",
+        "/blog/rebrand-without-losing-customers/",
+        "/blog/shop-sign-design-tips/",
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://www.vistaprint.com/hub/small-business-slogan",
+        "https://www.shopify.com/blog/slogan-examples"
+      ],
+      "primarySourcesToVerify": [
+        "https://www.asa.org.uk/type/non_broadcast/code_section/03.html",
+        "https://www.gov.uk/search-for-trademark"
+      ],
+      "media": [
+        {
+          "role": "hero",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/creative-team-brainstorming-with-colored-notes-39219856/",
+          "photographer": "Vitaly Gariev",
+          "photographerUrl": "https://www.pexels.com/@silverkblack/",
+          "license": "pexels",
+          "originalSize": "3840x2160 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/write-business-slogan-hero.webp",
+          "alt": "Two people discuss ideas on a wall of sticky notes."
+        },
+        {
+          "role": "inline",
+          "type": "branded-graphic",
+          "source": "Generated locally",
+          "license": "original",
+          "brief": "Three vague slogans rewritten as clear ones for made-up businesses, with the reason each works better.",
+          "plannedFile": "src/assets/blog/write-business-slogan-graphic.webp",
+          "alt": "Three vague slogans beside clearer versions for made-up businesses."
+        },
+        {
+          "role": "inline",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/wooden-chalkboard-sign-on-cobblestone-street-29218003/",
+          "photographer": "Diana ✨",
+          "photographerUrl": "https://www.pexels.com/@didsss/",
+          "license": "pexels",
+          "originalSize": "4000x6000 portrait",
+          "treatment": "Crop to 3:2 landscape around the main subject.",
+          "plannedFile": "src/assets/blog/write-business-slogan-photo.webp",
+          "alt": "A chalkboard sign with a handwritten message stands outside a café."
+        }
+      ],
+      "statusNote": "Planned on 2027-01-01. Verify primary sources and photo pages again before writing."
+    },
+    {
+      "order": 87,
+      "status": "unpublished",
+      "plannedPublishDate": "2027-02-18",
+      "publishedDate": null,
+      "file": null,
+      "title": "How to do a simple SEO audit of your own website",
+      "slug": "diy-seo-audit",
+      "category": "SEO & AI Search",
+      "primaryQuestion": "How can a small business owner check their own website’s SEO?",
+      "searchTerms": [
+        "diy seo audit",
+        "seo audit checklist",
+        "website seo check"
+      ],
+      "angle": "A check you can do with free tools, in order of importance: can Google see the pages, does each page have a clear job and title, is it easy on a phone, is it fast, are links working, do business details match, what do people search. Score, fix the top three, repeat every few months. Links to detailed guides rather than repeating them.",
+      "internalLinks": [
+        "/blog/local-seo-checklist/",
+        "/blog/google-search-console-setup/",
+        "/blog/website-not-showing-on-google/",
+        "/blog/page-titles-meta-descriptions/",
+        "/blog/speed-up-small-business-website/",
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://www.honeybook.com/blog/diy-audit-small-business-seo",
+        "https://searchengineland.com/a-basic-seo-audit-for-small-businesses-305896"
+      ],
+      "primarySourcesToVerify": [
+        "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+        "https://pagespeed.web.dev/"
+      ],
+      "media": [
+        {
+          "role": "hero",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/pensive-businesswoman-writing-information-in-notebook-near-laptop-and-coffee-7034453/",
+          "photographer": "George Milton",
+          "photographerUrl": "https://www.pexels.com/@george-milton/",
+          "license": "pexels",
+          "originalSize": "5626x3751 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/diy-seo-audit-hero.webp",
+          "alt": "A woman writes notes beside an open laptop at home."
+        },
+        {
+          "role": "inline",
+          "type": "branded-graphic",
+          "source": "Generated locally",
+          "license": "original",
+          "brief": "One-page audit score sheet with seven checks, the free tool for each and a made-up score.",
+          "plannedFile": "src/assets/blog/diy-seo-audit-graphic.webp",
+          "alt": "A one-page SEO audit sheet with seven checks and a free tool for each."
+        },
+        {
+          "role": "inline",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/hand-writing-on-notebook-with-checklist-35719571/",
+          "photographer": "Jakub Zerdzicki",
+          "photographerUrl": "https://www.pexels.com/@jakubzerdzicki/",
+          "license": "pexels",
+          "originalSize": "3840x2160 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/diy-seo-audit-photo.webp",
+          "alt": "A hand ticks items off a checklist in a notebook."
+        }
+      ],
+      "statusNote": "Planned on 2027-01-01. Verify primary sources and photo pages again before writing."
+    },
+    {
+      "order": 88,
+      "status": "unpublished",
+      "plannedPublishDate": "2027-02-19",
+      "publishedDate": null,
+      "file": null,
+      "title": "How to write product descriptions that help people buy",
+      "seoTitle": "How to write product descriptions that sell",
+      "slug": "write-product-descriptions",
+      "category": "Websites & Online Shops",
+      "primaryQuestion": "How do you write product descriptions for a small online shop?",
+      "searchTerms": [
+        "how to write product descriptions",
+        "product description examples",
+        "product description template"
+      ],
+      "angle": "Lead with who it is for and what it does, then size, material, care, delivery and returns. Answer the questions customers already ask, avoid copying the supplier’s text, keep claims honest, and check anything an AI tool drafts. Before-and-after example for a made-up candle and a short template.",
+      "internalLinks": [
+        "/blog/product-photos-with-phone/",
+        "/blog/google-free-product-listings/",
+        "/blog/start-online-shop-pakistan/",
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://www.shopify.com/blog/8211159-9-simple-ways-to-write-product-descriptions-that-sell",
+        "https://www.bigcommerce.com/articles/ecommerce/ecommerce-product-description/"
+      ],
+      "primarySourcesToVerify": [
+        "https://support.google.com/merchants/answer/6324468",
+        "https://www.gov.uk/online-and-distance-selling-for-businesses"
+      ],
+      "media": [
+        {
+          "role": "hero",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/a-woman-in-white-shirt-holding-the-lid-of-a-blue-box-7679680/",
+          "photographer": "MART PRODUCTION",
+          "photographerUrl": "https://www.pexels.com/@mart-production/",
+          "license": "pexels",
+          "originalSize": "5802x3868 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/write-product-descriptions-hero.webp",
+          "alt": "A woman packs a gift box beside her laptop."
+        },
+        {
+          "role": "inline",
+          "type": "branded-graphic",
+          "source": "Generated locally",
+          "license": "original",
+          "brief": "Before-and-after description for a made-up candle, labelling use, size, burn time, care and delivery.",
+          "plannedFile": "src/assets/blog/write-product-descriptions-graphic.webp",
+          "alt": "A vague candle description beside a clear one, with the useful details labelled."
+        },
+        {
+          "role": "inline",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/handmade-artisan-soap-in-minimalist-setting-32565198/",
+          "photographer": "Daniel & Hannah Snipes",
+          "photographerUrl": "https://www.pexels.com/@prolificpeople/",
+          "license": "pexels",
+          "originalSize": "4480x6720 portrait",
+          "treatment": "Crop to 3:2 landscape around the main subject.",
+          "plannedFile": "src/assets/blog/write-product-descriptions-photo.webp",
+          "alt": "Hands hold a bar of handmade soap and a soap bag."
+        }
+      ],
+      "statusNote": "Planned on 2027-01-01. Verify primary sources and photo pages again before writing."
+    },
+    {
+      "order": 89,
+      "status": "unpublished",
+      "plannedPublishDate": "2027-02-22",
+      "publishedDate": null,
+      "file": null,
+      "title": "How to take before and after photos that win work",
+      "slug": "before-and-after-photos",
+      "category": "Social Media & Video",
+      "primaryQuestion": "How do you take good before and after photos for your business?",
+      "searchTerms": [
+        "before and after photos",
+        "before and after photos for contractors",
+        "salon before and after photos"
+      ],
+      "angle": "Take the before first, same spot, angle, light and zoom. Get written permission, hide addresses and personal details, never edit the result, and explain what was done. Where to use the pairs: website, Google, Instagram and quotes. Note stricter advertising rules for health and cosmetic treatments.",
+      "internalLinks": [
+        "/blog/reel-ideas-for-small-businesses/",
+        "/blog/customer-testimonial-videos/",
+        "/blog/google-business-profile-posts/",
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://www.joist.com/blog/before-after-photo-tips-for-contractors/",
+        "https://www.joinblvd.com/blog/before-and-after-photos"
+      ],
+      "primarySourcesToVerify": [
+        "https://www.asa.org.uk/advice-online/before-and-after-photos.html",
+        "https://support.google.com/business/answer/6103862"
+      ],
+      "media": [
+        {
+          "role": "hero",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/a-man-painting-the-wall-7218002/",
+          "photographer": "Blue Bird",
+          "photographerUrl": "https://www.pexels.com/@blue-bird/",
+          "license": "pexels",
+          "originalSize": "4000x6000 portrait",
+          "treatment": "Crop to 3:2 landscape around the main subject.",
+          "plannedFile": "src/assets/blog/before-and-after-photos-hero.webp",
+          "alt": "A decorator rolls paint onto a wall at home."
+        },
+        {
+          "role": "inline",
+          "type": "branded-graphic",
+          "source": "Generated locally",
+          "license": "original",
+          "brief": "Illustrated room before and after with camera position, light and angle marked as the same.",
+          "plannedFile": "src/assets/blog/before-and-after-photos-graphic.webp",
+          "alt": "A drawn room before and after decorating, with the same camera spot marked in both."
+        },
+        {
+          "role": "inline",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/hairdresser-styling-client-at-beauty-salon-in-ecuador-29189917/",
+          "photographer": "David Mosquera",
+          "photographerUrl": "https://www.pexels.com/@sie7e/",
+          "license": "pexels",
+          "originalSize": "3712x5568 portrait",
+          "treatment": "Crop to 3:2 landscape around the main subject.",
+          "plannedFile": "src/assets/blog/before-and-after-photos-photo.webp",
+          "alt": "A hairdresser works on a client’s hair in a salon."
+        }
+      ],
+      "statusNote": "Planned on 2027-01-01. Verify primary sources and photo pages again before writing."
+    },
+    {
+      "order": 90,
+      "status": "unpublished",
+      "plannedPublishDate": "2027-02-23",
+      "publishedDate": null,
+      "file": null,
+      "title": "How to show your ads only to local customers",
+      "slug": "target-local-customers-ads",
+      "category": "Paid Advertising",
+      "primaryQuestion": "How do you target local customers with Google and Meta ads?",
+      "searchTerms": [
+        "target local customers ads",
+        "google ads location targeting",
+        "facebook ads local targeting"
+      ],
+      "angle": "Draw the real service area first. Google: areas, radius, exclusions, and the difference between people in a place and people interested in it. Meta: how location choice works now. Common waste, very small areas, checking where clicks came from, and matching the ad and page to the place. Re-check both platforms’ current options, as these settings change.",
+      "internalLinks": [
+        "/blog/google-ads-vs-meta-ads-local-business/",
+        "/blog/google-ads-keywords-negative-keywords/",
+        "/blog/facebook-ads-not-working/",
+        "/blog/location-pages-without-duplicate-content/",
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://www.socialmediaexaminer.com/how-to-target-local-customers-with-facebook-ads/",
+        "https://www.wordstream.com/blog/facebook-location-targeting"
+      ],
+      "primarySourcesToVerify": [
+        "https://support.google.com/google-ads/answer/1722038",
+        "https://support.google.com/google-ads/answer/1722043",
+        "https://www.facebook.com/business/help/365561350785642"
+      ],
+      "media": [
+        {
+          "role": "hero",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/close-up-photo-of-assorted-color-of-push-pins-on-map-1078850/",
+          "photographer": "Aksonsat Uanthoeng",
+          "photographerUrl": "https://www.pexels.com/@crextive/",
+          "license": "pexels",
+          "originalSize": "5734x3823 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/target-local-customers-ads-hero.webp",
+          "alt": "Coloured pins mark places on a paper map."
+        },
+        {
+          "role": "inline",
+          "type": "branded-graphic",
+          "source": "Generated locally",
+          "license": "original",
+          "brief": "Simple map for a made-up plumber showing the service area, a radius that is too wide and an excluded town.",
+          "plannedFile": "src/assets/blog/target-local-customers-ads-graphic.webp",
+          "alt": "A simple map for a made-up plumber, showing a service area, a wider radius and an excluded town."
+        },
+        {
+          "role": "inline",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/close-up-of-the-maps-on-a-smartphone-5921677/",
+          "photographer": "AS Photography",
+          "photographerUrl": "https://www.pexels.com/@asphotography/",
+          "license": "pexels",
+          "originalSize": "6000x4000 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/target-local-customers-ads-photo.webp",
+          "alt": "A phone in a car holder shows a city map."
+        }
+      ],
+      "statusNote": "Planned on 2027-01-01. Verify primary sources and photo pages again before writing."
+    },
+    {
+      "order": 91,
+      "status": "unpublished",
+      "plannedPublishDate": "2027-02-24",
+      "publishedDate": null,
+      "file": null,
+      "title": "LinkedIn for small businesses: is it worth your time?",
+      "slug": "linkedin-for-small-business",
+      "category": "Social Media & Video",
+      "primaryQuestion": "Should a small business use LinkedIn, and how?",
+      "searchTerms": [
+        "linkedin for small business",
+        "linkedin company page",
+        "how to use linkedin for business"
+      ],
+      "angle": "Useful if you sell to other businesses, hire, or rely on referrals; less so for most walk-in shops. Personal profile versus Page, setting up the Page, what to post once a week, polite contact without spam, and a three-month test with clear measures.",
+      "internalLinks": [
+        "/blog/how-often-to-post-on-social-media/",
+        "/blog/social-media-content-calendar/",
+        "/blog/referral-programme-small-business/",
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://www.shopify.com/blog/linkedin-for-small-business",
+        "https://mailchimp.com/resources/linkedin-101-for-small-businesses/"
+      ],
+      "primarySourcesToVerify": [
+        "https://www.linkedin.com/help/linkedin/answer/a543852",
+        "https://business.linkedin.com/advertise/linkedin-pages/for-small-business"
+      ],
+      "media": [
+        {
+          "role": "hero",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/business-team-meeting-with-handshakes-in-lagos-cafe-30677598/",
+          "photographer": "Ninthgrid",
+          "photographerUrl": "https://www.pexels.com/@ninthgrid-2149521550/",
+          "license": "pexels",
+          "originalSize": "4080x2720 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/linkedin-for-small-business-hero.webp",
+          "alt": "Four people shake hands in a bright café."
+        },
+        {
+          "role": "inline",
+          "type": "branded-graphic",
+          "source": "Generated locally",
+          "license": "original",
+          "brief": "Side-by-side guide: when LinkedIn fits, when it does not, and what the profile and Page are each for.",
+          "plannedFile": "src/assets/blog/linkedin-for-small-business-graphic.webp",
+          "alt": "A guide comparing when LinkedIn suits a small business and when it does not."
+        },
+        {
+          "role": "inline",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/close-up-of-a-smartphone-displaying-linkedin-application-15406295/",
+          "photographer": "Bastian Riccardi",
+          "photographerUrl": "https://www.pexels.com/@shutter-speed/",
+          "license": "pexels",
+          "originalSize": "5184x2916 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/linkedin-for-small-business-photo.webp",
+          "alt": "A phone shows the LinkedIn app page."
+        }
+      ],
+      "statusNote": "Planned on 2027-01-01. Verify primary sources and photo pages again before writing."
+    },
+    {
+      "order": 92,
+      "status": "unpublished",
+      "plannedPublishDate": "2027-02-25",
+      "publishedDate": null,
+      "file": null,
+      "title": "How to choose a name for your business",
+      "slug": "choose-business-name",
+      "category": "Branding & Design",
+      "primaryQuestion": "How do you choose a good name for a small business?",
+      "searchTerms": [
+        "how to choose a business name",
+        "business name ideas",
+        "how to name a business"
+      ],
+      "angle": "Easy to say, spell and remember, with room to grow. Make a shortlist, say it on the phone, check the company register, trademarks, domain and social names, and ask for legal advice if anything is close. Descriptive versus invented names, and when not to rename. Covers official checks in the UK, US and where to look in Pakistan.",
+      "internalLinks": [
+        "/blog/choose-domain-name/",
+        "/blog/good-logo-for-small-business/",
+        "/blog/write-business-slogan/",
+        "/blog/market-new-local-business/",
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://www.chase.com/business/knowledge-center/start/business-name",
+        "https://www.uschamber.com/co/start/startup/how-to-choose-business-name"
+      ],
+      "primarySourcesToVerify": [
+        "https://www.gov.uk/limited-company-formation/choose-company-name",
+        "https://www.gov.uk/search-for-trademark",
+        "https://www.uspto.gov/trademarks/search",
+        "https://www.secp.gov.pk/"
+      ],
+      "media": [
+        {
+          "role": "hero",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/crop-faceless-person-turning-shop-signboard-hanging-on-glass-wall-5414061/",
+          "photographer": "Amina Filkins",
+          "photographerUrl": "https://www.pexels.com/@amina-filkins/",
+          "license": "pexels",
+          "originalSize": "3470x5593 portrait",
+          "treatment": "Crop to 3:2 landscape around the main subject.",
+          "plannedFile": "src/assets/blog/choose-business-name-hero.webp",
+          "alt": "A hand turns an open sign in a flower shop window."
+        },
+        {
+          "role": "inline",
+          "type": "branded-graphic",
+          "source": "Generated locally",
+          "license": "original",
+          "brief": "Name check sheet for three made-up names: say it, spell it, register, trademark, domain and social names.",
+          "plannedFile": "src/assets/blog/choose-business-name-graphic.webp",
+          "alt": "A check sheet comparing three made-up business names on six tests."
+        },
+        {
+          "role": "inline",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/concentrated-ethnic-worker-writing-in-notebook-at-cafe-table-5239778/",
+          "photographer": "Anete Lusina",
+          "photographerUrl": "https://www.pexels.com/@anete-lusina/",
+          "license": "pexels",
+          "originalSize": "4016x6016 portrait",
+          "treatment": "Crop to 3:2 landscape around the main subject.",
+          "plannedFile": "src/assets/blog/choose-business-name-photo.webp",
+          "alt": "A woman writes in a notebook at an outdoor café table."
+        }
+      ],
+      "statusNote": "Planned on 2027-01-01. Verify primary sources and photo pages again before writing."
+    },
+    {
+      "order": 93,
+      "status": "unpublished",
+      "plannedPublishDate": "2027-02-26",
+      "publishedDate": null,
+      "file": null,
+      "title": "Image SEO: how to name, size and describe your photos",
+      "slug": "image-seo-small-business",
+      "category": "SEO & AI Search",
+      "primaryQuestion": "How do you prepare website images for Google and for people who cannot see them?",
+      "searchTerms": [
+        "image seo",
+        "alt text examples",
+        "how to write alt text"
+      ],
+      "angle": "Useful file names, plain alt text written for people first, sensible size and format, images placed near matching text, and when alt text should be empty. Good and bad alt text for made-up businesses, where to edit it on common platforms, and why original photos are better than stock for showing your work.",
+      "internalLinks": [
+        "/blog/speed-up-small-business-website/",
+        "/blog/product-photos-with-phone/",
+        "/blog/website-accessibility-small-business/",
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://yoast.com/image-seo/",
+        "https://ahrefs.com/blog/image-seo/"
+      ],
+      "primarySourcesToVerify": [
+        "https://developers.google.com/search/docs/appearance/google-images",
+        "https://www.w3.org/WAI/tutorials/images/"
+      ],
+      "media": [
+        {
+          "role": "hero",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/anonymous-woman-editing-photo-on-laptop-7014918/",
+          "photographer": "George Milton",
+          "photographerUrl": "https://www.pexels.com/@george-milton/",
+          "license": "pexels",
+          "originalSize": "6000x4000 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/image-seo-small-business-hero.webp",
+          "alt": "A person edits a portrait photo on a laptop."
+        },
+        {
+          "role": "inline",
+          "type": "branded-graphic",
+          "source": "Generated locally",
+          "license": "original",
+          "brief": "One photo with a poor and a good file name, alt text, file size and caption for a made-up bakery.",
+          "plannedFile": "src/assets/blog/image-seo-small-business-graphic.webp",
+          "alt": "Poor and good image details side by side for a made-up bakery’s cake photo."
+        },
+        {
+          "role": "inline",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/photographer-sitting-at-desk-and-editing-photos-16313647/",
+          "photographer": "Kawê Rodrigues",
+          "photographerUrl": "https://www.pexels.com/@kawerodriguess/",
+          "license": "pexels",
+          "originalSize": "5302x3535 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/image-seo-small-business-photo.webp",
+          "alt": "A photographer checks a camera beside an open laptop."
+        }
+      ],
+      "statusNote": "Planned on 2027-01-01. Verify primary sources and photo pages again before writing."
+    },
+    {
+      "order": 94,
+      "status": "unpublished",
+      "plannedPublishDate": "2027-03-01",
+      "publishedDate": null,
+      "file": null,
+      "title": "What legal information does a business website need?",
+      "slug": "business-website-legal-information",
+      "category": "Websites & Online Shops",
+      "primaryQuestion": "What legal pages and details should a small business website show?",
+      "searchTerms": [
+        "website legal requirements",
+        "privacy policy for small business website",
+        "business website footer information"
+      ],
+      "angle": "General information, not legal advice. Business details, privacy notice, cookies and consent, selling online, and honest claims. Start with UK rules from GOV.UK, flag that US states, the EU and Pakistan differ, and say when to ask a solicitor. Do not copy another site’s policy.",
+      "internalLinks": [
+        "/blog/website-accessibility-small-business/",
+        "/blog/google-analytics-4-small-business/",
+        "/blog/small-business-website-essentials/",
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://www.nibusinessinfo.co.uk/content/business-websites-legal-requirements",
+        "https://www.markeluk.com/knowledge-centre/website-compliance-for-uk-small-businesses"
+      ],
+      "primarySourcesToVerify": [
+        "https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material",
+        "https://www.gov.uk/data-protection-your-business",
+        "https://www.gov.uk/online-and-distance-selling-for-businesses"
+      ],
+      "media": [
+        {
+          "role": "hero",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/person-holding-a-document-while-using-laptop-5387265/",
+          "photographer": "kaboompics",
+          "photographerUrl": "https://www.pexels.com/@karola-g/",
+          "license": "pexels",
+          "originalSize": "4480x6720 portrait",
+          "treatment": "Crop to 3:2 landscape around the main subject.",
+          "plannedFile": "src/assets/blog/business-website-legal-information-hero.webp",
+          "alt": "A person checks a printed document beside a laptop."
+        },
+        {
+          "role": "inline",
+          "type": "branded-graphic",
+          "source": "Generated locally",
+          "license": "original",
+          "brief": "Website footer for a made-up UK company with notes on name, number, address, privacy and cookies.",
+          "plannedFile": "src/assets/blog/business-website-legal-information-graphic.webp",
+          "alt": "A website footer for a made-up UK company, with the legal details labelled."
+        },
+        {
+          "role": "inline",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/person-typing-on-laptop-8036327/",
+          "photographer": "Ron Lach",
+          "photographerUrl": "https://www.pexels.com/@ron-lach/",
+          "license": "pexels",
+          "originalSize": "3902x5853 portrait",
+          "treatment": "Crop to 3:2 landscape around the main subject.",
+          "plannedFile": "src/assets/blog/business-website-legal-information-photo.webp",
+          "alt": "Hands type on a laptop beside printed notes."
+        }
+      ],
+      "statusNote": "Planned on 2027-01-01. Verify primary sources and photo pages again before writing."
+    },
+    {
+      "order": 95,
+      "status": "unpublished",
+      "plannedPublishDate": "2027-03-02",
+      "publishedDate": null,
+      "file": null,
+      "title": "How to check what AI tools say about your business",
+      "slug": "check-what-ai-says-about-business",
+      "category": "SEO & AI Search",
+      "primaryQuestion": "How can you find out what ChatGPT and other AI tools say about your business?",
+      "searchTerms": [
+        "what does chatgpt say about my business",
+        "ai visibility check",
+        "ai search for small business"
+      ],
+      "angle": "Ten questions to ask, run in the same way each month and logged in a simple sheet. Answers vary, so look for patterns, not one result. Check facts such as hours, address and services, trace the sources shown, correct the website, profiles and listings, and be wary of tools that promise a ranking. Links to the article on being mentioned.",
+      "internalLinks": [
+        "/blog/get-business-in-ai-search-answers/",
+        "/blog/faq-page-that-answers-questions/",
+        "/blog/apple-maps-bing-places-listings/",
+        "/services/",
+        "/packages/"
+      ],
+      "competitorReferences": [
+        "https://localiq.com/blog/ai-visibility/",
+        "https://ahrefs.com/aeo/track-ai-visibility"
+      ],
+      "primarySourcesToVerify": [
+        "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt",
+        "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
+      ],
+      "media": [
+        {
+          "role": "hero",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/smartphone-displaying-chat-interface-with-laptop-32021561/",
+          "photographer": "Tim Witzdam",
+          "photographerUrl": "https://www.pexels.com/@tim-witzdam-1081250691/",
+          "license": "pexels",
+          "originalSize": "7952x5304 landscape",
+          "treatment": "Crop to 3:2 if needed, resized.",
+          "plannedFile": "src/assets/blog/check-what-ai-says-about-business-hero.webp",
+          "alt": "A phone shows the ChatGPT start screen beside a laptop stand."
+        },
+        {
+          "role": "inline",
+          "type": "branded-graphic",
+          "source": "Generated locally",
+          "license": "original",
+          "brief": "Monthly log for a made-up dentist: question, tool, mentioned or not, facts right or wrong, source shown.",
+          "plannedFile": "src/assets/blog/check-what-ai-says-about-business-graphic.webp",
+          "alt": "A monthly log for a made-up dentist, recording what AI tools say about it."
+        },
+        {
+          "role": "inline",
+          "type": "stock-photo",
+          "source": "Pexels",
+          "pageUrl": "https://www.pexels.com/photo/a-woman-doing-online-business-7310142/",
+          "photographer": "RDNE Stock project",
+          "photographerUrl": "https://www.pexels.com/@rdne/",
+          "license": "pexels",
+          "originalSize": "2871x4306 portrait",
+          "treatment": "Crop to 3:2 landscape around the main subject.",
+          "plannedFile": "src/assets/blog/check-what-ai-says-about-business-photo.webp",
+          "alt": "A woman looks at a tablet, surrounded by small parcels."
+        }
+      ],
+      "statusNote": "Planned on 2027-01-01. Verify primary sources and photo pages again before writing."
     }
   ]
 }
