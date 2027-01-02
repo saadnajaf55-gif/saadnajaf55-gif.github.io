@@ -5391,10 +5391,10 @@
     },
     {
       "order": 76,
-      "status": "unpublished",
+      "status": "published",
       "plannedPublishDate": "2027-02-01",
-      "publishedDate": null,
-      "file": null,
+      "publishedDate": "2027-01-02",
+      "file": "src/content/blog/short-video-script.md",
       "title": "How to write a script for a short business video",
       "slug": "short-video-script",
       "category": "Social Media & Video",
@@ -5418,7 +5418,9 @@
         "https://www.uschamber.com/co/grow/marketing/how-to-write-engaging-scripts-for-your-business-videos"
       ],
       "primarySourcesToVerify": [
-        "https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html"
+        "https://ads.tiktok.com/resources/help/article/creative-best-practices",
+        "https://www.w3.org/WAI/media/av/captions/",
+        "https://support.google.com/youtube/answer/15424877"
       ],
       "media": [
         {
@@ -5430,7 +5432,7 @@
           "photographerUrl": "https://www.pexels.com/@liza-summer/",
           "license": "pexels",
           "originalSize": "6000x4000 landscape",
-          "treatment": "Crop to 3:2 if needed, resized.",
+          "treatment": "Used as is, resized.",
           "plannedFile": "src/assets/blog/short-video-script-hero.webp",
           "alt": "A woman adjusts her phone beside a ring light before filming."
         },
@@ -5439,9 +5441,9 @@
           "type": "branded-graphic",
           "source": "Generated locally",
           "license": "original",
-          "brief": "Script card for a made-up plumber: opening line, three short points and a closing action, each with seconds and what to show.",
+          "brief": "Say and show script table for a made-up plumber, with timings.",
           "plannedFile": "src/assets/blog/short-video-script-graphic.webp",
-          "alt": "A short video script for a made-up plumber, split into opening, middle and closing with timings."
+          "alt": "A 30-second script table for a made-up plumber, showing what to say and what to show. It opens with low shower pressure, gives three checks and ends by asking viewers to send a video."
         },
         {
           "role": "inline",
@@ -5452,12 +5454,13 @@
           "photographerUrl": "https://www.pexels.com/@rakhmatsuwandi/",
           "license": "pexels",
           "originalSize": "2896x1944 landscape",
-          "treatment": "Crop to 3:2 if needed, resized.",
+          "treatment": "Used as is, resized.",
           "plannedFile": "src/assets/blog/short-video-script-photo.webp",
-          "alt": "A smartphone on a tripod films someone writing by hand."
+          "alt": "A smartphone on a tripod films a person's hands at work on a table."
         }
       ],
-      "statusNote": "Planned on 2026-12-25. Verify primary sources and photo pages again before writing."
+      "statusNote": "Written and committed on 2027-01-02. The owner asked for the next blog for 2 January, so the pubDate is 2027-01-02 instead of the planned 2027-02-01.",
+      "seoTitle": "How to write a short video script"
     },
     {
       "order": 77,
